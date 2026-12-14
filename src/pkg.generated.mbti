@@ -1,0 +1,136 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooneval"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moonmuse",
+  "moonbitstack/moontel/meter",
+  "moonbitstack/moontest",
+  "moonbitstack/moontest/diff",
+}
+
+// Values
+pub fn contains_scorer(name? : String) -> (Case, EvalOutput) -> @moontest.Score raise
+
+pub fn cosine_sim_scorer(threshold? : Double, name? : String) -> (Case, EvalOutput) -> @moontest.Score raise
+
+pub async fn evaluate(async (@json.Json) -> EvalOutput, ArrayView[Case], ArrayView[async (Case, EvalOutput) -> @moontest.Score], dataset_name? : String, normalizer? : &@moontest.Normalizer) -> Report
+
+pub fn evaluate_sync((@json.Json) -> EvalOutput raise, ArrayView[Case], ArrayView[(Case, EvalOutput) -> @moontest.Score raise], dataset_name? : String, normalizer? : &@moontest.Normalizer) -> Report raise
+
+pub fn exact_scorer(name? : String) -> (Case, EvalOutput) -> @moontest.Score raise
+
+pub fn json_field_scorer(String, name? : String) -> (Case, EvalOutput) -> @moontest.Score raise
+
+pub fn llm_judge_scorer(&@moonmuse.Provider, model? : String, rubric? : String, threshold? : Double, cassette? : @diff.Cassette, name? : String) -> async (Case, EvalOutput) -> @moontest.Score
+
+pub fn normalized_scorer(&@moontest.Normalizer, name? : String) -> (Case, EvalOutput) -> @moontest.Score raise
+
+pub fn rag_faithfulness_scorer(threshold? : Double, name? : String) -> (Case, EvalOutput) -> @moontest.Score raise
+
+pub fn rag_relevance_scorer(threshold? : Double, name? : String) -> (Case, EvalOutput) -> @moontest.Score raise
+
+pub fn trajectory_match_scorer(ordered? : Bool, threshold? : Double, name? : String) -> (Case, EvalOutput) -> @moontest.Score raise
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Data(String)
+  Empty(String)
+  Shape(String)
+  ProviderErr(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct Case {
+  id : String
+  input : @json.Json
+  expected : @json.Json?
+  reference_steps : Array[@json.Json]?
+  context : Array[String]
+  meta : Map[String, @json.Json]
+}
+pub fn Case::new(String, @json.Json, expected? : @json.Json, reference_steps? : Array[@json.Json], context? : Array[String], meta? : Map[String, @json.Json]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Dataset {
+  name : String
+  cases : Array[Case]
+  fingerprint : String
+}
+pub fn Dataset::from_csv(String, String) -> Self raise Refused
+pub fn Dataset::from_jsonl(String, String) -> Self raise Refused
+pub fn Dataset::new(String, Array[Case]) -> Self
+pub fn Dataset::to_csv(Self) -> String raise Refused
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct EvalOutput {
+  output : @json.Json
+  trajectory : Array[@json.Json]
+  context : Array[String]
+  tokens : Int32
+  latency_us : Double
+}
+pub fn EvalOutput::new(@json.Json, trajectory? : Array[@json.Json], context? : Array[String], tokens? : Int32, latency_us? : Double) -> Self
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct EvalRow {
+  case_id : String
+  scores : Array[@moontest.Score]
+  tokens : Int32
+  latency_us : Double
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct MetricSummary {
+  name : String
+  count : Int32
+  passed : Int32
+  pass_rate : Double
+  mean : Double
+  std : Double
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct RegressionItem {
+  metric : String
+  baseline_mean : Double
+  candidate_mean : Double
+  mean_delta : Double
+  t_stat : Double
+  p_value : Double
+  ci_lower : Double
+  ci_upper : Double
+  significant : Bool
+  improved : Bool
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct RegressionSummary {
+  alpha : Double
+  items : Array[RegressionItem]
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Report {
+  dataset_name : String
+  fingerprint : String
+  rows : Array[EvalRow]
+  summaries : Array[MetricSummary]
+}
+pub fn Report::compare(Self, Self, alpha? : Double) -> RegressionSummary raise Refused
+pub fn Report::to_otel_attributes(Self, provider? : String, model? : String) -> @meter.Attributes
+
+// Type aliases
+pub type AsyncScorer = async (Case, EvalOutput) -> @moontest.Score
+
+pub using @moontest {type Score}
+
+pub type Scorer = (Case, EvalOutput) -> @moontest.Score raise
+
+pub using @moontest {trait Normalizer}
+
+// Traits

@@ -1,0 +1,11 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/mooncsv",
+  "moonbitstack/moonmuse",
+  "moonbitstack/moonstat",
+  "moonbitstack/moontel",
+  "moonbitstack/moontel/meter",
+  "moonbitstack/moontest",
+  "moonbitstack/moontest/diff" @moontest_diff,
+}
