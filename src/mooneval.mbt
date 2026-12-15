@@ -76,7 +76,7 @@ pub(all) struct Dataset {
 fn compute_fingerprint(cases : Array[Case]) -> String {
   let mut h : UInt64 = 14695981039346656037UL
   for c in cases {
-    let s = @json.ToJson::to_json(c).stringify()
+    let s = @moonjson.dumps(@json.ToJson::to_json(c))
     for i = 0; i < s.length(); i = i + 1 {
       h = h ^ s[i].to_uint64()
       h = h * 1099511628211UL
@@ -101,7 +101,7 @@ pub fn Dataset::from_jsonl(
     if line.length() == 0 {
       continue
     }
-    let j = @json.parse(line) catch {
+    let j = @moonjson.loads(line, @moonjson.strict) catch {
       _ => raise Data("invalid JSONL line: \{line}")
     }
     let c : Case = @json.from_json(j) catch {
@@ -163,11 +163,11 @@ pub fn Dataset::to_csv(self : Dataset) -> String raise Refused {
   for c in self.cases {
     let inp = match c.input {
       String(s) => s
-      other => other.stringify()
+      other => @moonjson.dumps(other)
     }
     let exp = match c.expected {
       Some(String(s)) => s
-      Some(other) => other.stringify()
+      Some(other) => @moonjson.dumps(other)
       None => ""
     }
     rows.push([c.id, inp, exp])
@@ -238,7 +238,7 @@ pub(all) struct RegressionSummary {
 fn json_to_text(j : Json) -> String {
   match j {
     String(s) => s
-    other => other.stringify()
+    other => @moonjson.dumps(other)
   }
 }
 
@@ -634,16 +634,16 @@ pub fn llm_judge_scorer(
   name~ : String = "llm_judge",
 ) -> AsyncScorer {
   async fn(c, out) {
-    let key = "\{name}:\{c.id}:\{out.output.stringify()}"
+    let key = "\{name}:\{c.id}:\{@moonjson.dumps(out.output)}"
     let cached = match cassette {
       Some(cas) => cas.lookup(key)
       None => None
     }
     let reply_text = match cached {
       Some(String(s)) => s
-      Some(other) => other.stringify()
+      Some(other) => @moonjson.dumps(other)
       None => {
-        let prompt = "Rubric: \{rubric}\nInput: \{c.input.stringify()}\nOutput: \{out.output.stringify()}\nReply with JSON {\"score\": <0..1>, \"reason\": \"...\"}."
+        let prompt = "Rubric: \{rubric}\nInput: \{@moonjson.dumps(c.input)}\nOutput: \{@moonjson.dumps(out.output)}\nReply with JSON {\"score\": <0..1>, \"reason\": \"...\"}."
         let req = @moonmuse.Request::new(
           model,
           [@moonmuse.Message::user(prompt)],
@@ -660,7 +660,7 @@ pub fn llm_judge_scorer(
         txt
       }
     }
-    let parsed = @json.parse(reply_text) catch {
+    let parsed = @moonjson.loads(reply_text, @moonjson.strict) catch {
       _ => Json::object(Map([("score", Json::number(0.0))]))
     }
     let val = match parsed {
