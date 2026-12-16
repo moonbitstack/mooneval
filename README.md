@@ -34,6 +34,10 @@ test "readme quick start" {
 | `Report::compare` (`t_stat`, `p_value`, 95% CI) | `scipy.stats 1.17.1` | `< 1e-7` |
 | `trajectory_match_scorer` (F1) | Analytical reference | `< 1e-9` |
 
+## Conformance
+
+- Retrieval/classification metrics, statistical bootstrap/McNemar/Wilcoxon tests, and LLM-as-judge calibration proved in `src/laws` (`moon prove src/laws`) and cross-checked against `scipy.stats` (`scripts/verify_eval_ref.py`).
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
