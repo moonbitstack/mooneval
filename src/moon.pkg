@@ -1,10 +1,13 @@
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moondata/dataset",
+  "moonbitstack/moondata/split",
   "moonbitstack/moonjson",
   "moonbitstack/mooncsv",
   "moonbitstack/moonmuse",
   "moonbitstack/moonstat",
+  "moonbitstack/moonstat/metrics" @stat_metrics,
   "moonbitstack/moontel",
   "moonbitstack/moontel/meter",
   "moonbitstack/moontest",

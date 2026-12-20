@@ -4,7 +4,7 @@
 pub fn cli_spec(bin_name~ : String = "mooneval") -> @mooncli.Spec {
   @mooncli.Spec::of(
     bin_name,
-    version="0.1.1",
+    version="0.1.2",
     about="Offline AI agent and LLM evaluation CLI",
     options=[
       @mooncli.OptSpec::of(

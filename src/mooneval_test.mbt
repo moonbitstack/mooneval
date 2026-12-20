@@ -96,3 +96,39 @@ test "datasets jsonl/csv, normalizers, rag scorers and cassette" {
   assert_eq(rep.summaries.length(), 3)
   assert_eq(rep.summaries[0].passed, 2)
 }
+
+///|
+test "moondata CaseDataset roundtrip, kfold_splits and Report::iqm_ci" {
+  let cases = [
+    @mooneval.Case::new("1", Json::string("a"), expected=Json::string("x")),
+    @mooneval.Case::new("2", Json::string("b"), expected=Json::string("y")),
+    @mooneval.Case::new("3", Json::string("c"), expected=Json::string("z")),
+    @mooneval.Case::new("4", Json::string("d"), expected=Json::string("w")),
+  ]
+  let ds = @mooneval.Dataset::new("bench", cases)
+  let shared = ds.to_case_dataset()
+  assert_eq(shared.length(), 4)
+  let back = @mooneval.Dataset::from_case_dataset("bench_back", shared)
+  assert_eq(back.cases.length(), 4)
+  assert_eq(back.cases[0].id, "1")
+
+  let folds = ds.kfold_splits(n_splits=2, seed=7UL)
+  assert_eq(folds.length(), 2)
+  assert_eq(folds[0].0.cases.length() + folds[0].1.cases.length(), 4)
+
+  let rep = @mooneval.evaluate_sync(
+    q => {
+      @mooneval.EvalOutput::new(
+        match q {
+          String("a") => Json::string("x")
+          String("b") => Json::string("y")
+          _ => Json::string("wrong")
+        },
+      )
+    },
+    ds.cases[:],
+    [@mooneval.exact_scorer()],
+  )
+  let (iqm, lo, hi) = rep.iqm_ci("exact")
+  assert_true(iqm >= 0.0 && lo <= hi)
+}
