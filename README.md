@@ -7,7 +7,8 @@ Offline and CI evaluation suite for AI agents and LLMs in MoonBit (`moontest` `S
 | Package | Responsibility |
 | :---: | :--- |
 | `mooneval` | `Case`, `EvalOutput`, `Dataset` (JSONL/CSV + fingerprint), 9 built-in scorers, `evaluate`/`evaluate_sync`, `Report::compare` (`moonstat`), `to_otel_attributes` (`moontel`) |
-| `cmd/main` | CLI executable via `mooncli` |
+| `cli` | Shared command-line specification and runner (`cli_spec`, `run_cli`) via `mooncli` |
+| `cmd/mooneval`, `cmd/meval`, `cmd/mev` | Three-tier CLI executable entry points delegating to `mooneval/cli` |
 | `laws` | Formally proved score bounds, pass-rate and dataset split invariants (`moon prove`) |
 
 ## Quick Start

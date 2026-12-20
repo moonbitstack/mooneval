@@ -1,0 +1,7 @@
+// Command-line specification and dispatch shared by mooneval, meval and mev.
+import {
+  "moonbitlang/core/json",
+  "moonbitstack/mooncli",
+  "moonbitstack/mooneval",
+  "moonbitstack/moonjson",
+}

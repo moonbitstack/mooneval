@@ -1,7 +1,0 @@
-pkgtype(kind: "executable")
-
-import {
-  "moonbitlang/core/json",
-  "moonbitstack/mooncli",
-  "moonbitstack/mooneval",
-}

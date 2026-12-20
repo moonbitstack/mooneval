@@ -1,0 +1,7 @@
+// Executable entry point for the meval command.
+import {
+  "moonbitlang/core/env",
+  "moonbitstack/mooneval/cli",
+}
+
+pkgtype(kind: "executable")
