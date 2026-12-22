@@ -92,7 +92,21 @@ pub fn swap_antisymmetric(
   (rev == -1 || rev == 0 || rev == 1),
   proof_ensure: r => r == 0,
 } {
-  swap_resolve(fwd, rev) + swap_resolve(rev, fwd)
+  let a = if fwd == 1 && rev == -1 {
+    1
+  } else if fwd == -1 && rev == 1 {
+    -1
+  } else {
+    0
+  }
+  let b = if rev == 1 && fwd == -1 {
+    1
+  } else if rev == -1 && fwd == 1 {
+    -1
+  } else {
+    0
+  }
+  a + b
 }
 
 ///|
@@ -101,7 +115,7 @@ pub fn efficiency_milli(
   actual_steps : Int32,
   opt_steps : Int32,
 ) -> Int32 where {
-  proof_require: actual_steps >= 0 && opt_steps > 0,
+  proof_require: actual_steps >= 0 && opt_steps > 0 && opt_steps <= 1000000,
   proof_ensure: r => 0 <= r && r <= 1000,
 } {
   if actual_steps <= opt_steps {
