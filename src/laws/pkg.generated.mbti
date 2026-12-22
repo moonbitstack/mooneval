@@ -6,9 +6,15 @@ pub fn clamp_score_milli(Int32) -> Int32
 
 pub fn delta_sign(Int32, Int32) -> Int32
 
+pub fn efficiency_milli(Int32, Int32) -> Int32
+
 pub fn pass_rate_milli(Int32, Int32) -> Int32
 
 pub fn sample_count_nonneg(Int32, Int32) -> Int32
+
+pub fn swap_antisymmetric(Int32, Int32) -> Int32
+
+pub fn swap_resolve(Int32, Int32) -> Int32
 
 pub fn train_split_size(Int32, Int32) -> Int32
 

@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooneval/rag"
+
+// Values
+pub fn citation_precision(ArrayView[Int32], Int32) -> Double
+
+pub fn hallucination(String, ArrayView[String], support_threshold? : Double) -> (Double, Array[String])
+
+pub fn noise_sensitivity(Double, Double) -> Double
+
+pub fn split_claims(String) -> Array[String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

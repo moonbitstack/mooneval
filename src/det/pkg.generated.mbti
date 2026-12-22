@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooneval/det"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn bleu(String, String, max_n? : Int32) -> Double
+
+pub fn edit_sim(String, String) -> Double
+
+pub fn json_pointer(@json.Json, String) -> @json.Json?
+
+pub fn missing_pointer(@json.Json, ArrayView[String]) -> String?
+
+pub fn pass_at_k(Int32, Int32, Int32) -> Double
+
+pub fn pointer_equal(@json.Json, @json.Json, String) -> Bool
+
+pub fn rouge_l(String, String) -> Double
+
+pub fn token_f1(String, String) -> Double
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

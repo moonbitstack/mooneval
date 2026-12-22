@@ -62,3 +62,51 @@ pub fn delta_sign(
     0
   }
 }
+
+///|
+/// Symmetric bidirectional verdict resolution: conflicting orderings map to tie (0).
+pub fn swap_resolve(
+  fwd : Int32,
+  rev : Int32,
+) -> Int32 where {
+  proof_require: (fwd == -1 || fwd == 0 || fwd == 1) &&
+  (rev == -1 || rev == 0 || rev == 1),
+  proof_ensure: r => r == -1 || r == 0 || r == 1,
+} {
+  if fwd == 1 && rev == -1 {
+    1
+  } else if fwd == -1 && rev == 1 {
+    -1
+  } else {
+    0
+  }
+}
+
+///|
+/// Swap-resolution anti-symmetry: reversing both inputs negates the resolved outcome.
+pub fn swap_antisymmetric(
+  fwd : Int32,
+  rev : Int32,
+) -> Int32 where {
+  proof_require: (fwd == -1 || fwd == 0 || fwd == 1) &&
+  (rev == -1 || rev == 0 || rev == 1),
+  proof_ensure: r => r == 0,
+} {
+  swap_resolve(fwd, rev) + swap_resolve(rev, fwd)
+}
+
+///|
+/// Efficiency penalty milli-score is always bounded in [0, 1000].
+pub fn efficiency_milli(
+  actual_steps : Int32,
+  opt_steps : Int32,
+) -> Int32 where {
+  proof_require: actual_steps >= 0 && opt_steps > 0,
+  proof_ensure: r => 0 <= r && r <= 1000,
+} {
+  if actual_steps <= opt_steps {
+    1000
+  } else {
+    opt_steps * 1000 / actual_steps
+  }
+}

@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooneval/curate"
+
+// Values
+pub fn hardness(ArrayView[Double]) -> Double
+
+pub fn mistakenness(ArrayView[Double], Int32) -> Double
+
+pub fn near_dups(ArrayView[Array[Double]], Double) -> Array[(Int32, Int32)]
+
+pub fn select_coreset(ArrayView[Array[Double]], Int32) -> Array[Int32]
+
+pub fn uniqueness(ArrayView[Array[Double]]) -> Array[Double]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

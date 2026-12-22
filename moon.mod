@@ -1,6 +1,6 @@
 name = "moonbitstack/mooneval"
 
-version = "0.1.3"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -16,16 +16,15 @@ keywords = [
   "rag",
   "trajectory",
   "regression",
-  "moonbit",
 ]
 
 description = "Offline and CI evaluation suite for AI agents and LLMs: datasets, deterministic/RAG/trajectory/LLM-as-Judge scorers, statistical regression testing, and OTLP export."
 
 import {
-  "moonbitstack/moondata@0.3.1",
+  "moonbitstack/moondata@0.3.2",
   "moonbitstack/moontest@0.1.3",
-  "moonbitstack/moonmuse@0.3.6",
-  "moonbitstack/moonstat@0.2.1",
+  "moonbitstack/moonmuse@0.4.0",
+  "moonbitstack/moonstat@0.2.2",
   "moonbitstack/mooncsv@0.1.2",
   "moonbitstack/moonjson@0.5.5",
   "moonbitstack/mooncli@0.1.2",

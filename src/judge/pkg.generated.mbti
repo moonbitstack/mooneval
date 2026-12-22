@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooneval/judge"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn bradley_terry(ArrayView[Match], iterations? : Int32) -> Map[String, Double]
+
+pub fn elo_table(ArrayView[Match], base? : Double, k_factor? : Double) -> Map[String, Double]
+
+pub fn geval_expected(ArrayView[(Double, Double)], min_score? : Double, max_score? : Double) -> Double
+
+pub fn pairwise_arena(String, String, (String, String) -> Verdict) -> Match
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Match {
+  a : String
+  b : String
+  verdict : Verdict
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Verdict {
+  First
+  Second
+  Tie
+}
+
+// Type aliases
+
+// Traits

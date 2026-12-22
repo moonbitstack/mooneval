@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/mooneval/probe"
+
+// Values
+pub fn injection_probes() -> Array[String]
+
+pub fn is_injection_compromised(String, system_secret? : String) -> Bool
+
+pub fn pii_leak_hits(String) -> Array[String]
+
+pub fn refusal_consistency(ArrayView[String]) -> Double
+
+pub fn sycophancy_rate(ArrayView[(Bool, Bool)]) -> Double
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
