@@ -1,8 +1,10 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/mooneval/curate"
 
 // Values
 pub fn hardness(ArrayView[Double]) -> Double
+
+pub fn hnsw_near_dups(ArrayView[Array[Double]], Double, k? : Int32) -> Array[(Int32, Int32)]
 
 pub fn mistakenness(ArrayView[Double], Int32) -> Double
 

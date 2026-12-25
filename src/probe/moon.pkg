@@ -1,1 +1,4 @@
 // Pure prompt-injection and safety evaluation probes.
+import {
+  "moonbitstack/moonregex",
+}

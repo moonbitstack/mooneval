@@ -21,4 +21,13 @@ test "det: lexical metrics, unbiased pass@k, and RFC 6901 JSON Pointer" {
     @det.missing_pointer(doc, ["/a/b/0", "/a/missing"]),
     Some("/a/missing"),
   )
+  let schema : Json = {
+    "type": "object",
+    "required": ["answer"],
+    "properties": { "answer": { "type": "string" } },
+  }
+  assert_eq(@det.schema_faults(schema, { "answer": "ok" }).length(), 0)
+  assert_true(@det.schema_faults(schema, { "answer": 42 }).length() > 0)
+  assert_true(@det.regex_matches("score=[0-9]+", "final score=98 pts"))
+  assert_false(@det.regex_matches("score=[0-9]+", "no numeric score"))
 }

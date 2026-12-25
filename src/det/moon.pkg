@@ -1,3 +1,6 @@
 import {
   "moonbitlang/core/math",
+  "moonbitstack/moonregex",
+  "moonbitstack/moonregex/parse" @regex_parse,
+  "moonbitstack/moonschema",
 }

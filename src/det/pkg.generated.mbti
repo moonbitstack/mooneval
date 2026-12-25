@@ -1,8 +1,10 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/mooneval/det"
 
 import {
   "moonbitlang/core/json",
+  "moonbitstack/moonregex/parse",
+  "moonbitstack/moonschema",
 }
 
 // Values
@@ -18,7 +20,11 @@ pub fn pass_at_k(Int32, Int32, Int32) -> Double
 
 pub fn pointer_equal(@json.Json, @json.Json, String) -> Bool
 
+pub fn regex_matches(StringView, String) -> Bool raise @parse.Refused
+
 pub fn rouge_l(String, String) -> Double
+
+pub fn schema_faults(@json.Json, @json.Json) -> Array[String] raise @moonschema.Refused
 
 pub fn token_f1(String, String) -> Double
 

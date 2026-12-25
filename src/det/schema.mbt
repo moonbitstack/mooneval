@@ -67,3 +67,23 @@ pub fn pointer_equal(actual : Json, expected : Json, pointer : String) -> Bool {
     _ => false
   }
 }
+
+///|
+/// Validate `instance` against a JSON Schema document via `moonschema`,
+/// returning the list of failing instance JSON Pointer paths (empty if valid).
+pub fn schema_faults(
+  schema_doc : Json,
+  instance : Json,
+) -> Array[String] raise @moonschema.Refused {
+  let schema = @moonschema.Schema::new(schema_doc)
+  schema.faults(instance).map(fn(f) { f.at })
+}
+
+///|
+/// Evaluate whether `text` matches regular expression `pattern` via `moonregex`.
+pub fn regex_matches(
+  pattern : StringView,
+  text : String,
+) -> Bool raise @regex_parse.Refused {
+  @moonregex.search(pattern, text) is Some(_)
+}

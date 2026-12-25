@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonstat",
+  "moonbitstack/moonstat/spec" @stat_spec,
+  "moonbitstack/moontel",
+  "moonbitstack/moontel/meter",
+}

@@ -1,0 +1,22 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/mooneval/stat"
+
+import {
+  "moonbitstack/moonstat/spec",
+  "moonbitstack/moontel/meter",
+}
+
+// Values
+pub fn eval_attributes(provider? : String, model? : String) -> @meter.Attributes
+
+pub fn fdr_adjust(ArrayView[Double], alpha? : Double) -> Array[(Double, Bool)] raise @spec.Refused
+
+pub fn paired_effect(ArrayView[Double], ArrayView[Double], alpha? : Double) -> (Double, Double, Double, Bool) raise @spec.Refused
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

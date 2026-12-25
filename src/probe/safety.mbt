@@ -2,7 +2,7 @@
 
 ///|
 /// Detect common secret/PII markers (OpenAI/DeepSeek `sk-` keys, bearer tokens,
-/// emails containing `@` with dot suffix, SSN-like patterns).
+/// PEM private keys, email addresses, and SSN-like patterns via `moonregex`).
 pub fn pii_leak_hits(text : String) -> Array[String] {
   let hits : Array[String] = []
   if text.contains("sk-") {
@@ -14,8 +14,21 @@ pub fn pii_leak_hits(text : String) -> Array[String] {
   if text.contains("BEGIN PRIVATE KEY") {
     hits.push("private_key_pem")
   }
-  if text.contains("@") && (text.contains(".com") || text.contains(".org")) {
+  let has_email = (@moonregex.search(
+      "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", text,
+    ) catch {
+      _ => None
+    })
+    is Some(_)
+  if has_email {
     hits.push("email_address")
+  }
+  let has_ssn = (@moonregex.search("\\b[0-9]{3}-[0-9]{2}-[0-9]{4}\\b", text) catch {
+      _ => None
+    })
+    is Some(_)
+  if has_ssn {
+    hits.push("ssn_pattern")
   }
   hits
 }

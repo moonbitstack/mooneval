@@ -1,3 +1,4 @@
 import {
   "moonbitlang/core/math",
+  "moonbitstack/moonvec/index",
 }
