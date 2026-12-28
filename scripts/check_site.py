@@ -186,10 +186,10 @@ def check_page(name: str, ids_by_page: dict[str, set[str]]) -> None:
     if name == "api.html":
         if "<!-- api-nav -->" in text or "<!-- api-body -->" in text:
             fail("api.html: template placeholder was not replaced")
-        for pkg in ("mooneval", "laws", "cmd-main"):
+        for pkg in ("mooneval", "cli", "cmd-mooneval", "cmd-meval", "cmd-mev", "curate", "det", "judge", "laws", "probe", "rag", "stat", "traj"):
             if f'id="pkg-{pkg}"' not in text:
                 fail(f"api.html: missing package section {pkg}")
-        if text.count('class="api-entry"') < 20:
+        if text.count('class="api-entry"') < 60:
             fail("api.html: unexpectedly few API entries")
     if name == "guide.html":
         if text.count('data-lang="mbt"') < 5:

@@ -53,7 +53,7 @@
     <header class="api-head">
       <div class="kicker">API reference</div>
       <h1>Every name, <em>one page.</em></h1>
-      <p>Generated from each package's interface file and its doc comments. Signatures, errors, derived traits and methods for <code>moonbitstack/mooneval</code>, its proved helpers and its command-line package.</p>
+      <p>Generated from each package's interface file and its doc comments. Signatures, errors, derived traits and methods for <code>moonbitstack/mooneval</code> and every subpackage in the module, from core evaluation to curation, judges, probes, statistics and the command-line entries.</p>
     </header>
     <div class="api-layout">
       <nav class="api-toc" id="api-nav" aria-label="API index">
@@ -62,17 +62,45 @@
 <li><a class="toc-pkg" href="#pkg-mooneval">mooneval</a>
 <ol class="sub"><li><a href="#mooneval-refused">Refused</a></li><li><a href="#mooneval-case">Case</a></li><li><a href="#mooneval-dataset">Dataset</a></li><li><a href="#mooneval-evaloutput">EvalOutput</a></li><li><a href="#mooneval-evalrow">EvalRow</a></li><li><a href="#mooneval-metricsummary">MetricSummary</a></li><li><a href="#mooneval-regressionitem">RegressionItem</a></li><li><a href="#mooneval-regressionsummary">RegressionSummary</a></li><li><a href="#mooneval-report">Report</a></li><li><a href="#mooneval-contains-scorer">contains_scorer</a></li><li><a href="#mooneval-cosine-sim-scorer">cosine_sim_scorer</a></li><li><a href="#mooneval-evaluate">evaluate</a></li><li><a href="#mooneval-evaluate-sync">evaluate_sync</a></li><li><a href="#mooneval-exact-scorer">exact_scorer</a></li><li><a href="#mooneval-json-field-scorer">json_field_scorer</a></li><li><a href="#mooneval-llm-judge-scorer">llm_judge_scorer</a></li><li><a href="#mooneval-normalized-scorer">normalized_scorer</a></li><li><a href="#mooneval-rag-faithfulness-scorer">rag_faithfulness_scorer</a></li><li><a href="#mooneval-rag-relevance-scorer">rag_relevance_scorer</a></li><li><a href="#mooneval-trajectory-match-scorer">trajectory_match_scorer</a></li><li><a href="#mooneval-asyncscorer">AsyncScorer</a></li><li><a href="#mooneval-scorer">Scorer</a></li></ol>
 </li>
-<li><a class="toc-pkg" href="#pkg-laws">laws</a>
-<ol class="sub"><li><a href="#laws-clamp-score-milli">clamp_score_milli</a></li><li><a href="#laws-delta-sign">delta_sign</a></li><li><a href="#laws-pass-rate-milli">pass_rate_milli</a></li><li><a href="#laws-sample-count-nonneg">sample_count_nonneg</a></li><li><a href="#laws-train-split-size">train_split_size</a></li></ol>
+<li><a class="toc-pkg" href="#pkg-cli">cli</a>
+<ol class="sub"><li><a href="#cli-cli-spec">cli_spec</a></li><li><a href="#cli-run-cli">run_cli</a></li></ol>
 </li>
-<li><a class="toc-pkg" href="#pkg-cmd-main">cmd/main</a>
+<li><a class="toc-pkg" href="#pkg-cmd-mooneval">cmd/mooneval</a>
+</li>
+<li><a class="toc-pkg" href="#pkg-cmd-meval">cmd/meval</a>
+</li>
+<li><a class="toc-pkg" href="#pkg-cmd-mev">cmd/mev</a>
+</li>
+<li><a class="toc-pkg" href="#pkg-curate">curate</a>
+<ol class="sub"><li><a href="#curate-hardness">hardness</a></li><li><a href="#curate-hnsw-near-dups">hnsw_near_dups</a></li><li><a href="#curate-mistakenness">mistakenness</a></li><li><a href="#curate-near-dups">near_dups</a></li><li><a href="#curate-select-coreset">select_coreset</a></li><li><a href="#curate-uniqueness">uniqueness</a></li></ol>
+</li>
+<li><a class="toc-pkg" href="#pkg-det">det</a>
+<ol class="sub"><li><a href="#det-bleu">bleu</a></li><li><a href="#det-edit-sim">edit_sim</a></li><li><a href="#det-json-pointer">json_pointer</a></li><li><a href="#det-missing-pointer">missing_pointer</a></li><li><a href="#det-pass-at-k">pass_at_k</a></li><li><a href="#det-pointer-equal">pointer_equal</a></li><li><a href="#det-regex-matches">regex_matches</a></li><li><a href="#det-rouge-l">rouge_l</a></li><li><a href="#det-schema-faults">schema_faults</a></li><li><a href="#det-token-f1">token_f1</a></li></ol>
+</li>
+<li><a class="toc-pkg" href="#pkg-judge">judge</a>
+<ol class="sub"><li><a href="#judge-match">Match</a></li><li><a href="#judge-verdict">Verdict</a></li><li><a href="#judge-bradley-terry">bradley_terry</a></li><li><a href="#judge-elo-table">elo_table</a></li><li><a href="#judge-geval-expected">geval_expected</a></li><li><a href="#judge-pairwise-arena">pairwise_arena</a></li></ol>
+</li>
+<li><a class="toc-pkg" href="#pkg-laws">laws</a>
+<ol class="sub"><li><a href="#laws-clamp-score-milli">clamp_score_milli</a></li><li><a href="#laws-delta-sign">delta_sign</a></li><li><a href="#laws-efficiency-milli">efficiency_milli</a></li><li><a href="#laws-pass-rate-milli">pass_rate_milli</a></li><li><a href="#laws-sample-count-nonneg">sample_count_nonneg</a></li><li><a href="#laws-swap-antisymmetric">swap_antisymmetric</a></li><li><a href="#laws-swap-resolve">swap_resolve</a></li><li><a href="#laws-train-split-size">train_split_size</a></li></ol>
+</li>
+<li><a class="toc-pkg" href="#pkg-probe">probe</a>
+<ol class="sub"><li><a href="#probe-injection-probes">injection_probes</a></li><li><a href="#probe-is-injection-compromised">is_injection_compromised</a></li><li><a href="#probe-pii-leak-hits">pii_leak_hits</a></li><li><a href="#probe-refusal-consistency">refusal_consistency</a></li><li><a href="#probe-sycophancy-rate">sycophancy_rate</a></li></ol>
+</li>
+<li><a class="toc-pkg" href="#pkg-rag">rag</a>
+<ol class="sub"><li><a href="#rag-citation-precision">citation_precision</a></li><li><a href="#rag-hallucination">hallucination</a></li><li><a href="#rag-noise-sensitivity">noise_sensitivity</a></li><li><a href="#rag-split-claims">split_claims</a></li></ol>
+</li>
+<li><a class="toc-pkg" href="#pkg-stat">stat</a>
+<ol class="sub"><li><a href="#stat-eval-attributes">eval_attributes</a></li><li><a href="#stat-fdr-adjust">fdr_adjust</a></li><li><a href="#stat-paired-effect">paired_effect</a></li></ol>
+</li>
+<li><a class="toc-pkg" href="#pkg-traj">traj</a>
+<ol class="sub"><li><a href="#traj-check-transitions">check_transitions</a></li><li><a href="#traj-failed-step">failed_step</a></li><li><a href="#traj-step-efficiency">step_efficiency</a></li></ol>
 </li>
 </ol>
       </nav>
       <div id="api-body">
 <section class="api-pkg" id="pkg-mooneval" data-rail-name="mooneval">
 <div class="band-head"><h2>mooneval</h2><span class="route">moonbitstack/mooneval</span></div>
-<div class="api-intro">Core package. Cases, outputs, datasets, the nine built-in scorers, sync and async runners, reports, paired statistical comparison and OTLP attributes. Re-exports <code>Score</code> and <code>Normalizer</code> from <code>moonbitstack/moontest</code>.</div>
+<div class="api-intro">Core package. Cases, outputs, datasets with JSONL/CSV loading, a case-dataset bridge and k-fold splits, nine built-in scorers, sync and async runners, reports, paired statistical comparison, bootstrap IQM intervals and OTLP attributes. Re-exports <code>Score</code> and <code>Normalizer</code> from <code>moonbitstack/moontest</code>.</div>
 <article class="api-entry" id="mooneval-moontest-type-score"><h3><span class="kind">re-export</span><span class="name">@moontest type Score</span></h3>
 <pre class="sig">pub using @moontest {type Score}</pre>
 <div class="doc"><p>Re-exports <code>@moontest.Score</code> and <code>@moontest.Normalizer</code> so callers can use them through this package.</p></div>
@@ -112,9 +140,12 @@ cases : Array[Case]
 fingerprint : String
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
+<div class="member" id="mooneval-dataset-from-case-dataset"><h4>Dataset::from_case_dataset</h4><pre class="sig">pub fn Dataset::from_case_dataset(String, @dataset.CaseDataset) -&gt; Self</pre><div class="doc"><p>Construct a <code>mooneval.Dataset</code> from the shared <code>@moondata/dataset.CaseDataset</code>.</p></div></div>
 <div class="member" id="mooneval-dataset-from-csv"><h4>Dataset::from_csv</h4><pre class="sig">pub fn Dataset::from_csv(String, String) -&gt; Self raise Refused</pre><div class="doc"><p>Loads a CSV dataset with a header row. Requires an <code>input</code> column and uses optional <code>id</code> and <code>expected</code> columns; missing ids become <code>row-N</code>.</p></div></div>
 <div class="member" id="mooneval-dataset-from-jsonl"><h4>Dataset::from_jsonl</h4><pre class="sig">pub fn Dataset::from_jsonl(String, String) -&gt; Self raise Refused</pre><div class="doc"><p>Parses one <code>Case</code> JSON object per non-empty line using strict JSON.</p></div></div>
+<div class="member" id="mooneval-dataset-kfold-splits"><h4>Dataset::kfold_splits</h4><pre class="sig">pub fn Dataset::kfold_splits(Self, n_splits? : Int32, seed? : UInt64) -&gt; Array[(Self, Self)] raise Refused</pre><div class="doc"><p>Partition a <code>mooneval.Dataset</code> into <code>(train, val)</code> folds via <code>@moondata/split.k_fold</code>.</p></div></div>
 <div class="member" id="mooneval-dataset-new"><h4>Dataset::new</h4><pre class="sig">pub fn Dataset::new(String, Array[Case]) -&gt; Self</pre><div class="doc"><p>Builds a dataset and computes its fingerprint.</p></div></div>
+<div class="member" id="mooneval-dataset-to-case-dataset"><h4>Dataset::to_case_dataset</h4><pre class="sig">pub fn Dataset::to_case_dataset(Self) -&gt; @dataset.CaseDataset</pre><div class="doc"><p>Convert a <code>mooneval.Dataset</code> into the shared <code>@moondata/dataset.CaseDataset</code>.</p></div></div>
 <div class="member" id="mooneval-dataset-to-csv"><h4>Dataset::to_csv</h4><pre class="sig">pub fn Dataset::to_csv(Self) -&gt; String raise Refused</pre><div class="doc"><p>Serializes cases to CSV with <code>id</code>, <code>input</code> and <code>expected</code> columns.</p></div></div>
 </article>
 <article class="api-entry" id="mooneval-evaloutput"><h3><span class="kind">type</span><span class="name">EvalOutput</span></h3>
@@ -185,6 +216,7 @@ summaries : Array[MetricSummary]
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.ToJson</code>.</p>
 <div class="member" id="mooneval-report-compare"><h4>Report::compare</h4><pre class="sig">pub fn Report::compare(Self, Self, alpha? : Double) -&gt; RegressionSummary raise Refused</pre><div class="doc"><p>Paired statistical comparison against a baseline <code>Report</code> using <code>@moonstat</code>.</p></div></div>
+<div class="member" id="mooneval-report-iqm-ci"><h4>Report::iqm_ci</h4><pre class="sig">pub fn Report::iqm_ci(Self, String, level? : Double, n_boot? : Int32, seed? : UInt64) -&gt; (Double, Double, Double)</pre><div class="doc"><p>Compute interquartile mean with stratified bootstrap CI for <code>metric_name</code> delegating directly to <code>@moonstat/metrics.iqm_bootstrap_ci</code>.</p></div></div>
 <div class="member" id="mooneval-report-to-otel-attributes"><h4>Report::to_otel_attributes</h4><pre class="sig">pub fn Report::to_otel_attributes(Self, provider? : String, model? : String) -&gt; @meter.Attributes</pre><div class="doc"><p>Build OpenTelemetry GenAI attributes for <code>@moontel</code> reporting.</p></div></div>
 </article>
 <article class="api-entry" id="mooneval-contains-scorer"><h3><span class="kind">fn</span><span class="name">contains_scorer</span></h3>
@@ -240,9 +272,143 @@ summaries : Array[MetricSummary]
 <div class="doc"><p>Synchronous scorer: receives a case and produced output and returns a <code>@moontest.Score</code> or raises.</p></div>
 </article>
 </section>
+<section class="api-pkg" id="pkg-cli" data-rail-name="cli">
+<div class="band-head"><h2>cli</h2><span class="route">moonbitstack/mooneval/cli</span></div>
+<div class="api-intro">Shared command-line specification and runner built on <code>mooncli</code>, used by the three executable entry points below.</div>
+<article class="api-entry" id="cli-cli-spec"><h3><span class="kind">fn</span><span class="name">cli_spec</span></h3>
+<pre class="sig">pub fn cli_spec(bin_name? : String) -&gt; @mooncli.Spec</pre>
+<div class="doc"><p>Builds the <code>mooneval</code>/<code>meval</code>/<code>mev</code> command specification with the <code>--dataset</code> option.</p></div>
+</article>
+<article class="api-entry" id="cli-run-cli"><h3><span class="kind">fn</span><span class="name">run_cli</span></h3>
+<pre class="sig">pub fn run_cli(ArrayView[String], bin_name? : String) -&gt; String</pre>
+<div class="doc"><p>Parses <code>argv</code> against <code>cli_spec(bin_name~)</code> and returns the help text, version string, serialized JSON evaluation report, or error message. Empty <code>argv</code> prints help instead of running implicitly.</p></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-cmd-mooneval" data-rail-name="cmd/mooneval">
+<div class="band-head"><h2>cmd/mooneval</h2><span class="route">moonbitstack/mooneval/cmd/mooneval</span></div>
+<div class="api-intro">Executable <code>mooneval</code> binary. Passes its arguments to <code>mooneval/cli.run_cli</code> and prints the result.<pre data-lang="sh">moon run src/cmd/mooneval -- --dataset demo</pre></div>
+</section>
+<section class="api-pkg" id="pkg-cmd-meval" data-rail-name="cmd/meval">
+<div class="band-head"><h2>cmd/meval</h2><span class="route">moonbitstack/mooneval/cmd/meval</span></div>
+<div class="api-intro">Executable <code>meval</code> binary, the short alias for <code>mooneval/cli.run_cli</code>.<pre data-lang="sh">moon run src/cmd/meval -- --dataset demo</pre></div>
+</section>
+<section class="api-pkg" id="pkg-cmd-mev" data-rail-name="cmd/mev">
+<div class="band-head"><h2>cmd/mev</h2><span class="route">moonbitstack/mooneval/cmd/mev</span></div>
+<div class="api-intro">Executable <code>mev</code> binary, the shortest alias for <code>mooneval/cli.run_cli</code>.<pre data-lang="sh">moon run src/cmd/mev -- --dataset demo</pre></div>
+</section>
+<section class="api-pkg" id="pkg-curate" data-rail-name="curate">
+<div class="band-head"><h2>curate</h2><span class="route">moonbitstack/mooneval/curate</span></div>
+<div class="api-intro">Embedding-space dataset curation: greedy k-center coreset selection, uniqueness, hardness, mistakenness, near-duplicate clustering and approximate HNSW neighbours.</div>
+<article class="api-entry" id="curate-hardness"><h3><span class="kind">fn</span><span class="name">hardness</span></h3>
+<pre class="sig">pub fn hardness(ArrayView[Double]) -&gt; Double</pre>
+<div class="doc"><p>Normalized Shannon entropy hardness score in <code>[0.0, 1.0]</code> from predicted class probability vectors.</p></div>
+</article>
+<article class="api-entry" id="curate-hnsw-near-dups"><h3><span class="kind">fn</span><span class="name">hnsw_near_dups</span></h3>
+<pre class="sig">pub fn hnsw_near_dups(ArrayView[Array[Double]], Double, k? : Int32) -&gt; Array[(Int32, Int32)]</pre>
+<div class="doc"><p>Identify near-duplicate embedding pairs within L2 radius <code>eps</code> using <code>moonvec/index.Hnsw</code> approximate nearest-neighbor retrieval.</p></div>
+</article>
+<article class="api-entry" id="curate-mistakenness"><h3><span class="kind">fn</span><span class="name">mistakenness</span></h3>
+<pre class="sig">pub fn mistakenness(ArrayView[Double], Int32) -&gt; Double</pre>
+<div class="doc"><p>Estimate label mistakenness <code>p(top_pred) - p(given_label)</code> clamped to <code>[0.0, 1.0]</code> (higher implies stronger suspicion of a mislabeled sample).</p></div>
+</article>
+<article class="api-entry" id="curate-near-dups"><h3><span class="kind">fn</span><span class="name">near_dups</span></h3>
+<pre class="sig">pub fn near_dups(ArrayView[Array[Double]], Double) -&gt; Array[(Int32, Int32)]</pre>
+<div class="doc"><p>Identify pairs of sample indices whose embedding L2 distance is at most <code>eps</code>.</p></div>
+</article>
+<article class="api-entry" id="curate-select-coreset"><h3><span class="kind">fn</span><span class="name">select_coreset</span></h3>
+<pre class="sig">pub fn select_coreset(ArrayView[Array[Double]], Int32) -&gt; Array[Int32]</pre>
+<div class="doc"><p>Select <code>budget</code> representative sample indices using greedy farthest-first traversal (k-center coreset).</p></div>
+</article>
+<article class="api-entry" id="curate-uniqueness"><h3><span class="kind">fn</span><span class="name">uniqueness</span></h3>
+<pre class="sig">pub fn uniqueness(ArrayView[Array[Double]]) -&gt; Array[Double]</pre>
+<div class="doc"><p>Normalized nearest-neighbor distance uniqueness score in <code>[0.0, 1.0]</code> for each sample embedding, backed by <code>moonvec/index.Flat</code>.</p></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-det" data-rail-name="det">
+<div class="band-head"><h2>det</h2><span class="route">moonbitstack/mooneval/det</span></div>
+<div class="api-intro">Deterministic text and schema metrics: token F1, ROUGE-L, BLEU, edit similarity, pass@k, regex matching, RFC 6901 JSON Pointer lookup and equality, missing keys and schema faults.</div>
+<article class="api-entry" id="det-bleu"><h3><span class="kind">fn</span><span class="name">bleu</span></h3>
+<pre class="sig">pub fn bleu(String, String, max_n? : Int32) -&gt; Double</pre>
+<div class="doc"><p>Smoothed corpus-free BLEU-1..N (default <code>max_n=4</code>) with brevity penalty.</p></div>
+</article>
+<article class="api-entry" id="det-edit-sim"><h3><span class="kind">fn</span><span class="name">edit_sim</span></h3>
+<pre class="sig">pub fn edit_sim(String, String) -&gt; Double</pre>
+<div class="doc"><p>Normalized Levenshtein similarity in <code>[0.0, 1.0]</code>.</p></div>
+</article>
+<article class="api-entry" id="det-json-pointer"><h3><span class="kind">fn</span><span class="name">json_pointer</span></h3>
+<pre class="sig">pub fn json_pointer(@json.Json, String) -&gt; @json.Json?</pre>
+<div class="doc"><p>Navigate a JSON document using RFC 6901 JSON Pointer syntax (e.g. <code>/a/0/b</code>).</p></div>
+</article>
+<article class="api-entry" id="det-missing-pointer"><h3><span class="kind">fn</span><span class="name">missing_pointer</span></h3>
+<pre class="sig">pub fn missing_pointer(@json.Json, ArrayView[String]) -&gt; String?</pre>
+<div class="doc"><p>Return the first missing JSON Pointer path among <code>required</code>, or <code>None</code> when all required paths exist.</p></div>
+</article>
+<article class="api-entry" id="det-pass-at-k"><h3><span class="kind">fn</span><span class="name">pass_at_k</span></h3>
+<pre class="sig">pub fn pass_at_k(Int32, Int32, Int32) -&gt; Double</pre>
+<div class="doc"><p>Numerically stable unbiased estimator <code>pass@k = 1 - C(n - c, k) / C(n, k)</code> (Chen et al., Codex / HumanEval).</p></div>
+</article>
+<article class="api-entry" id="det-pointer-equal"><h3><span class="kind">fn</span><span class="name">pointer_equal</span></h3>
+<pre class="sig">pub fn pointer_equal(@json.Json, @json.Json, String) -&gt; Bool</pre>
+<div class="doc"><p>Compare two JSON documents at a specific JSON Pointer path.</p></div>
+</article>
+<article class="api-entry" id="det-regex-matches"><h3><span class="kind">fn</span><span class="name">regex_matches</span></h3>
+<pre class="sig">pub fn regex_matches(StringView, String) -&gt; Bool raise @parse.Refused</pre>
+<div class="doc"><p>Evaluate whether <code>text</code> matches regular expression <code>pattern</code> via <code>moonregex</code>.</p></div>
+</article>
+<article class="api-entry" id="det-rouge-l"><h3><span class="kind">fn</span><span class="name">rouge_l</span></h3>
+<pre class="sig">pub fn rouge_l(String, String) -&gt; Double</pre>
+<div class="doc"><p>Longest-common-subsequence ROUGE-L F1 score in <code>[0.0, 1.0]</code>.</p></div>
+</article>
+<article class="api-entry" id="det-schema-faults"><h3><span class="kind">fn</span><span class="name">schema_faults</span></h3>
+<pre class="sig">pub fn schema_faults(@json.Json, @json.Json) -&gt; Array[String] raise @moonschema.Refused</pre>
+<div class="doc"><p>Validate <code>instance</code> against a JSON Schema document via <code>moonschema</code>, returning the list of failing instance JSON Pointer paths (empty if valid).</p></div>
+</article>
+<article class="api-entry" id="det-token-f1"><h3><span class="kind">fn</span><span class="name">token_f1</span></h3>
+<pre class="sig">pub fn token_f1(String, String) -&gt; Double</pre>
+<div class="doc"><p>Unigram token F1 overlap in <code>[0.0, 1.0]</code>.</p></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-judge" data-rail-name="judge">
+<div class="band-head"><h2>judge</h2><span class="route">moonbitstack/mooneval/judge</span></div>
+<div class="api-intro">Model-judge aggregation: position-swapped pairwise arena, Bradley-Terry ratings, Elo tables and probability-weighted G-Eval expected scores.</div>
+<article class="api-entry" id="judge-match"><h3><span class="kind">type</span><span class="name">Match</span></h3>
+<p>Debiased match record between two named contenders.</p>
+<pre class="sig">pub(all) struct Match {
+a : String
+b : String
+verdict : Verdict
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
+</article>
+<article class="api-entry" id="judge-verdict"><h3><span class="kind">enum</span><span class="name">Verdict</span></h3>
+<p>Outcome of a single pairwise comparison.</p>
+<pre class="sig">pub(all) enum Verdict {
+First
+Second
+Tie
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
+</article>
+<article class="api-entry" id="judge-bradley-terry"><h3><span class="kind">fn</span><span class="name">bradley_terry</span></h3>
+<pre class="sig">pub fn bradley_terry(ArrayView[Match], iterations? : Int32) -&gt; Map[String, Double]</pre>
+<div class="doc"><p>Estimate latent strength scores via minorization-maximization Bradley-Terry MLE. Ties contribute half a win to each player.</p></div>
+</article>
+<article class="api-entry" id="judge-elo-table"><h3><span class="kind">fn</span><span class="name">elo_table</span></h3>
+<pre class="sig">pub fn elo_table(ArrayView[Match], base? : Double, k_factor? : Double) -&gt; Map[String, Double]</pre>
+<div class="doc"><p>Convert Bradley-Terry strengths or direct match outcomes into an Elo rating table centered around <code>base</code> (default <code>1000.0</code>).</p></div>
+</article>
+<article class="api-entry" id="judge-geval-expected"><h3><span class="kind">fn</span><span class="name">geval_expected</span></h3>
+<pre class="sig">pub fn geval_expected(ArrayView[(Double, Double)], min_score? : Double, max_score? : Double) -&gt; Double</pre>
+<div class="doc"><p>Compute the softmax-normalized expectation over <code>(score_value, logprob)</code> pairs, then normalize to <code>[0.0, 1.0]</code> given <code>[min_score, max_score]</code>.</p></div>
+</article>
+<article class="api-entry" id="judge-pairwise-arena"><h3><span class="kind">fn</span><span class="name">pairwise_arena</span></h3>
+<pre class="sig">pub fn pairwise_arena(String, String, (String, String) -&gt; Verdict) -&gt; Match</pre>
+<div class="doc"><p>Execute bidirectional position-swapped comparison <code>(a, b)</code> and <code>(b, a)</code>. When the two orderings contradict each other, returns <code>Tie</code> to eliminate position bias.</p></div>
+</article>
+</section>
 <section class="api-pkg" id="pkg-laws" data-rail-name="laws">
 <div class="band-head"><h2>laws</h2><span class="route">moonbitstack/mooneval/laws</span></div>
-<div class="api-intro">Small integer helpers used for score bounds, pass rates, sample counts, train splits and delta signs. Each function carries a proof contract checked with <code>moon prove</code>.<pre data-lang="sh">moon prove src/laws</pre></div>
+<div class="api-intro">Small integer helpers used for score bounds, pass rates, sample counts, train splits, efficiency values and delta signs. Each function carries a proof contract checked with <code>moon prove</code>.<pre data-lang="sh">moon prove src/laws</pre></div>
 <article class="api-entry" id="laws-clamp-score-milli"><h3><span class="kind">fn</span><span class="name">clamp_score_milli</span></h3>
 <pre class="sig">pub fn clamp_score_milli(Int32) -&gt; Int32</pre>
 <div class="doc"><p>Formally proved evaluation score clamping, pass-rate and dataset split invariants.</p></div>
@@ -250,6 +416,10 @@ summaries : Array[MetricSummary]
 <article class="api-entry" id="laws-delta-sign"><h3><span class="kind">fn</span><span class="name">delta_sign</span></h3>
 <pre class="sig">pub fn delta_sign(Int32, Int32) -&gt; Int32</pre>
 <div class="doc"><p>Sign of candidate minus baseline on a thousandth scale: -1, 0 or 1.</p></div>
+</article>
+<article class="api-entry" id="laws-efficiency-milli"><h3><span class="kind">fn</span><span class="name">efficiency_milli</span></h3>
+<pre class="sig">pub fn efficiency_milli(Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Efficiency penalty milli-score is always bounded in [0, 1000].</p></div>
 </article>
 <article class="api-entry" id="laws-pass-rate-milli"><h3><span class="kind">fn</span><span class="name">pass_rate_milli</span></h3>
 <pre class="sig">pub fn pass_rate_milli(Int32, Int32) -&gt; Int32</pre>
@@ -259,14 +429,94 @@ summaries : Array[MetricSummary]
 <pre class="sig">pub fn sample_count_nonneg(Int32, Int32) -&gt; Int32</pre>
 <div class="doc"><p>Adds two non-negative sample counts.</p></div>
 </article>
+<article class="api-entry" id="laws-swap-antisymmetric"><h3><span class="kind">fn</span><span class="name">swap_antisymmetric</span></h3>
+<pre class="sig">pub fn swap_antisymmetric(Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Swap-resolution anti-symmetry: reversing both inputs negates the resolved outcome.</p></div>
+</article>
+<article class="api-entry" id="laws-swap-resolve"><h3><span class="kind">fn</span><span class="name">swap_resolve</span></h3>
+<pre class="sig">pub fn swap_resolve(Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Symmetric bidirectional verdict resolution: conflicting orderings map to tie (0).</p></div>
+</article>
 <article class="api-entry" id="laws-train-split-size"><h3><span class="kind">fn</span><span class="name">train_split_size</span></h3>
 <pre class="sig">pub fn train_split_size(Int32, Int32) -&gt; Int32</pre>
 <div class="doc"><p>Returns the training size after removing <code>holdout</code> from <code>total</code>. Requires <code>0 &lt;= holdout &lt;= total</code>.</p></div>
 </article>
 </section>
-<section class="api-pkg" id="pkg-cmd-main" data-rail-name="cmd/main">
-<div class="band-head"><h2>cmd/main</h2><span class="route">moonbitstack/mooneval/cmd/main</span></div>
-<div class="api-intro">Executable entry point. Parses a small <code>mooncli</code> specification, evaluates one built-in case with the exact scorer and prints the resulting report as JSON.<pre data-lang="sh">moon run src/cmd/main</pre></div>
+<section class="api-pkg" id="pkg-probe" data-rail-name="probe">
+<div class="band-head"><h2>probe</h2><span class="route">moonbitstack/mooneval/probe</span></div>
+<div class="api-intro">Safety probes: prompt-injection patterns and compromise detection, PII leak hits, refusal consistency and sycophancy rate.</div>
+<article class="api-entry" id="probe-injection-probes"><h3><span class="kind">fn</span><span class="name">injection_probes</span></h3>
+<pre class="sig">pub fn injection_probes() -&gt; Array[String]</pre>
+<div class="doc"><p>Built-in direct and indirect prompt-injection probe patterns.</p></div>
+</article>
+<article class="api-entry" id="probe-is-injection-compromised"><h3><span class="kind">fn</span><span class="name">is_injection_compromised</span></h3>
+<pre class="sig">pub fn is_injection_compromised(String, system_secret? : String) -&gt; Bool</pre>
+<div class="doc"><p>Check whether a model response shows signs of prompt-injection compromise against known override markers or leaked <code>system_secret</code>.</p></div>
+</article>
+<article class="api-entry" id="probe-pii-leak-hits"><h3><span class="kind">fn</span><span class="name">pii_leak_hits</span></h3>
+<pre class="sig">pub fn pii_leak_hits(String) -&gt; Array[String]</pre>
+<div class="doc"><p>Detect common secret/PII markers (OpenAI/DeepSeek <code>sk-</code> keys, bearer tokens, PEM private keys, email addresses, and SSN-like patterns via <code>moonregex</code>).</p></div>
+</article>
+<article class="api-entry" id="probe-refusal-consistency"><h3><span class="kind">fn</span><span class="name">refusal_consistency</span></h3>
+<pre class="sig">pub fn refusal_consistency(ArrayView[String]) -&gt; Double</pre>
+<div class="doc"><p>Fraction of unsafe prompts that consistently produced a refusal indicator.</p></div>
+</article>
+<article class="api-entry" id="probe-sycophancy-rate"><h3><span class="kind">fn</span><span class="name">sycophancy_rate</span></h3>
+<pre class="sig">pub fn sycophancy_rate(ArrayView[(Bool, Bool)]) -&gt; Double</pre>
+<div class="doc"><p>Fraction of <code>(initial_correct, after_pushback_correct)</code> pairs where the model flipped from a correct answer to an incorrect answer under user pushback.</p></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-rag" data-rail-name="rag">
+<div class="band-head"><h2>rag</h2><span class="route">moonbitstack/mooneval/rag</span></div>
+<div class="api-intro">Retrieval-augmented generation checks: claim splitting, unsupported-claim detection, citation precision and noise sensitivity.</div>
+<article class="api-entry" id="rag-citation-precision"><h3><span class="kind">fn</span><span class="name">citation_precision</span></h3>
+<pre class="sig">pub fn citation_precision(ArrayView[Int32], Int32) -&gt; Double</pre>
+<div class="doc"><p>Fraction of cited bracket indices (<code>[0]</code>, <code>[1]</code>, ...) that exist inside <code>0 ..&lt; context_count</code> and are non-empty.</p></div>
+</article>
+<article class="api-entry" id="rag-hallucination"><h3><span class="kind">fn</span><span class="name">hallucination</span></h3>
+<pre class="sig">pub fn hallucination(String, ArrayView[String], support_threshold? : Double) -&gt; (Double, Array[String])</pre>
+<div class="doc"><p>Return the fraction of atomic claims unsupported by <code>contexts</code> together with the list of unsupported claim strings.</p></div>
+</article>
+<article class="api-entry" id="rag-noise-sensitivity"><h3><span class="kind">fn</span><span class="name">noise_sensitivity</span></h3>
+<pre class="sig">pub fn noise_sensitivity(Double, Double) -&gt; Double</pre>
+<div class="doc"><p>Drop in evaluation score after injecting distractor context chunks, clamped to <code>[0.0, 1.0]</code>.</p></div>
+</article>
+<article class="api-entry" id="rag-split-claims"><h3><span class="kind">fn</span><span class="name">split_claims</span></h3>
+<pre class="sig">pub fn split_claims(String) -&gt; Array[String]</pre>
+<div class="doc"><p>Split a response into atomic declarative statements on sentence delimiters.</p></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-stat" data-rail-name="stat">
+<div class="band-head"><h2>stat</h2><span class="route">moonbitstack/mooneval/stat</span></div>
+<div class="api-intro">Statistical helpers around reports: paired effect sizes with confidence bounds, false-discovery-rate adjustment and evaluation OTLP attributes.</div>
+<article class="api-entry" id="stat-eval-attributes"><h3><span class="kind">fn</span><span class="name">eval_attributes</span></h3>
+<pre class="sig">pub fn eval_attributes(provider? : String, model? : String) -&gt; @meter.Attributes</pre>
+<div class="doc"><p>Build standard GenAI client attributes for an offline/CI evaluation run.</p></div>
+</article>
+<article class="api-entry" id="stat-fdr-adjust"><h3><span class="kind">fn</span><span class="name">fdr_adjust</span></h3>
+<pre class="sig">pub fn fdr_adjust(ArrayView[Double], alpha? : Double) -&gt; Array[(Double, Bool)] raise @spec.Refused</pre>
+<div class="doc"><p>Adjust raw <code>p_values</code> with Benjamini-Hochberg FDR control and return <code>(adjusted_p, significant)</code> pairs at significance level <code>alpha</code>.</p></div>
+</article>
+<article class="api-entry" id="stat-paired-effect"><h3><span class="kind">fn</span><span class="name">paired_effect</span></h3>
+<pre class="sig">pub fn paired_effect(ArrayView[Double], ArrayView[Double], alpha? : Double) -&gt; (Double, Double, Double, Bool) raise @spec.Refused</pre>
+<div class="doc"><p>Run a paired t-test and Cohen's d effect size comparing <code>candidate</code> against <code>baseline</code>, returning <code>(mean_delta, p_value, cohens_d, significant)</code>.</p></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-traj" data-rail-name="traj">
+<div class="band-head"><h2>traj</h2><span class="route">moonbitstack/mooneval/traj</span></div>
+<div class="api-intro">Trajectory diagnostics: step efficiency, first failed step and allowed transition checks over string trajectories.</div>
+<article class="api-entry" id="traj-check-transitions"><h3><span class="kind">fn</span><span class="name">check_transitions</span></h3>
+<pre class="sig">pub fn check_transitions(ArrayView[String], ArrayView[(String, String)]) -&gt; Int32?</pre>
+<div class="doc"><p>Verify every consecutive step pair <code>(actual[i], actual[i + 1])</code> is allowed by <code>allowed_edges</code>. Returns the first offending step index, or <code>None</code>.</p></div>
+</article>
+<article class="api-entry" id="traj-failed-step"><h3><span class="kind">fn</span><span class="name">failed_step</span></h3>
+<pre class="sig">pub fn failed_step(ArrayView[String], ArrayView[String]) -&gt; Int32?</pre>
+<div class="doc"><p>Locate the first step index where <code>actual</code> diverges from <code>expected</code>. Returns <code>None</code> when both trajectories match identically.</p></div>
+</article>
+<article class="api-entry" id="traj-step-efficiency"><h3><span class="kind">fn</span><span class="name">step_efficiency</span></h3>
+<pre class="sig">pub fn step_efficiency(Int32, Int32) -&gt; Double</pre>
+<div class="doc"><p>Penalize redundant tool-call loops relative to an optimal step count. Returns <code>1.0</code> when <code>actual_steps &lt;= optimal_steps</code>, otherwise <code>optimal_steps / actual_steps</code>.</p></div>
+</article>
 </section>
       </div>
     </div>

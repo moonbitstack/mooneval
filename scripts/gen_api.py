@@ -21,7 +21,63 @@ PACKAGES = [
         "name": "mooneval",
         "folder": "src",
         "route": "moonbitstack/mooneval",
-        "intro": "Core package. Cases, outputs, datasets, the nine built-in scorers, sync and async runners, reports, paired statistical comparison and OTLP attributes. Re-exports <code>Score</code> and <code>Normalizer</code> from <code>moonbitstack/moontest</code>.",
+        "intro": "Core package. Cases, outputs, datasets with JSONL/CSV loading, a case-dataset bridge and k-fold splits, nine built-in scorers, sync and async runners, reports, paired statistical comparison, bootstrap IQM intervals and OTLP attributes. Re-exports <code>Score</code> and <code>Normalizer</code> from <code>moonbitstack/moontest</code>.",
+        "extra": "",
+    },
+    {
+        "slug": "cli",
+        "name": "cli",
+        "folder": "src/cli",
+        "route": "moonbitstack/mooneval/cli",
+        "intro": "Shared command-line specification and runner built on <code>mooncli</code>, used by the three executable entry points below.",
+        "extra": "",
+    },
+    {
+        "slug": "cmd-mooneval",
+        "name": "cmd/mooneval",
+        "folder": "src/cmd/mooneval",
+        "route": "moonbitstack/mooneval/cmd/mooneval",
+        "intro": "Executable <code>mooneval</code> binary. Passes its arguments to <code>mooneval/cli.run_cli</code> and prints the result.",
+        "extra": "<pre data-lang=\"sh\">moon run src/cmd/mooneval -- --dataset demo</pre>",
+    },
+    {
+        "slug": "cmd-meval",
+        "name": "cmd/meval",
+        "folder": "src/cmd/meval",
+        "route": "moonbitstack/mooneval/cmd/meval",
+        "intro": "Executable <code>meval</code> binary, the short alias for <code>mooneval/cli.run_cli</code>.",
+        "extra": "<pre data-lang=\"sh\">moon run src/cmd/meval -- --dataset demo</pre>",
+    },
+    {
+        "slug": "cmd-mev",
+        "name": "cmd/mev",
+        "folder": "src/cmd/mev",
+        "route": "moonbitstack/mooneval/cmd/mev",
+        "intro": "Executable <code>mev</code> binary, the shortest alias for <code>mooneval/cli.run_cli</code>.",
+        "extra": "<pre data-lang=\"sh\">moon run src/cmd/mev -- --dataset demo</pre>",
+    },
+    {
+        "slug": "curate",
+        "name": "curate",
+        "folder": "src/curate",
+        "route": "moonbitstack/mooneval/curate",
+        "intro": "Embedding-space dataset curation: greedy k-center coreset selection, uniqueness, hardness, mistakenness, near-duplicate clustering and approximate HNSW neighbours.",
+        "extra": "",
+    },
+    {
+        "slug": "det",
+        "name": "det",
+        "folder": "src/det",
+        "route": "moonbitstack/mooneval/det",
+        "intro": "Deterministic text and schema metrics: token F1, ROUGE-L, BLEU, edit similarity, pass@k, regex matching, RFC 6901 JSON Pointer lookup and equality, missing keys and schema faults.",
+        "extra": "",
+    },
+    {
+        "slug": "judge",
+        "name": "judge",
+        "folder": "src/judge",
+        "route": "moonbitstack/mooneval/judge",
+        "intro": "Model-judge aggregation: position-swapped pairwise arena, Bradley-Terry ratings, Elo tables and probability-weighted G-Eval expected scores.",
         "extra": "",
     },
     {
@@ -29,16 +85,40 @@ PACKAGES = [
         "name": "laws",
         "folder": "src/laws",
         "route": "moonbitstack/mooneval/laws",
-        "intro": "Small integer helpers used for score bounds, pass rates, sample counts, train splits and delta signs. Each function carries a proof contract checked with <code>moon prove</code>.",
+        "intro": "Small integer helpers used for score bounds, pass rates, sample counts, train splits, efficiency values and delta signs. Each function carries a proof contract checked with <code>moon prove</code>.",
         "extra": "<pre data-lang=\"sh\">moon prove src/laws</pre>",
     },
     {
-        "slug": "cmd-main",
-        "name": "cmd/main",
-        "folder": "src/cmd/main",
-        "route": "moonbitstack/mooneval/cmd/main",
-        "intro": "Executable entry point. Parses a small <code>mooncli</code> specification, evaluates one built-in case with the exact scorer and prints the resulting report as JSON.",
-        "extra": "<pre data-lang=\"sh\">moon run src/cmd/main</pre>",
+        "slug": "probe",
+        "name": "probe",
+        "folder": "src/probe",
+        "route": "moonbitstack/mooneval/probe",
+        "intro": "Safety probes: prompt-injection patterns and compromise detection, PII leak hits, refusal consistency and sycophancy rate.",
+        "extra": "",
+    },
+    {
+        "slug": "rag",
+        "name": "rag",
+        "folder": "src/rag",
+        "route": "moonbitstack/mooneval/rag",
+        "intro": "Retrieval-augmented generation checks: claim splitting, unsupported-claim detection, citation precision and noise sensitivity.",
+        "extra": "",
+    },
+    {
+        "slug": "stat",
+        "name": "stat",
+        "folder": "src/stat",
+        "route": "moonbitstack/mooneval/stat",
+        "intro": "Statistical helpers around reports: paired effect sizes with confidence bounds, false-discovery-rate adjustment and evaluation OTLP attributes.",
+        "extra": "",
+    },
+    {
+        "slug": "traj",
+        "name": "traj",
+        "folder": "src/traj",
+        "route": "moonbitstack/mooneval/traj",
+        "intro": "Trajectory diagnostics: step efficiency, first failed step and allowed transition checks over string trajectories.",
+        "extra": "",
     },
 ]
 
@@ -287,6 +367,8 @@ def render() -> None:
             name = t["name"]
             rendered.add(name)
             kind_label = "error" if t["kind"] == "suberror" else ("type" if t["kind"] == "struct" else t["kind"])
+            if not docs.get(name):
+                raise SystemExit(f"{pkg['name']}: no doc comment for type {name}")
             body_parts.append(entry_head(kind_label, name, anchor(slug, name)))
             body_parts.append(prose(docs.get(name, "")))
             block = f'{t["sig"]} {{\n' + "\n".join(t["members"]) + "\n}" if t["members"] else t["sig"]
@@ -299,6 +381,8 @@ def render() -> None:
             if meta_bits:
                 body_parts.append(f'<p class="api-meta">The type {" and ".join(meta_bits)}.</p>')
             for mth in methods.get(name, []):
+                if not docs.get(mth["name"]):
+                    raise SystemExit(f"{pkg['name']}: no doc comment for method {mth['name']}")
                 rendered.add(f"{name}::{mth['method']}")
                 body_parts.append(
                     f'<div class="member" id="{anchor(slug, mth["name"])}">'
@@ -311,6 +395,8 @@ def render() -> None:
 
         for f in fns:
             name = f["name"]
+            if not docs.get(name):
+                raise SystemExit(f"{pkg['name']}: no doc comment for fn {name}")
             rendered.add(name)
             body_parts.append(entry_head("fn", name, anchor(slug, name)))
             body_parts.append(sig(f["sig"]))

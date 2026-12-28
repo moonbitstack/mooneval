@@ -60,7 +60,7 @@
 <div class="guide-num"><b>01</b><span>Install</span></div>
 <div class="guide-body">
 <h2>Install and import</h2>
-<p class="lead">Add <code>moonbitstack/mooneval</code> to the module and import the root package in your package configuration. All evaluation APIs live in the root package; <code>moonbitstack/mooneval/laws</code> holds proved integer helpers and <code>moonbitstack/mooneval/cmd/main</code> is an executable entry point.</p>
+<p class="lead">Add <code>moonbitstack/mooneval</code> to the module and import the root package in your package configuration. Core evaluation APIs live in the root package; the module also ships <code>cli</code>, <code>curate</code>, <code>det</code>, <code>judge</code>, <code>laws</code>, <code>probe</code>, <code>rag</code>, <code>stat</code> and <code>traj</code> subpackages plus the <code>mooneval</code>, <code>meval</code> and <code>mev</code> executables.</p>
 <pre data-lang="sh">moon add moonbitstack/mooneval</pre>
 <pre data-lang="mbt">import {
   "moonbitstack/mooneval",
@@ -125,6 +125,32 @@ exact        mean 1.0000   passed 2/2</pre>
 fingerprint  = fnv1a64-... (same for identical cases)
 csv rows     = 2</pre>
 <p>The fingerprint lets a report record exactly which dataset produced it; compare two reports only when their fingerprints match or when you deliberately want to audit drift. <code>from_csv</code> turns every cell into a JSON string and treats an empty <code>expected</code> cell as <code>None</code>.</p>
+<p><code>Dataset::to_case_dataset</code> and <code>Dataset::from_case_dataset</code> convert to and from the shared case-dataset shape, and <code>Dataset::kfold_splits</code> builds deterministic train/validation folds. <code>Report::iqm_ci</code> computes an interquartile mean with a bootstrap confidence interval.</p>
+<pre data-lang="mbt">test "guide: kfold splits and iqm interval" {
+  let jsonl =
+    #|{"id":"c1","input":"a","expected":"a","context":[],"meta":{}}
+    #|{"id":"c2","input":"b","expected":"b","context":[],"meta":{}}
+    #|{"id":"c3","input":"c","expected":"c","context":[],"meta":{}}
+    #|{"id":"c4","input":"d","expected":"d","context":[],"meta":{}}
+  let dataset = @mooneval.Dataset::from_jsonl("quiz", jsonl)
+  let folds = dataset.kfold_splits(n_splits=2, seed=7UL)
+  assert_eq(folds.length(), 2)
+  let (train, val) = folds[0]
+  assert_eq(train.cases.length() + val.cases.length(), 4)
+  let report = @mooneval.evaluate_sync(
+    q =&gt; @mooneval.EvalOutput::new(q),
+    dataset.cases[:],
+    [@mooneval.exact_scorer()],
+    dataset_name="quiz",
+  )
+  let ci = report.iqm_ci("exact")
+  assert_eq(ci.0, 1.0)
+  assert_eq(ci.1 &lt;= ci.0, true)
+  assert_eq(ci.0 &lt;= ci.2, true)
+}</pre>
+<pre data-lang="text">folds        = 2
+fold 0 sizes = 2 train + 2 val
+iqm_ci       = (1.0000, 1.0000, 1.0000)</pre>
 </div>
 </div>
 </section><section class="guide-section" data-rail-name="Scorers">
@@ -320,12 +346,39 @@ improved      true</pre>
   assert_eq(@laws.delta_sign(700, 800), -1)
 }</pre>
 <pre data-lang="sh">moon prove src/laws</pre>
-<p>The executable package <code>moonbitstack/mooneval/cmd/main</code> wraps a small run with <code>mooncli</code> and prints a report as JSON: <code>moon run src/cmd/main</code>.</p>
+<p>Three executable entry points wrap <code>mooneval/cli</code> with <code>mooncli</code>; each accepts <code>--dataset &lt;name&gt;</code> and prints the evaluation report as JSON.</p>
+<pre data-lang="sh">moon run src/cmd/mooneval -- --dataset demo
+moon run src/cmd/meval -- --dataset demo
+moon run src/cmd/mev -- --dataset demo</pre>
 </div>
 </div>
-</section><section class="guide-section" data-rail-name="Next">
+</section><section class="guide-section" data-rail-name="Subpackages">
 <div class="guide-grid">
-<div class="guide-num"><b>08</b><span>Next</span></div>
+<div class="guide-num"><b>08</b><span>Subpackages</span></div>
+<div class="guide-body">
+<h2>Focused helpers, <em>one import away.</em></h2>
+<p>Each subpackage covers one concern and keeps the root package small. Import only what you need; every package compiles for all four targets.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Package</th><th>What it adds</th></tr></thead>
+<tbody>
+<tr><td><code>curate</code></td><td>Greedy k-center coreset selection, uniqueness, hardness, mistakenness and near-duplicate detection over embeddings.</td></tr>
+<tr><td><code>det</code></td><td>Deterministic text and schema metrics: token F1, ROUGE-L, BLEU, edit similarity, pass@k, regex checks, JSON Pointer lookup and schema faults.</td></tr>
+<tr><td><code>judge</code></td><td>Position-swapped pairwise arena, Bradley-Terry ratings, Elo tables and probability-weighted G-Eval expected scores.</td></tr>
+<tr><td><code>probe</code></td><td>Prompt-injection probes, PII leak hits, refusal consistency and sycophancy rate.</td></tr>
+<tr><td><code>rag</code></td><td>Claim splitting, unsupported-claim detection, citation precision and noise sensitivity.</td></tr>
+<tr><td><code>stat</code></td><td>Paired effect sizes with confidence bounds, false-discovery-rate adjustment and evaluation OTLP attributes.</td></tr>
+<tr><td><code>traj</code></td><td>Step efficiency, first failed step and transition checks over tool trajectories.</td></tr>
+<tr><td><code>laws</code></td><td>Integer bounds, pass rates, split sizes, efficiency and delta signs with proofs checked by <code>moon prove</code>.</td></tr>
+<tr><td><code>cli</code></td><td>The shared command specification and runner behind the three executables.</td></tr>
+</tbody></table></div>
+<p>See the <a href="api.html">API reference</a> for every signature and doc comment in these packages.</p>
+</div>
+</div>
+</section>
+
+<section class="guide-section" data-rail-name="Next">
+<div class="guide-grid">
+<div class="guide-num"><b>09</b><span>Next</span></div>
 <div class="guide-body">
 <h2>Where to go next</h2>
 <p>Read the complete <a href="api.html">API reference</a> for every type, method and error. Try the <a href="bench.html">browser bench</a> to see the compiled library run a paired comparison interactively, or open the <a href="https://github.com/moonbitstack/mooneval">repository</a> for examples and the formal laws package.</p>
