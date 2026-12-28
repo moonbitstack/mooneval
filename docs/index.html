@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mooneval — Measure the difference, not the noise</title>
 <meta name="description" content="Offline and CI regression evaluation for AI agents and LLMs: fingerprinted datasets, nine scorers, paired t-tests and confidence intervals, and OTLP export.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M26 12C16.5 15.5 11 23 11 32C11 41 16.5 48.5 26 52' fill='none' stroke='%23121212' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M38 12C47.5 15.5 53 23 53 32C53 41 47.5 48.5 38 52' fill='none' stroke='%23e2451f' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23121212'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.f%7Bfill:none;stroke:%23121212;stroke-width:4;stroke-linecap:round;stroke-linejoin:round%7D.c%7Bfill:none;stroke:%23e2451f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round%7D@media (prefers-color-scheme:dark)%7B.f%7Bstroke:%23eae8e1%7D.c%7Bstroke:%23ff5a36%7D%7D%3C/style%3E%3Cpath class='f' d='M1.75 18.6V7.32A5.57 5.57 0 0 1 7.32 1.75H56.68A5.57 5.57 0 0 1 62.25 7.32V56.68A5.57 5.57 0 0 1 56.68 62.25H7.32A5.57 5.57 0 0 1 1.75 56.68V37.2'/%3E%3Cpath class='c' d='M1.75 37.2H15.4L17.5 28.9L21.5 39.1L40.1 18.5L44.6 28.4H56.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -18,9 +18,8 @@
   <div class="topbar-inner">
     <a class="brand" href="index.html" aria-label="mooneval home">
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M26 12C16.5 15.5 11 23 11 32C11 41 16.5 48.5 26 52" fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round"/>
-        <path d="M38 12C47.5 15.5 53 23 53 32C53 41 47.5 48.5 38 52" fill="none" stroke="var(--acc)" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="32" cy="32" r="3.8" fill="var(--ink)"/>
+        <path d="M1.75 18.6V7.32A5.57 5.57 0 0 1 7.32 1.75H56.68A5.57 5.57 0 0 1 62.25 7.32V56.68A5.57 5.57 0 0 1 56.68 62.25H7.32A5.57 5.57 0 0 1 1.75 56.68V37.2" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1.75 37.2H15.4L17.5 28.9L21.5 39.1L40.1 18.5L44.6 28.4H56.6" fill="none" stroke="var(--acc)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <b>mooneval</b>
     </a>
