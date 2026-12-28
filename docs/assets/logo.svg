@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="mooneval">
   <style>
-    .loop { fill: none; stroke: #e2451f; stroke-width: 4.2; stroke-linecap: round; }
-    .bar { fill: none; stroke: #121212; stroke-width: 4.2; stroke-linecap: round; }
+    .left { fill: none; stroke: #121212; stroke-width: 4.5; stroke-linecap: round; }
+    .right { fill: none; stroke: #e2451f; stroke-width: 4.5; stroke-linecap: round; }
     .dot { fill: #121212; }
     @media (prefers-color-scheme: dark) {
-      .bar { stroke: #f5f4f0; }
+      .left { stroke: #f5f4f0; }
       .dot { fill: #f5f4f0; }
     }
   </style>
-  <path class="loop" d="M46.8 19.6C42 12.6 30.8 10.3 22 15.1 11.9 20.5 8.9 34.3 14.8 43.6c5.9 9.4 20.6 11.2 30.8 2.7"/>
-  <path class="bar" d="M17 34.6h31.5"/>
-  <circle class="dot" cx="49" cy="34.6" r="3"/>
+  <path class="left" d="M26 12C16.5 15.5 11 23 11 32C11 41 16.5 48.5 26 52"/>
+  <path class="right" d="M38 12C47.5 15.5 53 23 53 32C53 41 47.5 48.5 38 52"/>
+  <circle class="dot" cx="32" cy="32" r="3.8"/>
 </svg>

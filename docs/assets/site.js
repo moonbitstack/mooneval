@@ -2,6 +2,7 @@
 (function () {
   var root = document.documentElement;
   var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  var STORE = "mooneval:theme";
   var manual = false;
 
   function applyTheme(effective) {
@@ -17,8 +18,24 @@
     window.dispatchEvent(new CustomEvent("mooneval:theme", { detail: effective }));
   }
 
-  // First visit and every reload follow the system preference until the reader toggles it.
-  applyTheme(media && media.matches ? "dark" : "light");
+  // A reload asks the system again; moving between pages keeps this visit's choice.
+  function storedTheme() {
+    try {
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (nav && nav.type === "reload") {
+        sessionStorage.removeItem(STORE);
+        return null;
+      }
+      var v = sessionStorage.getItem(STORE);
+      return v === "light" || v === "dark" ? v : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  var saved = storedTheme();
+  manual = saved !== null;
+  applyTheme(saved || (media && media.matches ? "dark" : "light"));
   if (media) {
     var onMedia = function (e) { if (!manual) applyTheme(e.matches ? "dark" : "light"); };
     if (media.addEventListener) media.addEventListener("change", onMedia);
@@ -30,8 +47,18 @@
     if (!btn) return;
     btn.addEventListener("click", function () {
       manual = true;
-      applyTheme(root.dataset.effective === "dark" ? "light" : "dark");
+      var next = root.dataset.effective === "dark" ? "light" : "dark";
+      try { sessionStorage.setItem(STORE, next); } catch (_) {}
+      applyTheme(next);
     });
+  }
+
+  function initTopbar() {
+    var bar = document.querySelector(".topbar");
+    if (!bar) return;
+    var mark = function () { bar.classList.toggle("scrolled", window.scrollY > 6); };
+    window.addEventListener("scroll", mark, { passive: true });
+    mark();
   }
 
   function initRail() {
@@ -80,10 +107,10 @@
     function measure() {
       vh = window.innerHeight;
       maxScroll = Math.max(1, root.scrollHeight - vh);
+      var last = Math.max(1, sections.length - 1);
       table = sections.map(function (sec, idx) {
-        var frac = Math.min(1, Math.max(0, sec.offsetTop / maxScroll));
-        if (buttons[idx]) buttons[idx].style.top = (frac * 100) + "%";
-        return { frac: frac, el: sec, name: sec.getAttribute("data-rail-name") || "", top: sec.offsetTop };
+        if (buttons[idx]) buttons[idx].style.top = (sections.length > 1 ? (idx / last) * 100 : 0) + "%";
+        return { frac: Math.min(1, Math.max(0, sec.offsetTop / maxScroll)), el: sec, name: sec.getAttribute("data-rail-name") || "", top: sec.offsetTop };
       });
     }
 
@@ -185,6 +212,7 @@
   function ready() {
     applyTheme(root.dataset.effective || "light");
     initThemeToggle();
+    initTopbar();
     initRail();
     initInputGuards();
   }

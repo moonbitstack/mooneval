@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mooneval — Guide</title>
 <meta name="description" content="A progressive guide to mooneval: datasets, scorers, async evaluation, paired regression tests, OTLP attributes and proved bounds.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M46.8 19.6C42 12.6 30.8 10.3 22 15.1 11.9 20.5 8.9 34.3 14.8 43.6c5.9 9.4 20.6 11.2 30.8 2.7' fill='none' stroke='%23e2451f' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M17 34.6h31.5' stroke='%23121212' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='34.6' r='3.4' fill='%23121212'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M26 12C16.5 15.5 11 23 11 32C11 41 16.5 48.5 26 52' fill='none' stroke='%23121212' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M38 12C47.5 15.5 53 23 53 32C53 41 47.5 48.5 38 52' fill='none' stroke='%23e2451f' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23121212'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,400&amp;family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@300;400;500&amp;display=swap" rel="stylesheet">
@@ -18,9 +18,9 @@
   <div class="topbar-inner">
     <a class="brand" href="index.html" aria-label="mooneval home">
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M46.8 19.6C42 12.6 30.8 10.3 22 15.1 11.9 20.5 8.9 34.3 14.8 43.6c5.9 9.4 20.6 11.2 30.8 2.7" fill="none" stroke="var(--acc)" stroke-width="4.2" stroke-linecap="round"/>
-        <path d="M17 34.6h31.5" fill="none" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
-        <circle cx="49" cy="34.6" r="3" fill="var(--ink)"/>
+        <path d="M26 12C16.5 15.5 11 23 11 32C11 41 16.5 48.5 26 52" fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M38 12C47.5 15.5 53 23 53 32C53 41 47.5 48.5 38 52" fill="none" stroke="var(--acc)" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="32" cy="32" r="3.8" fill="var(--ink)"/>
       </svg>
       <b>mooneval</b>
     </a>
@@ -55,11 +55,11 @@
       <h1>From one case to a <em>regression verdict.</em></h1>
       <p class="lead">A progressive tour of mooneval: load a dataset, choose scorers, run a report, export attributes and compare a candidate against its baseline. Each runnable MoonBit block compiles as written; wiring sketches that need your own provider or runtime are marked as sketches.</p>
     </header>
-    <section class="guide-section" data-rail-name="Install">
+    <section class="guide-section" id="guide-install" data-rail-name="Install">
 <div class="guide-grid">
 <div class="guide-num"><b>01</b><span>Install</span></div>
 <div class="guide-body">
-<h2>Install and import</h2>
+<h2>Install and import<a class="anchor" href="#guide-install" aria-label="Link to this section">#</a></h2>
 <p class="lead">Add <code>moonbitstack/mooneval</code> to the module and import the root package in your package configuration. Core evaluation APIs live in the root package; the module also ships <code>cli</code>, <code>curate</code>, <code>det</code>, <code>judge</code>, <code>laws</code>, <code>probe</code>, <code>rag</code>, <code>stat</code> and <code>traj</code> subpackages plus the <code>mooneval</code>, <code>meval</code> and <code>mev</code> executables.</p>
 <pre data-lang="sh">moon add moonbitstack/mooneval</pre>
 <pre data-lang="mbt">import {
@@ -68,11 +68,11 @@
 <p>Run <code>moon update</code> after adding the dependency. The package compiles for <code>wasm</code>, <code>wasm-gc</code>, <code>js</code> and <code>native</code>; nothing in the core types or scorers needs a platform-specific feature.</p>
 </div>
 </div>
-</section><section class="guide-section" data-rail-name="First evaluation">
+</section><section class="guide-section" id="guide-first-evaluation" data-rail-name="First evaluation">
 <div class="guide-grid">
 <div class="guide-num"><b>02</b><span>First evaluation</span></div>
 <div class="guide-body">
-<h2>Run a first evaluation</h2>
+<h2>Run a first evaluation<a class="anchor" href="#guide-first-evaluation" aria-label="Link to this section">#</a></h2>
 <p>An evaluation needs three things: cases, a target function that turns a case input into an <code>EvalOutput</code>, and a list of scorers. <code>evaluate_sync</code> runs them in order and returns a <code>Report</code> containing one row per case and one summary per metric.</p>
 <pre data-lang="mbt">test "guide: first evaluation" {
   let cases = [
@@ -101,11 +101,11 @@ exact        mean 1.0000   passed 2/2</pre>
 <p>Each <code>EvalRow</code> carries the case id, all score values, token count and latency. <code>MetricSummary</code> aggregates count, passed count, pass rate, mean and sample standard deviation. A case without an <code>expected</code> value still produces a score of <code>0.0</code> with <code>passed = false</code>.</p>
 </div>
 </div>
-</section><section class="guide-section" data-rail-name="Datasets">
+</section><section class="guide-section" id="guide-datasets" data-rail-name="Datasets">
 <div class="guide-grid">
 <div class="guide-num"><b>03</b><span>Datasets</span></div>
 <div class="guide-body">
-<h2>Load JSONL or CSV datasets</h2>
+<h2>Load JSONL or CSV datasets<a class="anchor" href="#guide-datasets" aria-label="Link to this section">#</a></h2>
 <p><code>Dataset</code> wraps a named case list with an FNV-1a 64 fingerprint over the serialized cases. Use <code>Dataset::from_jsonl</code> for one case object per line, or <code>Dataset::from_csv</code> with an <code>input</code> header and optional <code>id</code> and <code>expected</code> columns. Invalid input raises <code>Refused</code>.</p>
 <pre data-lang="mbt">test "guide: jsonl and csv datasets" {
   let jsonl =
@@ -153,11 +153,11 @@ fold 0 sizes = 2 train + 2 val
 iqm_ci       = (1.0000, 1.0000, 1.0000)</pre>
 </div>
 </div>
-</section><section class="guide-section" data-rail-name="Scorers">
+</section><section class="guide-section" id="guide-scorers" data-rail-name="Scorers">
 <div class="guide-grid">
 <div class="guide-num"><b>04</b><span>Scorers</span></div>
 <div class="guide-body">
-<h2>Choose built-in scorers</h2>
+<h2>Choose built-in scorers<a class="anchor" href="#guide-scorers" aria-label="Link to this section">#</a></h2>
 <p>Nine scorers ship in the root package. Five are pure equality and lexical checks; two compare agent trajectories; two measure retrieval-augmented answers. Every scorer returns a <code>@moontest.Score</code> with <code>name</code>, <code>value</code>, <code>passed</code> and an optional <code>reason</code>.</p>
 <pre data-lang="mbt">test "guide: deterministic scorers" {
   let c = @mooneval.Case::new("s1", Json::string("2+2"), expected=Json::string("4"))
@@ -222,11 +222,11 @@ rag_relevance       value 1.0000  passed = true</pre>
 <p>Trajectory matching accepts <code>ordered=false</code> for unordered multiset matching or <code>ordered=true</code> for longest-common-subsequence F1. RAG scorers read <code>out.context</code> when it is non-empty and fall back to <code>case.context</code>.</p>
 </div>
 </div>
-</section><section class="guide-section" data-rail-name="Async and judge">
+</section><section class="guide-section" id="guide-async-and-judge" data-rail-name="Async and judge">
 <div class="guide-grid">
 <div class="guide-num"><b>05</b><span>Async and judge</span></div>
 <div class="guide-body">
-<h2>Run async evaluations and the model judge</h2>
+<h2>Run async evaluations and the model judge<a class="anchor" href="#guide-async-and-judge" aria-label="Link to this section">#</a></h2>
 <p><code>evaluate</code> is the async counterpart of <code>evaluate_sync</code>. It accepts an async target and async scorers, so a judge can await a provider while ordinary scores still compose in the same list. The snippet below is a sketch for a package that already imports its async runtime.</p>
 <pre data-lang="mbt" data-nocheck>async fn guide_target(input : Json) -&gt; @mooneval.EvalOutput {
   @mooneval.EvalOutput::new(input)
@@ -265,11 +265,11 @@ let report = @mooneval.evaluate(agent, cases[:], [judge])</pre>
 <p>The judge asks for JSON with a <code>score</code> in <code>[0, 1]</code> and a <code>reason</code>. Malformed replies score <code>0.0</code> instead of raising, and a failed provider call raises <code>Refused::ProviderErr</code>.</p>
 </div>
 </div>
-</section><section class="guide-section" data-rail-name="Regression">
+</section><section class="guide-section" id="guide-regression" data-rail-name="Regression">
 <div class="guide-grid">
 <div class="guide-num"><b>06</b><span>Regression</span></div>
 <div class="guide-body">
-<h2>Compare a candidate against a baseline</h2>
+<h2>Compare a candidate against a baseline<a class="anchor" href="#guide-regression" aria-label="Link to this section">#</a></h2>
 <p><code>Report::compare</code> pairs rows by position for each metric and runs a paired t-test on the per-case values together with a confidence interval on the mean difference. Both reports must have the same number of rows, at least two; otherwise it raises <code>Refused::Shape</code>. Use <code>alpha</code> to choose the significance level.</p>
 <pre data-lang="mbt">test "guide: paired regression comparison" {
   let cases : Array[@mooneval.Case] = []
@@ -322,11 +322,11 @@ improved      true</pre>
 <p><code>RegressionItem</code> reports <code>baseline_mean</code>, <code>candidate_mean</code>, <code>mean_delta</code>, <code>t_stat</code>, <code>p_value</code>, <code>ci_lower</code>, <code>ci_upper</code>, <code>significant</code> and <code>improved</code>. <code>significant</code> is <code>p_value &lt; alpha</code>; <code>improved</code> is positive <code>mean_delta</code>. Read them together: a negative delta can be significant, which is a regression worth catching.</p>
 </div>
 </div>
-</section><section class="guide-section" data-rail-name="Export and bounds">
+</section><section class="guide-section" id="guide-export-and-bounds" data-rail-name="Export and bounds">
 <div class="guide-grid">
 <div class="guide-num"><b>07</b><span>Export and bounds</span></div>
 <div class="guide-body">
-<h2>Export OTLP attributes and use proved bounds</h2>
+<h2>Export OTLP attributes and use proved bounds<a class="anchor" href="#guide-export-and-bounds" aria-label="Link to this section">#</a></h2>
 <p>Attach a report to an OpenTelemetry trace pipeline through <code>Report::to_otel_attributes</code>, which calls <code>@moontel.gen_ai_client_attributes</code> with operation <code>"eval"</code>. The <code>laws</code> package exposes small integer helpers whose bounds are checked with <code>moon prove</code>.</p>
 <pre data-lang="mbt">test "guide: otlp attributes and proved bounds" {
   let cases = [
@@ -352,11 +352,11 @@ moon run src/cmd/meval -- --dataset demo
 moon run src/cmd/mev -- --dataset demo</pre>
 </div>
 </div>
-</section><section class="guide-section" data-rail-name="Subpackages">
+</section><section class="guide-section" id="guide-subpackages" data-rail-name="Subpackages">
 <div class="guide-grid">
 <div class="guide-num"><b>08</b><span>Subpackages</span></div>
 <div class="guide-body">
-<h2>Focused helpers, <em>one import away.</em></h2>
+<h2>Focused helpers, <em>one import away.</em><a class="anchor" href="#guide-subpackages" aria-label="Link to this section">#</a></h2>
 <p>Each subpackage covers one concern and keeps the root package small. Import only what you need; every package compiles for all four targets.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Package</th><th>What it adds</th></tr></thead>
@@ -376,11 +376,11 @@ moon run src/cmd/mev -- --dataset demo</pre>
 </div>
 </section>
 
-<section class="guide-section" data-rail-name="Next">
+<section class="guide-section" id="guide-next" data-rail-name="Next">
 <div class="guide-grid">
 <div class="guide-num"><b>09</b><span>Next</span></div>
 <div class="guide-body">
-<h2>Where to go next</h2>
+<h2>Where to go next<a class="anchor" href="#guide-next" aria-label="Link to this section">#</a></h2>
 <p>Read the complete <a href="api.html">API reference</a> for every type, method and error. Try the <a href="bench.html">browser bench</a> to see the compiled library run a paired comparison interactively, or open the <a href="https://github.com/moonbitstack/mooneval">repository</a> for examples and the formal laws package.</p>
 </div>
 </div>

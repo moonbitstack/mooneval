@@ -352,7 +352,8 @@ def render() -> None:
         def entry_head(kind: str, name: str, entry_id: str) -> str:
             return (
                 f'<article class="api-entry" id="{entry_id}">'
-                f'<h3><span class="kind">{kind}</span><span class="name">{html.escape(name)}</span></h3>'
+                f'<h3><span class="kind">{kind}</span><span class="name">{html.escape(name)}</span>'
+                f'<a class="anchor" href="#{entry_id}" aria-label="Link to {html.escape(name)}">#</a></h3>'
             )
 
         if usings:
@@ -386,7 +387,7 @@ def render() -> None:
                 rendered.add(f"{name}::{mth['method']}")
                 body_parts.append(
                     f'<div class="member" id="{anchor(slug, mth["name"])}">'
-                    f'<h4>{html.escape(mth["name"])}</h4>'
+                    f'<h4>{html.escape(mth["name"])}<a class="anchor" href="#{anchor(slug, mth["name"])}" aria-label="Link to {html.escape(mth["name"])}">#</a></h4>'
                     f'{sig(mth["sig"])}'
                     f'<div class="doc">{prose(docs.get(mth["name"], ""))}</div>'
                     "</div>"
