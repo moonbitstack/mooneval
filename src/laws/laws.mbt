@@ -15,6 +15,8 @@ pub fn clamp_score_milli(
 }
 
 ///|
+/// Returns the pass rate in thousandths for `passed` out of `total`.
+/// Requires `0 <= passed <= total` and `total > 0`.
 pub fn pass_rate_milli(
   passed : Int32,
   total : Int32,
@@ -26,6 +28,7 @@ pub fn pass_rate_milli(
 }
 
 ///|
+/// Adds two non-negative sample counts.
 pub fn sample_count_nonneg(
   a : Int32,
   b : Int32,
@@ -37,6 +40,8 @@ pub fn sample_count_nonneg(
 }
 
 ///|
+/// Returns the training size after removing `holdout` from `total`.
+/// Requires `0 <= holdout <= total`.
 pub fn train_split_size(
   total : Int32,
   holdout : Int32,
@@ -48,6 +53,7 @@ pub fn train_split_size(
 }
 
 ///|
+/// Sign of candidate minus baseline on a thousandth scale: -1, 0 or 1.
 pub fn delta_sign(
   cand_milli : Int32,
   base_milli : Int32,

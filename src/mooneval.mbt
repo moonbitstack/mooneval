@@ -1,7 +1,9 @@
 ///|
+/// Re-exports `@moontest.Score` and `@moontest.Normalizer` so callers can use them through this package.
 pub using @moontest {type Score, trait Normalizer}
 
 ///|
+/// Error raised by dataset loading, evaluation summaries and report comparison.
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
   Data(String)
@@ -21,6 +23,7 @@ pub impl Show for Refused with fn output(self, logger) {
 }
 
 ///|
+/// One evaluation case: input, optional expected value, optional reference tool steps, retrieved context and free-form metadata.
 #derive(Eq, @debug.Debug, ToJson, FromJson)
 pub(all) struct Case {
   id : String
@@ -32,6 +35,7 @@ pub(all) struct Case {
 }
 
 ///|
+/// Builds a case with defaults: no expected value, no reference steps, empty context and empty metadata.
 pub fn Case::new(
   id : String,
   input : Json,
@@ -44,6 +48,7 @@ pub fn Case::new(
 }
 
 ///|
+/// What a target produced for one case: output value, tool trajectory, retrieved context, token usage and latency.
 #derive(Eq, @debug.Debug, ToJson, FromJson)
 pub(all) struct EvalOutput {
   output : Json
@@ -54,6 +59,7 @@ pub(all) struct EvalOutput {
 }
 
 ///|
+/// Builds an output with an empty trajectory and context and zero tokens and latency.
 pub fn EvalOutput::new(
   output : Json,
   trajectory~ : Array[Json] = [],
@@ -65,6 +71,7 @@ pub fn EvalOutput::new(
 }
 
 ///|
+/// A named collection of cases with an FNV-1a 64 fingerprint over its serialized cases.
 #derive(Eq, @debug.Debug)
 pub(all) struct Dataset {
   name : String
@@ -86,11 +93,13 @@ fn compute_fingerprint(cases : Array[Case]) -> String {
 }
 
 ///|
+/// Builds a dataset and computes its fingerprint.
 pub fn Dataset::new(name : String, cases : Array[Case]) -> Dataset {
   { name, cases, fingerprint: compute_fingerprint(cases), }
 }
 
 ///|
+/// Parses one `Case` JSON object per non-empty line using strict JSON.
 pub fn Dataset::from_jsonl(
   name : String,
   text : String,
@@ -113,6 +122,7 @@ pub fn Dataset::from_jsonl(
 }
 
 ///|
+/// Loads a CSV dataset with a header row. Requires an `input` column and uses optional `id` and `expected` columns; missing ids become `row-N`.
 pub fn Dataset::from_csv(name : String, text : String) -> Dataset raise Refused {
   let (hdr_opt, rows) = @mooncsv.parse_string(text) catch {
     _ => raise Data("invalid CSV dataset")
@@ -158,6 +168,7 @@ pub fn Dataset::from_csv(name : String, text : String) -> Dataset raise Refused 
 }
 
 ///|
+/// Serializes cases to CSV with `id`, `input` and `expected` columns.
 pub fn Dataset::to_csv(self : Dataset) -> String raise Refused {
   let rows : Array[Array[String]] = []
   for c in self.cases {
@@ -178,12 +189,15 @@ pub fn Dataset::to_csv(self : Dataset) -> String raise Refused {
 }
 
 ///|
+/// Synchronous scorer: receives a case and produced output and returns a `@moontest.Score` or raises.
 pub type Scorer = (Case, EvalOutput) -> @moontest.Score raise
 
 ///|
+/// Asynchronous scorer used by `evaluate`, such as the model judge.
 pub type AsyncScorer = async (Case, EvalOutput) -> @moontest.Score
 
 ///|
+/// Per-case result row: case id, every score, token count and latency.
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct EvalRow {
   case_id : String
@@ -193,6 +207,7 @@ pub(all) struct EvalRow {
 }
 
 ///|
+/// Aggregate statistics for one metric across cases: count, passed count, pass rate, mean and sample standard deviation.
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct MetricSummary {
   name : String
@@ -204,6 +219,7 @@ pub(all) struct MetricSummary {
 }
 
 ///|
+/// Result of an evaluation run: dataset name and fingerprint, rows and per-metric summaries.
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct Report {
   dataset_name : String
@@ -213,6 +229,7 @@ pub(all) struct Report {
 }
 
 ///|
+/// Paired comparison for one metric against a baseline: means, difference, t statistic, p value, confidence interval and flags.
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct RegressionItem {
   metric : String
@@ -228,6 +245,7 @@ pub(all) struct RegressionItem {
 }
 
 ///|
+/// Result of `Report::compare`: the chosen alpha level and one item per metric.
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct RegressionSummary {
   alpha : Double
@@ -274,6 +292,7 @@ fn tokenize_words(s : String) -> Array[String] {
 }
 
 ///|
+/// Scorer comparing the expected JSON value with the output for literal equality; scores 1.0 or 0.0.
 pub fn exact_scorer(name~ : String = "exact") -> Scorer {
   (c, out) => {
     match c.expected {
@@ -301,6 +320,7 @@ pub fn exact_scorer(name~ : String = "exact") -> Scorer {
 }
 
 ///|
+/// Scorer comparing expected and output through a `@moontest.Normalizer`; scores 1.0 when equivalent.
 pub fn normalized_scorer(
   normalizer : &@moontest.Normalizer,
   name~ : String = "normalized",
@@ -331,6 +351,7 @@ pub fn normalized_scorer(
 }
 
 ///|
+/// Scorer comparing one named field when both expected and output are JSON objects.
 pub fn json_field_scorer(
   field : String,
   name~ : String = "json_field",
@@ -374,6 +395,7 @@ pub fn json_field_scorer(
 }
 
 ///|
+/// Scorer checking that the output text contains the expected text as a substring.
 pub fn contains_scorer(name~ : String = "contains") -> Scorer {
   (c, out) => {
     match c.expected {
@@ -403,6 +425,7 @@ pub fn contains_scorer(name~ : String = "contains") -> Scorer {
 }
 
 ///|
+/// Scorer computing bag-of-words cosine similarity between expected and output text; passes at or above `threshold`.
 pub fn cosine_sim_scorer(
   threshold~ : Double = 0.5,
   name~ : String = "cosine_sim",
