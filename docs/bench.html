@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mooneval — Browser bench</title>
+<meta name="description" content="Run the mooneval library in the browser: compare baseline and candidate agent runs with trajectory F1 and RAG faithfulness, and compute paired significance live.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M46.8 19.6C42 12.6 30.8 10.3 22 15.1 11.9 20.5 8.9 34.3 14.8 43.6c5.9 9.4 20.6 11.2 30.8 2.7' fill='none' stroke='%23e2451f' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M17 34.6h31.5' stroke='%23121212' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='34.6' r='3.4' fill='%23121212'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body class="page page-bench">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="mooneval home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M46.8 19.6C42 12.6 30.8 10.3 22 15.1 11.9 20.5 8.9 34.3 14.8 43.6c5.9 9.4 20.6 11.2 30.8 2.7" fill="none" stroke="var(--acc)" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M17 34.6h31.5" fill="none" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+        <circle cx="49" cy="34.6" r="3" fill="var(--ink)"/>
+      </svg>
+      <b>mooneval</b>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="guide.html">Guide</a>
+      <a href="api.html">API</a>
+      <a href="bench.html" aria-current="page">Bench</a>
+      <a href="https://github.com/moonbitstack/mooneval">GitHub</a>
+    </nav>
+    <div class="tools">
+      <button class="tool-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme"><i></i><span id="theme-label">Light</span></button>
+    </div>
+  </div>
+</header>
+
+<aside class="rail" id="rail" aria-label="Scroll control">
+  <div class="rail-read"><b id="rail-label">01</b><span id="rail-sub">Bench</span></div>
+  <div class="rail-track" id="rail-track" role="scrollbar" aria-controls="content" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+    <div class="rail-line"></div>
+    <div class="rail-scale" id="rail-scale"></div>
+    <div class="rail-thumb" id="rail-thumb"></div>
+    <div class="rail-pages" id="rail-pages"></div>
+  </div>
+  <div class="rail-foot">scroll &middot; drag</div>
+</aside>
+
+<main class="page" id="content">
+  <section class="bench-head shell" data-rail-name="Bench">
+    <div class="kicker">Browser bench &middot; live MoonBit engine</div>
+    <h1>Compare two runs, <em>right here.</em></h1>
+    <p>Six agent cases, two scorers, one paired test. Toggle which cases the candidate patched, move the strictness level, and read the delta, p value and confidence interval computed by the compiled library.</p>
+    <div class="bench-status" id="bench-status"><i></i><span id="bench-status-text">Starting the engine&hellip;</span></div>
+  </section>
+
+  <section class="bench-section shell" data-rail-name="Verdict" id="verdict-section">
+    <div class="bench-error" id="bench-error">
+      <p style="margin:0 0 8px">The browser engine is not available in this checkout.</p>
+      <p style="margin:0">Run the Docs workflow, or build it locally with <code>moon build --target js --release src/examples/browser</code> and copy <code>browser.js</code> to <code>docs/engine/mooneval.js</code>.</p>
+    </div>
+    <div class="bench-grid" id="bench-grid">
+      <div id="metrics">
+        <div class="bench-error" style="border:0;padding:0">Loading the compiled engine&hellip;</div>
+      </div>
+      <aside class="bench-panel">
+        <h3>Controls</h3>
+        <div class="alpha-row">
+          <label for="bench-alpha">&alpha;</label>
+          <span></span>
+          <b id="bench-alpha-val">0.050</b>
+        </div>
+        <input class="hair" id="bench-alpha" type="range" min="0" max="100" step="0.1" value="18.2" aria-label="Significance level alpha">
+        <p class="bench-note" style="margin-top:10px;border:0;padding:0">Stricter alpha makes the confidence interval wider. When p rises above alpha the verdict turns to noise.</p>
+        <div class="bench-actions">
+          <button class="btn-line" id="all-on" type="button">All patches on</button>
+          <button class="btn-line" id="all-off" type="button">All patches off</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bench-section shell" data-rail-name="Cases">
+    <div class="list-top"><span>Cases &amp; patches</span><span id="case-count">6 cases &middot; 2 metrics</span></div>
+    <div class="case-list" id="case-list">
+      <p class="bench-error" style="border:0">Loading cases&hellip;</p>
+    </div>
+    <p class="bench-note">Every number above comes from <code>moonbitstack/mooneval</code> compiled to JavaScript and executed in this page: the two scorers, the summary rows, the paired t-test and the mean confidence interval. The page only formats the JSON the engine returns.</p>
+    <footer class="site-footer">
+      <div class="row">
+        <div class="links">
+          <a href="index.html">Home</a>
+          <a href="guide.html">Guide</a>
+          <a href="api.html">API</a>
+          <a href="bench.html">Bench</a>
+          <a href="https://github.com/moonbitstack/mooneval">GitHub</a>
+        </div>
+        <div>wasm &middot; wasm-gc &middot; js &middot; native &nbsp;&middot;&nbsp; Apache-2.0</div>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<script type="module">
+(async function () {
+  const $ = id => document.getElementById(id);
+  const metricsEl = $('metrics');
+  const caseList = $('case-list');
+  const alphaInput = $('bench-alpha');
+  const alphaVal = $('bench-alpha-val');
+  const statusEl = $('bench-status');
+  const errorEl = $('bench-error');
+  const gridEl = $('bench-grid');
+  errorEl.hidden = true;
+
+  const metricNames = ['rag_faithfulness', 'trajectory_match'];
+  const metricLabels = {
+    rag_faithfulness: 'answer tokens grounded in retrieved context',
+    trajectory_match: 'tool-call F1 against reference steps'
+  };
+  let engine = null;
+  let fixes = '111111';
+  let domains = { rag_faithfulness: [-0.35, 1.55], trajectory_match: [-0.35, 1.55] };
+
+  function alphaFromSlider(v) {
+    const lo = Math.log(0.20), hi = Math.log(0.0001);
+    return Math.exp(lo + (hi - lo) * (v / 100));
+  }
+  function sliderFromAlpha(a) {
+    const lo = Math.log(0.20), hi = Math.log(0.0001);
+    return Math.round(((Math.log(a) - lo) / (hi - lo) * 100) * 10) / 10;
+  }
+  function fmtAlpha(a) {
+    return a >= 0.001 ? a.toFixed(3) : a.toFixed(5).replace(/0+$/, '').replace(/\.$/, '');
+  }
+  function fmtDelta(n) {
+    if (Math.abs(n) < 1e-12) return '0.0000';
+    return (n > 0 ? '+' : '−') + Math.abs(n).toFixed(4);
+  }
+  function fmtP(p) {
+    return p < 0.0001 ? p.toExponential(2) : p.toFixed(5).replace(/0+$/, '').replace(/\.$/, '');
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function scoreOf(rows, idx, name) {
+    const row = rows[idx];
+    if (!row) return 0;
+    const s = (row.scores || []).find(x => x.name === name);
+    return s ? s.value : 0;
+  }
+  function summaryOf(report, name) {
+    return (report.summaries || []).find(s => s.name === name) || { mean: 0, pass_rate: 0, passed: 0, count: 0 };
+  }
+
+  function forestSvg(metric, data, item) {
+    const [xmin, xmax] = domains[metric];
+    const x = v => 40 + ((v - xmin) / (xmax - xmin)) * 470;
+    const base = data.baseline.rows;
+    const cand = data.candidate.rows;
+    let s = '';
+    s += `<line x1="${x(0).toFixed(1)}" y1="6" x2="${x(0).toFixed(1)}" y2="136" class="forest-zero" vector-effect="non-scaling-stroke"/>`;
+    for (let i = 0; i < base.length; i++) {
+      const cy = 16 + i * 17;
+      const delta = scoreOf(cand, i, metric) - scoreOf(base, i, metric);
+      s += `<text x="0" y="${cy + 3}" class="forest-label">${String(i + 1).padStart(2, '0')}</text>`;
+      s += `<line x1="18" y1="${cy}" x2="${x(delta).toFixed(1)}" y2="${cy}" style="stroke:var(--line)" stroke-width="1"/>`;
+      s += `<circle cx="${x(delta).toFixed(1)}" cy="${cy}" r="2.8" class="forest-dot"/>`;
+    }
+    const y = 132;
+    if (item) {
+      s += `<line x1="${x(item.ci_lower).toFixed(1)}" y1="${y}" x2="${x(item.ci_upper).toFixed(1)}" y2="${y}" class="forest-ci" vector-effect="non-scaling-stroke"/>`;
+      s += `<line x1="${x(item.ci_lower).toFixed(1)}" y1="${y - 4}" x2="${x(item.ci_lower).toFixed(1)}" y2="${y + 4}" class="forest-ci-tick" vector-effect="non-scaling-stroke"/>`;
+      s += `<line x1="${x(item.ci_upper).toFixed(1)}" y1="${y - 4}" x2="${x(item.ci_upper).toFixed(1)}" y2="${y + 4}" class="forest-ci-tick" vector-effect="non-scaling-stroke"/>`;
+      s += `<circle cx="${x(item.mean_delta).toFixed(1)}" cy="${y}" r="4" class="forest-mean"/>`;
+    }
+    s += `<line x1="40" y1="138" x2="510" y2="138" style="stroke:var(--line)" stroke-width="1"/>`;
+    s += `<text x="${x(0).toFixed(1)}" y="156" text-anchor="middle" class="forest-label">0.0</text>`;
+    s += `<text x="${x(1).toFixed(1)}" y="156" text-anchor="middle" class="forest-label">1.0</text>`;
+    s += `<text x="510" y="156" text-anchor="end" class="forest-label">&Delta; per case &middot; mean &amp; 95% CI</text>`;
+    return `<svg viewBox="0 0 520 166" role="img" aria-label="${esc(metric)} paired difference plot">${s}</svg>`;
+  }
+
+  function metricBlock(metric, data) {
+    const item = data.regression ? data.regression.items.find(x => x.metric === metric) : null;
+    const base = summaryOf(data.baseline, metric);
+    const cand = summaryOf(data.candidate, metric);
+    const significant = item && item.significant;
+    const improved = item && item.improved;
+    let verdict, hold = false;
+    if (!item) { verdict = 'No paired difference to test'; hold = true; }
+    else if (significant) verdict = improved ? 'Significant improvement' : 'Significant regression';
+    else { verdict = 'Within noise at this α'; hold = true; }
+    const delta = item ? item.mean_delta : 0;
+    const ci = item ? `${item.ci_lower.toFixed(4)} — ${item.ci_upper.toFixed(4)}` : '—';
+    const pText = item ? fmtP(item.p_value) : '—';
+    const tText = item ? item.t_stat.toFixed(3) : '—';
+    return `
+      <div class="metric-block">
+        <div class="metric-head">
+          <span class="mname"><b>${esc(metric)}</b> &nbsp;${esc(metricLabels[metric] || '')}</span>
+          <span class="verdict ${hold ? 'hold' : ''}"><i></i>${esc(verdict)}</span>
+        </div>
+        <div class="metric-delta">
+          <strong>${fmtDelta(delta)}</strong>
+          <span class="ci-text">mean delta &middot; 95% CI ${ci}</span>
+        </div>
+        <div class="metric-stats">
+          <span>p <b>${pText}</b></span>
+          <span>t <b>${tText}</b></span>
+          <span>baseline <b>${base.mean.toFixed(4)}</b></span>
+          <span>candidate <b>${cand.mean.toFixed(4)}</b></span>
+          <span>n <b>${base.count}</b></span>
+        </div>
+        <div class="metric-plot">${forestSvg(metric, data, item)}</div>
+      </div>`;
+  }
+
+  function renderCases(data) {
+    const cases = data.cases || [];
+    $('case-count').textContent = `${cases.length} cases · ${metricNames.length} metrics`;
+    let html = '';
+    cases.forEach((c, i) => {
+      const checked = fixes[i] === '1';
+      const ragB = scoreOf(data.baseline.rows, i, 'rag_faithfulness');
+      const ragC = scoreOf(data.candidate.rows, i, 'rag_faithfulness');
+      const trB = scoreOf(data.baseline.rows, i, 'trajectory_match');
+      const trC = scoreOf(data.candidate.rows, i, 'trajectory_match');
+      html += `
+        <div class="case-item ${checked ? '' : 'dim'}" data-case="${esc(c.id)}">
+          <div class="line1">
+            <div class="q"><span class="cid">${esc(c.id)}</span>${esc(c.input)}</div>
+            <label class="toggle" title="Apply the patched candidate output for this case">
+              <input type="checkbox" data-fix="${i}" ${checked ? 'checked' : ''} aria-label="Apply candidate patch for case ${esc(c.id)}">
+              <span class="box"></span><span>patch</span>
+            </label>
+          </div>
+          <div class="answers">
+            <span><b>baseline</b> &nbsp;${esc(c.baseline.output)}</span>
+            <span><b>patched</b> &nbsp;${esc(c.candidate.output)}</span>
+          </div>
+          <div class="scores">
+            <span>rag_faithfulness <b>${ragB.toFixed(3)} &rarr; ${ragC.toFixed(3)}</b></span>
+            <span>trajectory_match <b>${trB.toFixed(3)} &rarr; ${trC.toFixed(3)}</b></span>
+          </div>
+        </div>`;
+    });
+    caseList.innerHTML = html;
+    caseList.querySelectorAll('input[data-fix]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        const idx = Number(inp.dataset.fix);
+        const arr = fixes.split('');
+        arr[idx] = inp.checked ? '1' : '0';
+        fixes = arr.join('');
+        update();
+      });
+    });
+  }
+
+  let raf = 0;
+  function update() {
+    if (!engine) return;
+    const alpha = alphaFromSlider(Number(alphaInput.value));
+    alphaVal.textContent = fmtAlpha(alpha);
+    const raw = engine.demo_evaluate(alpha, fixes);
+    let data;
+    try { data = JSON.parse(raw); } catch (e) { data = { error: 'Invalid engine response' }; }
+    if (data.error) {
+      $('bench-status-text').textContent = data.error;
+      return;
+    }
+    statusEl.classList.remove('off');
+    $('bench-status-text').textContent = `Live engine · α ${fmtAlpha(alpha)} · ${fixes.split('1').length - 1} of 6 patches on`;
+    metricsEl.innerHTML = metricNames.map(m => metricBlock(m, data)).join('');
+    renderCases(data);
+    if (!data.regression) {
+      const msg = document.createElement('div');
+      msg.className = 'bench-error';
+      msg.style.marginTop = '16px';
+      msg.textContent = 'All six patches are off, so the candidate equals the baseline and there is no paired difference to test. Turn on at least one patch, or pick a different set.';
+      metricsEl.appendChild(msg);
+    }
+  }
+
+  alphaInput.addEventListener('input', update);
+  $('all-on').addEventListener('click', () => { fixes = '111111'; update(); });
+  $('all-off').addEventListener('click', () => { fixes = '000000'; update(); });
+  alphaInput.value = sliderFromAlpha(0.05);
+  alphaVal.textContent = fmtAlpha(alphaFromSlider(Number(alphaInput.value)));
+
+  try {
+    engine = await import('./engine/mooneval.js');
+    // Establish fixed chart domains from the widest intervals at the slider ends.
+    for (const a of [0.20, 0.0001]) {
+      const d = JSON.parse(engine.demo_evaluate(a, '111111'));
+      const items = d.regression ? d.regression.items : [];
+      for (const m of metricNames) {
+        const it = items.find(x => x.metric === m);
+        if (!it) continue;
+        const lo = Math.min(domains[m][0], it.ci_lower - 0.05, 0);
+        const hi = Math.max(domains[m][1], it.ci_upper + 0.05, 1);
+        domains[m] = [lo, hi];
+      }
+    }
+    update();
+  } catch (err) {
+    engine = null;
+    statusEl.classList.add('off');
+    $('bench-status-text').textContent = 'Engine not built in this checkout';
+    errorEl.hidden = false;
+    gridEl.hidden = true;
+    metricsEl.innerHTML = '';
+    caseList.innerHTML = '<p class="bench-error" style="border:0">Cases appear here once the engine is built.</p>';
+    alphaVal.textContent = '0.050';
+  }
+})();
+</script>
+</body>
+</html>

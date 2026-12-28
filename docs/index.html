@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mooneval — Measure the difference, not the noise</title>
+<meta name="description" content="Offline and CI regression evaluation for AI agents and LLMs: fingerprinted datasets, nine scorers, paired t-tests and confidence intervals, and OTLP export.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M46.8 19.6C42 12.6 30.8 10.3 22 15.1 11.9 20.5 8.9 34.3 14.8 43.6c5.9 9.4 20.6 11.2 30.8 2.7' fill='none' stroke='%23e2451f' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M17 34.6h31.5' stroke='%23121212' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='49' cy='34.6' r='3.4' fill='%23121212'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body class="page page-index">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html" aria-label="mooneval home">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M46.8 19.6C42 12.6 30.8 10.3 22 15.1 11.9 20.5 8.9 34.3 14.8 43.6c5.9 9.4 20.6 11.2 30.8 2.7" fill="none" stroke="var(--acc)" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M17 34.6h31.5" fill="none" stroke="var(--ink)" stroke-width="4.2" stroke-linecap="round"/>
+        <circle cx="49" cy="34.6" r="3" fill="var(--ink)"/>
+      </svg>
+      <b>mooneval</b>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="guide.html">Guide</a>
+      <a href="api.html">API</a>
+      <a href="bench.html">Bench</a>
+      <a href="https://github.com/moonbitstack/mooneval">GitHub</a>
+    </nav>
+    <div class="tools">
+      <button class="tool-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch light or dark theme"><i></i><span id="theme-label">Light</span></button>
+    </div>
+  </div>
+</header>
+
+<aside class="rail" id="rail" aria-label="Scroll and alpha control">
+  <div class="rail-read"><b id="rail-label">&alpha; 0.200</b><span id="rail-sub">&times;1.00</span></div>
+  <div class="rail-track" id="rail-track" role="scrollbar" aria-controls="content" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+    <div class="rail-line"></div>
+    <div class="rail-scale" id="rail-scale"></div>
+    <div class="rail-thumb" id="rail-thumb"></div>
+    <div class="rail-pages" id="rail-pages"></div>
+  </div>
+  <div class="rail-foot">scroll &middot; drag</div>
+</aside>
+
+<main class="page" id="content">
+
+  <!-- 01 Measure -->
+  <section class="folio f1" data-rail-name="Measure">
+    <div class="shell inner" id="f1-inner">
+      <div class="kicker">Offline and CI evaluation for agents and LLMs</div>
+      <h1>Measure the difference, <em>not the noise.</em></h1>
+      <div class="subrow">
+        <div class="note">Datasets<b>Nine scorers</b>Paired statistics</div>
+        <div>
+          <p>Fingerprint a dataset, score every output, then compare a candidate run against its baseline with a paired t-test and a confidence interval. If the delta is real, you will know how large it is.</p>
+          <p style="margin-top:18px;font:400 10px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase"><a href="guide.html" style="text-decoration:none;border-bottom:1px solid var(--acc)">Read the guide</a> &nbsp;&middot;&nbsp; <a href="bench.html" style="text-decoration:none;border-bottom:1px solid var(--acc)">Open the bench</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="hint"><i></i><span>Scroll or drag the rail &mdash; it is also the &alpha; control</span></div>
+  </section>
+
+  <!-- 02 Evidence -->
+  <section class="folio f2" data-rail-name="Evidence">
+    <div class="sticky">
+      <div class="shell inner">
+        <div class="kick">
+          <span><b>No. 02</b> &mdash; Paired evidence</span>
+          <span>candidate &minus; baseline &middot; 6 cases &middot; &alpha; <b id="i-alpha-kicker">&mdash;</b></span>
+        </div>
+        <div class="top">
+          <div class="delta"><strong id="i-delta">&mdash;</strong><span>mean paired difference<br>rag_faithfulness</span></div>
+          <div class="stats">p <b id="i-p">&mdash;</b> &middot; t <b id="i-t">&mdash;</b> &middot; n <b>6</b><br><span id="i-ci-text">95% CI &mdash;</span></div>
+        </div>
+
+        <div class="zoombox" id="zoombox">
+          <svg id="i-chart" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMid meet" aria-label="Paired difference forest plot">
+            <g id="i-chart-empty">
+              <text x="0" y="122" font-family="IBM Plex Mono, monospace" font-size="11" style="fill:var(--mut)" letter-spacing="1.5">Run the docs workflow to compile the browser engine, or open the browser bench.</text>
+            </g>
+          </svg>
+          <div class="zoomtag"><span>zoom <b id="zoom-tag">&times;1.00</b></span><span>scroll to magnify</span></div>
+        </div>
+
+        <div class="foot">
+          <span class="verdict hold" id="i-verdict"><i></i><span id="i-verdict-text">Waiting for the live engine</span></span>
+          <span class="hint-line">Deeper scroll = stricter &alpha; &middot; the verdict follows</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Index -->
+  <section class="folio f3" data-rail-name="Index" id="folio-3">
+    <div class="shell inner">
+      <div class="top"><span>Nine scorers</span><span>No. 03 &mdash; Index</span></div>
+      <h2>Small parts, <em>plainly named.</em></h2>
+      <a class="index-row" href="api.html#mooneval-exact-scorer"><span class="no">01</span><span class="nm">exact</span><span class="ds">Literal equality between expected and produced JSON.</span><span class="tg">deterministic</span></a>
+      <a class="index-row" href="api.html#mooneval-normalized-scorer"><span class="no">02</span><span class="nm">normalized</span><span class="ds">Equivalence through any shared normalizer.</span><span class="tg">deterministic</span></a>
+      <a class="index-row" href="api.html#mooneval-json-field-scorer"><span class="no">03</span><span class="nm">json_field</span><span class="ds">Compare one named field inside a structured object answer.</span><span class="tg">schema-aware</span></a>
+      <a class="index-row" href="api.html#mooneval-contains-scorer"><span class="no">04</span><span class="nm">contains</span><span class="ds">Substring recall: the output text must contain the expected text.</span><span class="tg">lexical</span></a>
+      <a class="index-row" href="api.html#mooneval-cosine-sim-scorer"><span class="no">05</span><span class="nm">cosine_sim</span><span class="ds">Bag-of-words cosine similarity with a tunable threshold.</span><span class="tg">lexical</span></a>
+      <a class="index-row" href="api.html#mooneval-trajectory-match-scorer"><span class="no">06</span><span class="nm">trajectory_match</span><span class="ds">Tool-call F1 against reference steps, ordered or unordered.</span><span class="tg">agent traces</span></a>
+      <a class="index-row" href="api.html#mooneval-rag-faithfulness-scorer"><span class="no">07</span><span class="nm">rag_faithfulness</span><span class="ds">Share of answer tokens supported by the retrieved context.</span><span class="tg">RAG</span></a>
+      <a class="index-row" href="api.html#mooneval-rag-relevance-scorer"><span class="no">08</span><span class="nm">rag_relevance</span><span class="ds">Share of query terms covered by the retrieved context.</span><span class="tg">RAG</span></a>
+      <a class="index-row" href="api.html#mooneval-llm-judge-scorer"><span class="no">09</span><span class="nm">llm_judge</span><span class="ds">Rubric scoring through a provider, replayable from a cassette.</span><span class="tg">model judge</span></a>
+      <footer class="site-footer">
+        <div class="row">
+          <div class="links">
+            <a href="index.html">Home</a>
+            <a href="guide.html">Guide</a>
+            <a href="api.html">API</a>
+            <a href="bench.html">Bench</a>
+            <a href="https://github.com/moonbitstack/mooneval">GitHub</a>
+          </div>
+          <div>wasm &middot; wasm-gc &middot; js &middot; native &nbsp;&middot;&nbsp; Apache-2.0</div>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+(async function () {
+  const $ = id => document.getElementById(id);
+  const alphaKeys = [[0, 0.20], [0.303, 0.05], [0.60, 0.0004], [1, 0.0001]];
+  const pValCache = new Map();
+  let engine = null, domain = [-0.35, 1.55], lastP = 0, lastItem = null;
+
+  function alphaAt(p) {
+    for (let i = 0; i < alphaKeys.length - 1; i++) {
+      const [p0, a0] = alphaKeys[i], [p1, a1] = alphaKeys[i + 1];
+      if (p <= p1) {
+        const t = Math.max(0, (p - p0) / (p1 - p0));
+        return Math.exp(Math.log(a0) + (Math.log(a1) - Math.log(a0)) * t);
+      }
+    }
+    return alphaKeys[alphaKeys.length - 1][1];
+  }
+  function fmtAlpha(a) {
+    if (a >= 0.001) return a.toFixed(3);
+    return a.toExponential(1);
+  }
+  function fmtNum(n, digits = 4) {
+    return (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(digits);
+  }
+  function fmtP(p) {
+    return p < 0.0001 ? p.toExponential(2) : p.toFixed(5).replace(/0+$/, '').replace(/\.$/, '');
+  }
+  function evaluate(alpha) {
+    const key = alpha.toPrecision(3);
+    if (!pValCache.has(key)) pValCache.set(key, JSON.parse(engine.demo_evaluate(alpha, '111111')));
+    return pValCache.get(key);
+  }
+  function metricValue(rows, metric) {
+    const out = [];
+    for (const row of rows) {
+      const s = (row.scores || []).find(x => x.name === metric);
+      out.push(s ? s.value : 0);
+    }
+    return out;
+  }
+
+  function drawPlot(data, alpha) {
+    const svg = $('i-chart');
+    const baseline = metricValue(data.baseline.rows, 'rag_faithfulness');
+    const candidate = metricValue(data.candidate.rows, 'rag_faithfulness');
+    const item = data.regression && data.regression.items.find(x => x.metric === 'rag_faithfulness');
+    if (!item) return;
+    lastItem = item;
+    const [xmin, xmax] = domain;
+    const x = v => 78 + ((v - xmin) / (xmax - xmin)) * 1080;
+    const y0 = 158;
+    const rowH = 21;
+    let s = '';
+    // zero line
+    s += `<line x1="${x(0).toFixed(1)}" y1="14" x2="${x(0).toFixed(1)}" y2="196" class="forest-zero" vector-effect="non-scaling-stroke"/>`;
+    s += `<text x="${(x(0) + 5).toFixed(1)}" y="208" font-family="IBM Plex Mono, monospace" font-size="9" style="fill:var(--mut)" letter-spacing="1">0.0</text>`;
+    // scales at bottom
+    [0.5, 1.0].forEach(v => {
+      s += `<line x1="${x(v).toFixed(1)}" y1="190" x2="${x(v).toFixed(1)}" y2="196" style="stroke:var(--line)" stroke-width="1"/>`;
+      s += `<text x="${x(v).toFixed(1)}" y="208" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" style="fill:var(--mut)" letter-spacing="1">${v.toFixed(1)}</text>`;
+    });
+    s += `<line x1="78" y1="196" x2="1158" y2="196" style="stroke:var(--line)" stroke-width="1"/>`;
+    for (let i = 0; i < baseline.length; i++) {
+      const cy = 34 + i * rowH;
+      const delta = candidate[i] - baseline[i];
+      s += `<text x="0" y="${cy + 3}" font-family="IBM Plex Mono, monospace" font-size="9" style="fill:var(--mut)" letter-spacing="1">${String(i + 1).padStart(2, '0')}</text>`;
+      s += `<line x1="22" y1="${cy}" x2="${x(delta).toFixed(1)}" y2="${cy}" style="stroke:var(--line)" stroke-width="1" opacity=".7"/>`;
+      s += `<circle cx="${x(delta).toFixed(1)}" cy="${cy}" r="3" class="forest-dot"/>`;
+    }
+    // summary row
+    const mean = item.mean_delta;
+    s += `<text x="0" y="${y0 + 3}" font-family="IBM Plex Mono, monospace" font-size="9" style="fill:var(--acc)" letter-spacing="1">&Delta;</text>`;
+    s += `<line x1="${x(item.ci_lower).toFixed(1)}" y1="${y0}" x2="${x(item.ci_upper).toFixed(1)}" y2="${y0}" class="forest-ci" vector-effect="non-scaling-stroke"/>`;
+    s += `<line x1="${x(item.ci_lower).toFixed(1)}" y1="${y0 - 5}" x2="${x(item.ci_lower).toFixed(1)}" y2="${y0 + 5}" class="forest-ci-tick" vector-effect="non-scaling-stroke"/>`;
+    s += `<line x1="${x(item.ci_upper).toFixed(1)}" y1="${y0 - 5}" x2="${x(item.ci_upper).toFixed(1)}" y2="${y0 + 5}" class="forest-ci-tick" vector-effect="non-scaling-stroke"/>`;
+    s += `<circle cx="${x(mean).toFixed(1)}" cy="${y0}" r="4.5" class="forest-mean"/>`;
+    svg.innerHTML = s;
+    svg.style.transformOrigin = `${(x(mean) / 1200 * 100).toFixed(1)}% 78%`;
+
+    $('i-delta').textContent = fmtNum(mean, 4);
+    $('i-p').textContent = fmtP(item.p_value);
+    $('i-t').textContent = item.t_stat.toFixed(3);
+    $('i-ci-text').textContent = `95% CI ${item.ci_lower.toFixed(4)} — ${item.ci_upper.toFixed(4)}`;
+    $('i-alpha-kicker').textContent = fmtAlpha(alpha);
+    const v = $('i-verdict');
+    v.classList.toggle('hold', !item.significant);
+    $('i-verdict-text').textContent = item.significant
+      ? (item.improved ? 'Significant improvement' : 'Significant regression')
+      : 'Within noise at this α';
+  }
+
+  function renderAt(p, y, vh, f2) {
+    const alpha = alphaAt(p);
+    const ra = $('rail-label'), rs = $('rail-sub');
+    ra.textContent = 'α ' + fmtAlpha(alpha);
+    ra.classList.toggle('noise', false);
+    let zoom = 1;
+    if (engine) {
+      const data = evaluate(alpha);
+      drawPlot(data, alpha);
+      const item = data.regression && data.regression.items.find(x => x.metric === 'rag_faithfulness');
+      if (item) ra.classList.toggle('noise', !item.significant);
+      // zoom while folio 2 is pinned
+      const z = Math.min(1, Math.max(0, (y - f2.top) / Math.max(1, f2.height - vh)));
+      zoom = 1 + z * 1.25;
+      $('i-chart').style.setProperty('--zoom', zoom.toFixed(3));
+    }
+    const zt = '×' + zoom.toFixed(2);
+    $('zoom-tag').textContent = zt;
+    rs.textContent = zt;
+  }
+
+  // folio 3 reveal
+  const f3 = $('folio-3');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) f3.classList.add('in'); });
+    }, { threshold: 0.16 });
+    io.observe(f3);
+  } else {
+    f3.classList.add('in');
+  }
+
+  // scroll-driven f1 exit (works even before the engine loads)
+  window.addEventListener('mooneval:rail', e => {
+    const { p, y, vh, sections } = e.detail;
+    lastP = p;
+    const f2sec = sections.find(s => s.el.classList.contains('f2'));
+    const f2 = { top: f2sec ? f2sec.top : (f2sec ? f2sec.top : (window.innerHeight)), height: f2sec ? f2sec.el.offsetHeight : innerHeight * 2.3 };
+    const out = Math.min(1, Math.max(0, y / Math.max(1, f2.top)));
+    $('f1-inner').style.transform = `translateY(${(-out * 40).toFixed(1)}px)`;
+    $('f1-inner').style.opacity = String(Math.max(0, 1 - out * 1.15));
+    renderAt(p, y, vh, f2);
+  });
+
+  try {
+    engine = await import('./engine/mooneval.js');
+    // Fixed axis domain from the smallest and largest alpha in this story.
+    const lo = engine.demo_evaluate(0.0001, '111111');
+    const hi = engine.demo_evaluate(0.20, '111111');
+    const lows = [0], highs = [1];
+    for (const raw of [lo, hi]) {
+      const d = JSON.parse(raw);
+      for (const it of (d.regression ? d.regression.items : [])) {
+        if (it.metric === 'rag_faithfulness') { lows.push(it.ci_lower); highs.push(it.ci_upper); }
+      }
+    }
+    domain = [Math.min(...lows) - 0.05, Math.max(...highs) + 0.05];
+    // initial draw
+    const y = window.scrollY;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const f2sec = document.querySelector('.f2');
+    renderAt(Math.min(1, y / max), y, innerHeight, { top: f2sec.offsetTop, height: f2sec.offsetHeight });
+    window.dispatchEvent(new Event('scroll'));
+  } catch (err) {
+    $('i-verdict-text').textContent = 'Live engine not built in this checkout';
+    $('rail-label').textContent = 'α 0.050';
+    $('rail-sub').textContent = '×1.00';
+  }
+})();
+</script>
+</body>
+</html>
