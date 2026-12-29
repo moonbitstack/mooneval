@@ -1,0 +1,16 @@
+midsceneVersion: 1.17.7
+cacheId: mooneval-site
+caches:
+  - type: plan
+    prompt: Click the Bench navigation link
+    yamlWorkflow: |
+      tasks:
+        - name: Click the Bench navigation link
+          flow:
+            - aiTap: ''
+              locate: the "BENCH" navigation link in the top navigation bar
+  - type: locate
+    prompt: the "BENCH" navigation link in the top navigation bar
+    cache:
+      xpaths:
+        - /html/body/header[1]/div[1]/nav[1]/a[normalize-space()="Bench"]

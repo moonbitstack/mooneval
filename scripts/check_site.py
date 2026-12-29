@@ -194,6 +194,11 @@ def check_page(name: str, ids_by_page: dict[str, set[str]]) -> None:
     if name == "guide.html":
         if text.count('data-lang="mbt"') < 5:
             fail("guide.html: too few MoonBit blocks")
+    if name == "index.html":
+        if "alphaAt(" in text:
+            fail("index.html: passive scrolling must not mutate alpha via alphaAt()")
+        if "vernier-stop" not in text or 'id="i-alpha"' not in text:
+            fail("index.html: missing dedicated interactive alpha vernier control")
     if name == "bench.html":
         if "engine/mooneval.js" not in text:
             fail("bench.html: does not load the compiled browser engine")

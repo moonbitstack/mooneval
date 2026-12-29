@@ -37,8 +37,8 @@
   </div>
 </header>
 
-<aside class="rail" id="rail" aria-label="Scroll and alpha control">
-  <div class="rail-read"><b id="rail-label">&alpha; 0.200</b><span id="rail-sub">&plusmn;&mdash;</span></div>
+<aside class="rail" id="rail" aria-label="Scroll control">
+  <div class="rail-read"><b id="rail-label">01</b><span id="rail-sub">Measure</span></div>
   <div class="rail-track" id="rail-track" role="scrollbar" aria-controls="content" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
     <div class="rail-line"></div>
     <div class="rail-scale" id="rail-scale"></div>
@@ -63,7 +63,7 @@
         </div>
       </div>
     </div>
-    <div class="hint"><i></i><span>Scroll or drag the rail &mdash; it is also the &alpha; control</span></div>
+    <div class="hint"><i></i><span>Scroll or drag the rail to step through the folios</span></div>
   </section>
 
   <!-- 02 Evidence -->
@@ -79,25 +79,46 @@
           <div class="stats">p <b id="i-p">&mdash;</b> &middot; t <b id="i-t">&mdash;</b> &middot; n <b>6</b><br><span id="i-ci-text">1&minus;&alpha; CI &mdash;</span><span class="stats-ends" id="i-ends">&mdash;</span></div>
         </div>
 
-        <div class="zoombox" id="zoombox">
-          <svg id="i-chart" viewBox="0 0 940 260" preserveAspectRatio="xMidYMid meet" aria-label="Paired difference forest plot">
-            <g id="i-chart-empty">
-              <text x="0" y="140" font-family="IBM Plex Mono, monospace" font-size="11" style="fill:var(--mut)" letter-spacing="1.5">Run the docs workflow to compile the browser engine, or open the browser bench.</text>
-            </g>
-          </svg>
-          <div class="zoomtag"><span>span <b id="span-tag">&mdash;</b></span><span>frame follows the interval</span></div>
+        <div class="evidence-body">
+          <div class="zoombox" id="zoombox">
+            <svg id="i-chart" viewBox="0 0 940 260" preserveAspectRatio="xMidYMid meet" aria-label="Paired difference forest plot">
+              <g id="i-chart-empty">
+                <text x="0" y="140" font-family="IBM Plex Mono, monospace" font-size="11.5" style="fill:var(--mut)" letter-spacing="1.2">Run the docs workflow to compile the browser engine, or open the browser bench.</text>
+              </g>
+            </svg>
+            <div class="zoomtag"><span>span <b id="span-tag">&mdash;</b></span><span>frame follows the interval</span></div>
+          </div>
+
+          <aside class="vernier" aria-label="Significance level alpha control">
+            <div>
+              <div class="vernier-head"><label for="i-alpha">&alpha; strictness</label><b id="i-alpha-val">0.050</b></div>
+              <input class="hair" id="i-alpha" type="range" min="0" max="4" step="1" value="2" aria-label="Significance level alpha">
+              <div class="vernier-stops" role="group" aria-label="Alpha presets">
+                <button class="vernier-stop" type="button" data-alpha="0.20" aria-pressed="false">0.20</button>
+                <button class="vernier-stop" type="button" data-alpha="0.10" aria-pressed="false">0.10</button>
+                <button class="vernier-stop" type="button" data-alpha="0.05" aria-pressed="true">0.05</button>
+                <button class="vernier-stop" type="button" data-alpha="0.01" aria-pressed="false">0.01</button>
+                <button class="vernier-stop" type="button" data-alpha="0.001" aria-pressed="false">0.001</button>
+              </div>
+              <p class="vernier-note" style="margin-top:12px">Scroll position never changes &alpha;. Select a preset or drag the vernier to test the paired interval at a stricter threshold.</p>
+            </div>
+            <div class="vernier-readout">
+              <span>half-width</span>
+              <b id="i-hw">&plusmn;&mdash;</b>
+            </div>
+          </aside>
         </div>
 
         <div class="foot">
           <span class="verdict hold" id="i-verdict"><i></i><span id="i-verdict-text">Waiting for the live engine</span></span>
-          <span class="hint-line">Deeper scroll = stricter &alpha; &middot; the verdict follows</span>
+          <span class="hint-line">Slide or select &alpha; &middot; stricter &alpha; widens the interval</span>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 03 Index -->
-  <section class="folio f3" data-rail-name="Index" id="folio-3">
+  <section class="folio f3 in" data-rail-name="Index" id="folio-3">
     <div class="shell inner">
       <div class="top"><span>Nine scorers</span><span>No. 03 &mdash; Index</span></div>
       <h2>Small parts, <em>plainly named.</em></h2>
@@ -133,24 +154,14 @@
 <script type="module">
 (async function () {
   const $ = id => document.getElementById(id);
-  const alphaKeys = [[0, 0.20], [0.303, 0.05], [0.60, 0.0004], [1, 0.0001]];
+  const alphaStops = [0.20, 0.10, 0.05, 0.01, 0.001];
   const cache = new Map();
   let engine = null;
-  let lastData = null, lastAlpha = 0.2;
+  let lastData = null;
+  let currentAlpha = 0.05;
 
-  function alphaAt(p) {
-    for (let i = 0; i < alphaKeys.length - 1; i++) {
-      const [p0, a0] = alphaKeys[i], [p1, a1] = alphaKeys[i + 1];
-      if (p <= p1) {
-        const t = Math.max(0, (p - p0) / (p1 - p0));
-        return Math.exp(Math.log(a0) + (Math.log(a1) - Math.log(a0)) * t);
-      }
-    }
-    return alphaKeys[alphaKeys.length - 1][1];
-  }
   function fmtAlpha(a) {
-    if (a >= 0.001) return a.toFixed(3);
-    return a.toExponential(1);
+    return a.toFixed(3);
   }
   function fmtNum(n) {
     return (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(4);
@@ -181,18 +192,18 @@
     return v.toFixed(decimals);
   }
 
-  function drawPlot(data, alpha) {
+  function drawPlot(data) {
     const svg = $('i-chart');
     const baseline = metricValues(data.baseline.rows, 'rag_faithfulness');
     const candidate = metricValues(data.candidate.rows, 'rag_faithfulness');
     const item = data.regression && data.regression.items.find(x => x.metric === 'rag_faithfulness');
     if (!item) return;
-    const W = Math.max(300, Math.round(svg.clientWidth || 940));
-    const H = Math.max(170, Math.round(svg.clientHeight || 260));
+    const W = Math.max(300, Math.round(svg.clientWidth || 720));
+    const H = Math.max(190, Math.round(svg.clientHeight || 260));
     const deltas = baseline.map((b, i) => candidate[i] - b);
-    const padL = 34, padR = 26, axisY = H - 32, labelY = H - 11;
+    const padL = 40, padR = 24, axisY = H - 34, labelY = H - 12;
     const sumY = axisY - 30;
-    // Keep zero in view on the left, so "further from zero" stays readable.
+    // Keep zero in view so "further from zero" stays readable.
     let lo = Math.min(0, item.ci_lower, ...deltas) - 0.08;
     let hi = Math.max(0, item.ci_upper, ...deltas) + 0.08;
     if (hi - lo < 0.55) {
@@ -202,8 +213,8 @@
     }
     const x = v => padL + ((v - lo) / (hi - lo)) * (W - padL - padR);
     const step = tickStep(hi - lo);
-    const rowGap = Math.max(15, Math.min(24, (sumY - 26 - 22) / 5));
-    const rowTop = Math.max(16, (22 + sumY - 26 - rowGap * 5) / 2);
+    const rowGap = Math.max(16, Math.min(25, (sumY - 26 - 22) / 5));
+    const rowTop = Math.max(18, (22 + sumY - 26 - rowGap * 5) / 2);
     let s = '';
 
     // grid and ticks
@@ -221,19 +232,19 @@
     // per-case paired differences
     for (let i = 0; i < deltas.length; i++) {
       const cy = rowTop + i * rowGap;
-      s += `<text x="0" y="${(cy + 3.5).toFixed(1)}" class="chart-label">${String(i + 1).padStart(2, '0')}</text>`;
-      s += `<line x1="20" y1="${cy.toFixed(1)}" x2="${x(deltas[i]).toFixed(1)}" y2="${cy.toFixed(1)}" class="chart-stem" vector-effect="non-scaling-stroke"/>`;
-      s += `<circle cx="${x(deltas[i]).toFixed(1)}" cy="${cy.toFixed(1)}" r="3.2" class="chart-dot"/>`;
+      s += `<text x="2" y="${(cy + 4).toFixed(1)}" class="chart-label">${String(i + 1).padStart(2, '0')}</text>`;
+      s += `<line x1="26" y1="${cy.toFixed(1)}" x2="${x(deltas[i]).toFixed(1)}" y2="${cy.toFixed(1)}" class="chart-stem" vector-effect="non-scaling-stroke"/>`;
+      s += `<circle cx="${x(deltas[i]).toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" class="chart-dot"/>`;
     }
 
     // mean and interval
     const bandX = x(item.ci_lower), bandW = x(item.ci_upper) - bandX;
     s += `<rect x="${bandX.toFixed(1)}" y="${(sumY - 10).toFixed(1)}" width="${Math.max(0, bandW).toFixed(1)}" height="20" fill="var(--acc)" opacity=".06"/>`;
-    s += `<text x="0" y="${(sumY + 4).toFixed(1)}" class="chart-label ink">&Delta;</text>`;
+    s += `<text x="2" y="${(sumY + 4).toFixed(1)}" class="chart-label ink">&Delta;</text>`;
     s += `<line x1="${x(item.ci_lower).toFixed(1)}" y1="${sumY}" x2="${x(item.ci_upper).toFixed(1)}" y2="${sumY}" class="chart-ci" vector-effect="non-scaling-stroke"/>`;
     s += `<line x1="${x(item.ci_lower).toFixed(1)}" y1="${sumY - 6}" x2="${x(item.ci_lower).toFixed(1)}" y2="${sumY + 6}" class="chart-ci" vector-effect="non-scaling-stroke"/>`;
     s += `<line x1="${x(item.ci_upper).toFixed(1)}" y1="${sumY - 6}" x2="${x(item.ci_upper).toFixed(1)}" y2="${sumY + 6}" class="chart-ci" vector-effect="non-scaling-stroke"/>`;
-    s += `<circle cx="${x(item.mean_delta).toFixed(1)}" cy="${sumY}" r="4.6" class="chart-mean"/>`;
+    s += `<circle cx="${x(item.mean_delta).toFixed(1)}" cy="${sumY}" r="4.8" class="chart-mean"/>`;
 
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = s;
@@ -244,7 +255,7 @@
     $('i-t').textContent = item.t_stat.toFixed(3);
     $('i-ci-text').textContent = `1−α CI ${item.ci_lower.toFixed(4)} — ${item.ci_upper.toFixed(4)}`;
     $('i-ends').textContent = `baseline ${item.baseline_mean.toFixed(4)} → candidate ${item.candidate_mean.toFixed(4)}`;
-    $('rail-sub').textContent = '±' + ((item.ci_upper - item.ci_lower) / 2).toFixed(3);
+    $('i-hw').textContent = '±' + ((item.ci_upper - item.ci_lower) / 2).toFixed(3);
     const v = $('i-verdict');
     v.classList.toggle('hold', !item.significant);
     $('i-verdict-text').textContent = item.significant
@@ -252,61 +263,53 @@
       : 'Within noise at this α';
   }
 
-  function renderAt(p, y, vh, f2) {
-    const alpha = alphaAt(p);
-    const ra = $('rail-label');
-    ra.textContent = 'α ' + fmtAlpha(alpha);
-    $('i-alpha-kicker').textContent = fmtAlpha(alpha);
-    ra.classList.toggle('noise', false);
+  function applyAlpha(alpha) {
+    currentAlpha = alpha;
+    const text = fmtAlpha(alpha);
+    $('i-alpha-kicker').textContent = text;
+    $('i-alpha-val').textContent = text;
+    const idx = alphaStops.indexOf(alpha);
+    if (idx >= 0) $('i-alpha').value = String(idx);
+    document.querySelectorAll('.vernier-stop').forEach(btn => {
+      const match = Math.abs(Number(btn.dataset.alpha) - alpha) < 1e-9;
+      btn.setAttribute('aria-pressed', match ? 'true' : 'false');
+    });
     if (engine) {
       const data = evaluate(alpha);
       lastData = data;
-      lastAlpha = alpha;
-      drawPlot(data, alpha);
-      const item = data.regression && data.regression.items.find(x => x.metric === 'rag_faithfulness');
-      if (item) ra.classList.toggle('noise', !item.significant);
+      drawPlot(data);
     }
   }
 
-  // folio 3 reveal
-  const f3 = $('folio-3');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => { if (en.isIntersecting) f3.classList.add('in'); });
-    }, { threshold: 0.16 });
-    io.observe(f3);
-  } else {
-    f3.classList.add('in');
-  }
-
-  // scroll-driven f1 exit (works even before the engine loads)
-  window.addEventListener('mooneval:rail', e => {
-    const { p, y, vh, sections } = e.detail;
-    const f2sec = sections.find(s => s.el.classList.contains('f2'));
-    const f2 = {
-      top: f2sec ? f2sec.top : window.innerHeight,
-      height: f2sec ? f2sec.el.offsetHeight : innerHeight * 2.3,
-    };
-    const out = Math.min(1, Math.max(0, y / Math.max(1, f2.top)));
-    $('f1-inner').style.transform = `translateY(${(-out * 40).toFixed(1)}px)`;
-    $('f1-inner').style.opacity = String(Math.max(0, 1 - out * 1.15));
-    renderAt(p, y, vh, f2);
+  $('i-alpha').addEventListener('input', e => {
+    const idx = Math.min(alphaStops.length - 1, Math.max(0, Number(e.target.value) | 0));
+    applyAlpha(alphaStops[idx]);
+  });
+  document.querySelectorAll('.vernier-stop').forEach(btn => {
+    btn.addEventListener('click', () => applyAlpha(Number(btn.dataset.alpha)));
   });
 
-  // redraw the plot in real pixels when the viewport changes
+  // Gentle hero parallax on scroll without altering alpha or hiding folios.
+  window.addEventListener('mooneval:rail', e => {
+    const { y, sections } = e.detail;
+    const f2sec = sections.find(s => s.el.classList.contains('f2'));
+    const f2Top = f2sec ? f2sec.top : window.innerHeight;
+    const out = Math.min(1, Math.max(0, y / Math.max(1, f2Top)));
+    $('f1-inner').style.transform = `translateY(${(-out * 28).toFixed(1)}px)`;
+  });
+
+  // Redraw the plot in real pixels when the viewport changes.
   window.addEventListener('resize', () => {
-    if (engine && lastData) drawPlot(lastData, lastAlpha);
+    if (engine && lastData) drawPlot(lastData);
   });
 
   try {
     engine = await import('./engine/mooneval.js');
-    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    renderAt(Math.min(1, window.scrollY / max), window.scrollY, innerHeight, { top: 0, height: 1 });
-    window.dispatchEvent(new Event('scroll'));
+    applyAlpha(0.05);
   } catch (err) {
     $('i-verdict-text').textContent = 'Live engine not built in this checkout';
-    $('rail-label').textContent = 'α 0.050';
-    $('rail-sub').textContent = '±—';
+    $('i-alpha-kicker').textContent = '0.050';
+    $('i-alpha-val').textContent = '0.050';
   }
 })();
 </script>

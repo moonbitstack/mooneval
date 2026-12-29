@@ -183,7 +183,7 @@
       lo = Math.min(lo, item.ci_lower - 0.08);
       hi = Math.max(hi, item.ci_upper + 0.08);
     }
-    const padL = 30, padR = 16, axisY = H - 24, labelY = H - 7;
+    const padL = 38, padR = 16, axisY = H - 26, labelY = H - 7;
     const sumY = axisY - 28;
     const x = v => padL + ((v - lo) / (hi - lo)) * (W - padL - padR);
     const step = tickStep(hi - lo);
@@ -204,8 +204,8 @@
     const gap = Math.max(13, Math.min(20, (sumY - 34 - 14) / Math.max(1, count - 1)));
     for (let i = 0; i < base.length; i++) {
       const cy = 14 + i * gap;
-      s += `<text x="0" y="${(cy + 3.5).toFixed(1)}" class="chart-label">${String(i + 1).padStart(2, '0')}</text>`;
-      s += `<line x1="17" y1="${cy.toFixed(1)}" x2="${x(deltas[i]).toFixed(1)}" y2="${cy.toFixed(1)}" class="chart-stem" vector-effect="non-scaling-stroke"/>`;
+      s += `<text x="2" y="${(cy + 4).toFixed(1)}" class="chart-label">${String(i + 1).padStart(2, '0')}</text>`;
+      s += `<line x1="25" y1="${cy.toFixed(1)}" x2="${x(deltas[i]).toFixed(1)}" y2="${cy.toFixed(1)}" class="chart-stem" vector-effect="non-scaling-stroke"/>`;
       s += `<circle cx="${x(deltas[i]).toFixed(1)}" cy="${cy.toFixed(1)}" r="3" class="chart-dot"/>`;
     }
     if (item) {
