@@ -128,7 +128,8 @@
       }
       buttons.forEach(function (b, idx) { b.classList.toggle("on", idx === active); });
       if (labelEl && table.length) {
-        labelEl.textContent = String(active + 1).padStart(2, "0");
+        var kind = rail.getAttribute("data-rail-kind") || "SECTION";
+        labelEl.textContent = kind;
         if (subEl) subEl.textContent = table[active].name;
       }
       window.dispatchEvent(new CustomEvent("mooneval:rail", {

@@ -37,8 +37,8 @@
   </div>
 </header>
 
-<aside class="rail" id="rail" aria-label="Scroll control">
-  <div class="rail-read"><b id="rail-label">01</b><span id="rail-sub">Measure</span></div>
+<aside class="rail" id="rail" data-rail-kind="FOLIO" aria-label="Scroll control">
+  <div class="rail-read"><b id="rail-label">FOLIO</b><span id="rail-sub">Measure</span></div>
   <div class="rail-track" id="rail-track" role="scrollbar" aria-controls="content" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
     <div class="rail-line"></div>
     <div class="rail-scale" id="rail-scale"></div>
@@ -83,7 +83,7 @@
           <div class="zoombox" id="zoombox">
             <svg id="i-chart" viewBox="0 0 940 260" preserveAspectRatio="xMidYMid meet" aria-label="Paired difference forest plot">
               <g id="i-chart-empty">
-                <text x="0" y="140" font-family="IBM Plex Mono, monospace" font-size="11.5" style="fill:var(--mut)" letter-spacing="1.2">Run the docs workflow to compile the browser engine, or open the browser bench.</text>
+                <text x="0" y="140" font-family="IBM Plex Mono, monospace" font-size="11.5" style="fill:var(--mut)" letter-spacing="1.2">Static preview (compile browser bundle for live execution)</text>
               </g>
             </svg>
             <div class="zoomtag"><span>span <b id="span-tag">&mdash;</b></span><span>frame follows the interval</span></div>
@@ -307,7 +307,7 @@
     engine = await import('./engine/mooneval.js');
     applyAlpha(0.05);
   } catch (err) {
-    $('i-verdict-text').textContent = 'Live engine not built in this checkout';
+    $('i-verdict-text').textContent = 'Static preview (compile browser bundle for live execution)';
     $('i-alpha-kicker').textContent = '0.050';
     $('i-alpha-val').textContent = '0.050';
   }

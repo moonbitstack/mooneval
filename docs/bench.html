@@ -37,8 +37,8 @@
   </div>
 </header>
 
-<aside class="rail" id="rail" aria-label="Scroll control">
-  <div class="rail-read"><b id="rail-label">01</b><span id="rail-sub">Bench</span></div>
+<aside class="rail" id="rail" data-rail-kind="VIEW" aria-label="Scroll control">
+  <div class="rail-read"><b id="rail-label">VIEW</b><span id="rail-sub">Bench</span></div>
   <div class="rail-track" id="rail-track" role="scrollbar" aria-controls="content" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
     <div class="rail-line"></div>
     <div class="rail-scale" id="rail-scale"></div>
@@ -58,8 +58,7 @@
 
   <section class="bench-section shell" data-rail-name="Verdict" id="verdict-section">
     <div class="bench-error" id="bench-error">
-      <p style="margin:0 0 8px">The browser engine is not available in this checkout.</p>
-      <p style="margin:0">Run the Docs workflow, or build it locally with <code>moon build --target js --release src/examples/browser</code> and copy <code>browser.js</code> to <code>docs/engine/mooneval.js</code>.</p>
+      <p style="margin:0">Static preview (compile browser bundle for live execution).</p>
     </div>
     <div class="bench-grid" id="bench-grid">
       <div id="metrics">
@@ -94,7 +93,7 @@
     <div class="case-list" id="case-list">
       <p class="bench-error" style="border:0">Loading cases&hellip;</p>
     </div>
-    <p class="bench-note">Every number above comes from <code>moonbitstack/mooneval</code> compiled to JavaScript and executed in this page: the two scorers, the summary rows, the paired t-test and the mean confidence interval. The page only formats the JSON the engine returns.</p>
+    <p class="bench-note">Runs live in your browser via MoonBit compiled to JavaScript: the two scorers, the summary rows, the paired t-test and the mean confidence interval. The page only formats the JSON the engine returns.</p>
     <footer class="site-footer">
       <div class="row">
         <div class="links">
@@ -345,11 +344,11 @@
   } catch (err) {
     engine = null;
     statusEl.classList.add('off');
-    $('bench-status-text').textContent = 'Engine not built in this checkout';
+    $('bench-status-text').textContent = 'Static preview (compile browser bundle for live execution)';
     errorEl.hidden = false;
     gridEl.hidden = true;
     metricsEl.innerHTML = '';
-    caseList.innerHTML = '<p class="bench-error" style="border:0">Cases appear here once the engine is built.</p>';
+    caseList.innerHTML = '<p class="bench-error" style="border:0">Interactive cases require the compiled browser bundle.</p>';
     alphaVal.textContent = '0.050';
   }
 })();
