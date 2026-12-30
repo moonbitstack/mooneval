@@ -21,7 +21,15 @@ PACKAGES = [
         "name": "mooneval",
         "folder": "src",
         "route": "moonbitstack/mooneval",
-        "intro": "Core package. Cases, outputs, datasets with JSONL/CSV loading, a case-dataset bridge and k-fold splits, nine built-in scorers, sync and async runners, reports, paired statistical comparison, bootstrap IQM intervals and OTLP attributes. Re-exports <code>Score</code> and <code>Normalizer</code> from <code>moonbitstack/moontest</code>.",
+        "intro": "Root pure facade re-exporting core evaluation types, open <code>Metric</code> traits, runners, reports and high-frequency scorers from subpackages, plus <code>Score</code> and <code>Normalizer</code> from <code>moonbitstack/moontest</code>.",
+        "extra": "",
+    },
+    {
+        "slug": "spec",
+        "name": "spec",
+        "folder": "src/spec",
+        "route": "moonbitstack/mooneval/spec",
+        "intro": "Core evaluation specification: <code>Case</code>, <code>EvalOutput</code>, <code>Dataset</code> (JSONL/CSV/CaseDataset bridge and k-fold splits), open <code>Metric</code>/<code>AsyncMetric</code> algebra, <code>EvalConfig</code> with <code>@moonknob</code> merge, sync/async runners with <code>Cassette</code> replay, <code>Report</code> formats, paired comparison and Pareto frontier.",
         "extra": "",
     },
     {
@@ -319,6 +327,10 @@ def render() -> None:
         slug = pkg["slug"]
         folder = ROOT / pkg["folder"]
         docs = docs_of(folder)
+        if slug == "mooneval":
+            for sub_pkg in ("spec", "det", "rag", "traj", "judge"):
+                for k, v in docs_of(ROOT / "src" / sub_pkg).items():
+                    docs.setdefault(k, v)
         items, impls = items_of(folder / "pkg.generated.mbti")
         declared = {
             i["name"] for i in items if i["kind"] in ("fn", "struct", "enum", "suberror", "alias", "trait", "using", "method")

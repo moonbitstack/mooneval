@@ -3,16 +3,37 @@ package "moonbitstack/mooneval/judge"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonmuse",
+  "moonbitstack/moontest",
+  "moonbitstack/moontest/diff",
 }
 
 // Values
+pub fn aggregate_votes(ArrayView[Double]) -> Double
+
 pub fn bradley_terry(ArrayView[Match], iterations? : Int32) -> Map[String, Double]
+
+pub fn bradley_terry_ci(ArrayView[Match], level? : Double, n_boot? : Int32, seed? : UInt64, iterations? : Int32) -> Map[String, RatingCi]
+
+pub fn elo_ci(ArrayView[Match], base? : Double, k_factor? : Double, level? : Double, n_boot? : Int32, seed? : UInt64) -> Map[String, RatingCi]
 
 pub fn elo_table(ArrayView[Match], base? : Double, k_factor? : Double) -> Map[String, Double]
 
+pub fn geval_empirical(ArrayView[Double], min_score? : Double, max_score? : Double) -> Double
+
 pub fn geval_expected(ArrayView[(Double, Double)], min_score? : Double, max_score? : Double) -> Double
 
+pub fn geval_scorer((@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> Array[(Double, Double)], min_score? : Double, max_score? : Double, threshold? : Double, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
+
+pub fn judge_cohen_kappa(ArrayView[Int32], ArrayView[Int32]) -> Double raise @moonbitstack/moonstat/spec.Refused
+
+pub fn length_controlled_win_rate(ArrayView[(Double, Double)]) -> Double
+
+pub fn llm_judge_scorer(&@moonmuse.Provider, model? : String, rubric? : String, threshold? : Double, cassette? : @diff.Cassette, name? : String) -> async (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score
+
 pub fn pairwise_arena(String, String, (String, String) -> Verdict) -> Match
+
+pub async fn pairwise_arena_async(String, String, async (String, String) -> Verdict) -> Match
 
 // Errors
 
@@ -22,6 +43,13 @@ pub(all) struct Match {
   a : String
   b : String
   verdict : Verdict
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RatingCi {
+  estimate : Double
+  lower : Double
+  upper : Double
 }
 
 #derive(Eq, @debug.Debug)

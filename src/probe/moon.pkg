@@ -1,4 +1,6 @@
-// Pure prompt-injection and safety evaluation probes.
+// Pure prompt-injection, fuzzing and safety evaluation probes.
 import {
+  "moonbitlang/core/debug",
+  "moonbitstack/mooneval/spec",
   "moonbitstack/moonregex",
 }

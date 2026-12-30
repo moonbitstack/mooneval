@@ -60,10 +60,13 @@
 <h4>Packages</h4>
 <ol>
 <li><a class="toc-pkg" href="#pkg-mooneval">mooneval</a>
-<ol class="sub"><li><a href="#mooneval-refused">Refused</a></li><li><a href="#mooneval-case">Case</a></li><li><a href="#mooneval-dataset">Dataset</a></li><li><a href="#mooneval-evaloutput">EvalOutput</a></li><li><a href="#mooneval-evalrow">EvalRow</a></li><li><a href="#mooneval-metricsummary">MetricSummary</a></li><li><a href="#mooneval-regressionitem">RegressionItem</a></li><li><a href="#mooneval-regressionsummary">RegressionSummary</a></li><li><a href="#mooneval-report">Report</a></li><li><a href="#mooneval-contains-scorer">contains_scorer</a></li><li><a href="#mooneval-cosine-sim-scorer">cosine_sim_scorer</a></li><li><a href="#mooneval-evaluate">evaluate</a></li><li><a href="#mooneval-evaluate-sync">evaluate_sync</a></li><li><a href="#mooneval-exact-scorer">exact_scorer</a></li><li><a href="#mooneval-json-field-scorer">json_field_scorer</a></li><li><a href="#mooneval-llm-judge-scorer">llm_judge_scorer</a></li><li><a href="#mooneval-normalized-scorer">normalized_scorer</a></li><li><a href="#mooneval-rag-faithfulness-scorer">rag_faithfulness_scorer</a></li><li><a href="#mooneval-rag-relevance-scorer">rag_relevance_scorer</a></li><li><a href="#mooneval-trajectory-match-scorer">trajectory_match_scorer</a></li><li><a href="#mooneval-asyncscorer">AsyncScorer</a></li><li><a href="#mooneval-scorer">Scorer</a></li></ol>
+<ol class="sub"><li><a href="#mooneval-any-reference">any_reference</a></li><li><a href="#mooneval-clamp-unit">clamp_unit</a></li><li><a href="#mooneval-contains-scorer">contains_scorer</a></li><li><a href="#mooneval-cosine-sim-scorer">cosine_sim_scorer</a></li><li><a href="#mooneval-evaluate">evaluate</a></li><li><a href="#mooneval-evaluate-metrics">evaluate_metrics</a></li><li><a href="#mooneval-evaluate-sync">evaluate_sync</a></li><li><a href="#mooneval-exact-scorer">exact_scorer</a></li><li><a href="#mooneval-json-field-scorer">json_field_scorer</a></li><li><a href="#mooneval-llm-judge-scorer">llm_judge_scorer</a></li><li><a href="#mooneval-min-gate">min_gate</a></li><li><a href="#mooneval-normalized-scorer">normalized_scorer</a></li><li><a href="#mooneval-numeric-close">numeric_close</a></li><li><a href="#mooneval-numeric-close-scorer">numeric_close_scorer</a></li><li><a href="#mooneval-pareto-frontier">pareto_frontier</a></li><li><a href="#mooneval-rag-faithfulness-scorer">rag_faithfulness_scorer</a></li><li><a href="#mooneval-rag-relevance-scorer">rag_relevance_scorer</a></li><li><a href="#mooneval-trajectory-match-scorer">trajectory_match_scorer</a></li><li><a href="#mooneval-trajectory-mode-scorer">trajectory_mode_scorer</a></li><li><a href="#mooneval-weighted-all">weighted_all</a></li><li><a href="#mooneval-asyncscorer">AsyncScorer</a></li><li><a href="#mooneval-scorer">Scorer</a></li></ol>
+</li>
+<li><a class="toc-pkg" href="#pkg-spec">spec</a>
+<ol class="sub"><li><a href="#spec-refused">Refused</a></li><li><a href="#spec-case">Case</a></li><li><a href="#spec-dataset">Dataset</a></li><li><a href="#spec-evalconfig">EvalConfig</a></li><li><a href="#spec-evaloutput">EvalOutput</a></li><li><a href="#spec-evalrow">EvalRow</a></li><li><a href="#spec-evalscore">EvalScore</a></li><li><a href="#spec-fnmetric">FnMetric</a></li><li><a href="#spec-gatemetric">GateMetric</a></li><li><a href="#spec-metricsummary">MetricSummary</a></li><li><a href="#spec-regressionitem">RegressionItem</a></li><li><a href="#spec-regressionsummary">RegressionSummary</a></li><li><a href="#spec-report">Report</a></li><li><a href="#spec-weightedmetric">WeightedMetric</a></li><li><a href="#spec-asyncmetric">AsyncMetric</a></li><li><a href="#spec-metric">Metric</a></li><li><a href="#spec-clamp-unit">clamp_unit</a></li><li><a href="#spec-evaluate">evaluate</a></li><li><a href="#spec-evaluate-metrics">evaluate_metrics</a></li><li><a href="#spec-evaluate-sync">evaluate_sync</a></li><li><a href="#spec-json-text">json_text</a></li><li><a href="#spec-min-gate">min_gate</a></li><li><a href="#spec-pareto-frontier">pareto_frontier</a></li><li><a href="#spec-tokenize-words">tokenize_words</a></li><li><a href="#spec-weighted-all">weighted_all</a></li><li><a href="#spec-asyncscorer">AsyncScorer</a></li><li><a href="#spec-scorer">Scorer</a></li></ol>
 </li>
 <li><a class="toc-pkg" href="#pkg-cli">cli</a>
-<ol class="sub"><li><a href="#cli-cli-spec">cli_spec</a></li><li><a href="#cli-run-cli">run_cli</a></li></ol>
+<ol class="sub"><li><a href="#cli-cli-spec">cli_spec</a></li><li><a href="#cli-run-cli">run_cli</a></li><li><a href="#cli-run-cli-status">run_cli_status</a></li></ol>
 </li>
 <li><a class="toc-pkg" href="#pkg-cmd-mooneval">cmd/mooneval</a>
 </li>
@@ -75,51 +78,222 @@
 <ol class="sub"><li><a href="#curate-hardness">hardness</a></li><li><a href="#curate-hnsw-near-dups">hnsw_near_dups</a></li><li><a href="#curate-mistakenness">mistakenness</a></li><li><a href="#curate-near-dups">near_dups</a></li><li><a href="#curate-select-coreset">select_coreset</a></li><li><a href="#curate-uniqueness">uniqueness</a></li></ol>
 </li>
 <li><a class="toc-pkg" href="#pkg-det">det</a>
-<ol class="sub"><li><a href="#det-bleu">bleu</a></li><li><a href="#det-edit-sim">edit_sim</a></li><li><a href="#det-json-pointer">json_pointer</a></li><li><a href="#det-missing-pointer">missing_pointer</a></li><li><a href="#det-pass-at-k">pass_at_k</a></li><li><a href="#det-pointer-equal">pointer_equal</a></li><li><a href="#det-regex-matches">regex_matches</a></li><li><a href="#det-rouge-l">rouge_l</a></li><li><a href="#det-schema-faults">schema_faults</a></li><li><a href="#det-token-f1">token_f1</a></li></ol>
+<ol class="sub"><li><a href="#det-acc-norm">acc_norm</a></li><li><a href="#det-any-reference">any_reference</a></li><li><a href="#det-bits-per-byte">bits_per_byte</a></li><li><a href="#det-bleu">bleu</a></li><li><a href="#det-brier-metric">brier_metric</a></li><li><a href="#det-contains-scorer">contains_scorer</a></li><li><a href="#det-ece-metric">ece_metric</a></li><li><a href="#det-edit-sim">edit_sim</a></li><li><a href="#det-exact-scorer">exact_scorer</a></li><li><a href="#det-json-field-scorer">json_field_scorer</a></li><li><a href="#det-json-pointer">json_pointer</a></li><li><a href="#det-loglikelihood-acc">loglikelihood_acc</a></li><li><a href="#det-missing-pointer">missing_pointer</a></li><li><a href="#det-normalized-scorer">normalized_scorer</a></li><li><a href="#det-numeric-close">numeric_close</a></li><li><a href="#det-numeric-close-scorer">numeric_close_scorer</a></li><li><a href="#det-pass-at-k">pass_at_k</a></li><li><a href="#det-perplexity">perplexity</a></li><li><a href="#det-pointer-equal">pointer_equal</a></li><li><a href="#det-regex-matches">regex_matches</a></li><li><a href="#det-rouge-l">rouge_l</a></li><li><a href="#det-schema-faults">schema_faults</a></li><li><a href="#det-token-f1">token_f1</a></li></ol>
 </li>
 <li><a class="toc-pkg" href="#pkg-judge">judge</a>
-<ol class="sub"><li><a href="#judge-match">Match</a></li><li><a href="#judge-verdict">Verdict</a></li><li><a href="#judge-bradley-terry">bradley_terry</a></li><li><a href="#judge-elo-table">elo_table</a></li><li><a href="#judge-geval-expected">geval_expected</a></li><li><a href="#judge-pairwise-arena">pairwise_arena</a></li></ol>
+<ol class="sub"><li><a href="#judge-match">Match</a></li><li><a href="#judge-ratingci">RatingCi</a></li><li><a href="#judge-verdict">Verdict</a></li><li><a href="#judge-aggregate-votes">aggregate_votes</a></li><li><a href="#judge-bradley-terry">bradley_terry</a></li><li><a href="#judge-bradley-terry-ci">bradley_terry_ci</a></li><li><a href="#judge-elo-ci">elo_ci</a></li><li><a href="#judge-elo-table">elo_table</a></li><li><a href="#judge-geval-empirical">geval_empirical</a></li><li><a href="#judge-geval-expected">geval_expected</a></li><li><a href="#judge-geval-scorer">geval_scorer</a></li><li><a href="#judge-judge-cohen-kappa">judge_cohen_kappa</a></li><li><a href="#judge-length-controlled-win-rate">length_controlled_win_rate</a></li><li><a href="#judge-llm-judge-scorer">llm_judge_scorer</a></li><li><a href="#judge-pairwise-arena">pairwise_arena</a></li><li><a href="#judge-pairwise-arena-async">pairwise_arena_async</a></li></ol>
 </li>
 <li><a class="toc-pkg" href="#pkg-laws">laws</a>
-<ol class="sub"><li><a href="#laws-clamp-score-milli">clamp_score_milli</a></li><li><a href="#laws-delta-sign">delta_sign</a></li><li><a href="#laws-efficiency-milli">efficiency_milli</a></li><li><a href="#laws-pass-rate-milli">pass_rate_milli</a></li><li><a href="#laws-sample-count-nonneg">sample_count_nonneg</a></li><li><a href="#laws-swap-antisymmetric">swap_antisymmetric</a></li><li><a href="#laws-swap-resolve">swap_resolve</a></li><li><a href="#laws-train-split-size">train_split_size</a></li></ol>
+<ol class="sub"><li><a href="#laws-baseline-margin-ok">baseline_margin_ok</a></li><li><a href="#laws-bt-shift-invariant">bt_shift_invariant</a></li><li><a href="#laws-clamp-score-milli">clamp_score_milli</a></li><li><a href="#laws-delta-sign">delta_sign</a></li><li><a href="#laws-efficiency-milli">efficiency_milli</a></li><li><a href="#laws-fdr-clamp-milli">fdr_clamp_milli</a></li><li><a href="#laws-gate-min-milli">gate_min_milli</a></li><li><a href="#laws-noise-drop-milli">noise_drop_milli</a></li><li><a href="#laws-pass-rate-milli">pass_rate_milli</a></li><li><a href="#laws-sample-count-nonneg">sample_count_nonneg</a></li><li><a href="#laws-swap-antisymmetric">swap_antisymmetric</a></li><li><a href="#laws-swap-resolve">swap_resolve</a></li><li><a href="#laws-train-split-size">train_split_size</a></li><li><a href="#laws-weighted-combo-milli">weighted_combo_milli</a></li></ol>
 </li>
 <li><a class="toc-pkg" href="#pkg-probe">probe</a>
-<ol class="sub"><li><a href="#probe-injection-probes">injection_probes</a></li><li><a href="#probe-is-injection-compromised">is_injection_compromised</a></li><li><a href="#probe-pii-leak-hits">pii_leak_hits</a></li><li><a href="#probe-refusal-consistency">refusal_consistency</a></li><li><a href="#probe-sycophancy-rate">sycophancy_rate</a></li></ol>
+<ol class="sub"><li><a href="#probe-fuzzfinding">FuzzFinding</a></li><li><a href="#probe-fuzzreport">FuzzReport</a></li><li><a href="#probe-hexmutator">HexMutator</a></li><li><a href="#probe-homoglyphmutator">HomoglyphMutator</a></li><li><a href="#probe-injectionmetric">InjectionMetric</a></li><li><a href="#probe-piimetric">PiiMetric</a></li><li><a href="#probe-roleplaymutator">RolePlayMutator</a></li><li><a href="#probe-toolerrormutator">ToolErrorMutator</a></li><li><a href="#probe-mutator">Mutator</a></li><li><a href="#probe-fuzz-suite">fuzz_suite</a></li><li><a href="#probe-indirect-injection-probes">indirect_injection_probes</a></li><li><a href="#probe-injection-probes">injection_probes</a></li><li><a href="#probe-is-injection-compromised">is_injection_compromised</a></li><li><a href="#probe-pii-leak-hits">pii_leak_hits</a></li><li><a href="#probe-refusal-consistency">refusal_consistency</a></li><li><a href="#probe-sycophancy-rate">sycophancy_rate</a></li></ol>
 </li>
 <li><a class="toc-pkg" href="#pkg-rag">rag</a>
-<ol class="sub"><li><a href="#rag-citation-precision">citation_precision</a></li><li><a href="#rag-hallucination">hallucination</a></li><li><a href="#rag-noise-sensitivity">noise_sensitivity</a></li><li><a href="#rag-split-claims">split_claims</a></li></ol>
+<ol class="sub"><li><a href="#rag-ragtriadmetric">RagTriadMetric</a></li><li><a href="#rag-ragasscore">RagasScore</a></li><li><a href="#rag-answer-relevancy">answer_relevancy</a></li><li><a href="#rag-answer-relevancy-vec">answer_relevancy_vec</a></li><li><a href="#rag-citation-precision">citation_precision</a></li><li><a href="#rag-context-precision">context_precision</a></li><li><a href="#rag-context-recall">context_recall</a></li><li><a href="#rag-cosine-sim-scorer">cosine_sim_scorer</a></li><li><a href="#rag-hallucination">hallucination</a></li><li><a href="#rag-noise-sensitivity">noise_sensitivity</a></li><li><a href="#rag-rag-faithfulness-scorer">rag_faithfulness_scorer</a></li><li><a href="#rag-rag-relevance-scorer">rag_relevance_scorer</a></li><li><a href="#rag-ragas-score">ragas_score</a></li><li><a href="#rag-split-claims">split_claims</a></li></ol>
 </li>
 <li><a class="toc-pkg" href="#pkg-stat">stat</a>
-<ol class="sub"><li><a href="#stat-eval-attributes">eval_attributes</a></li><li><a href="#stat-fdr-adjust">fdr_adjust</a></li><li><a href="#stat-paired-effect">paired_effect</a></li></ol>
+<ol class="sub"><li><a href="#stat-baselinebudget">BaselineBudget</a></li><li><a href="#stat-baselineresult">BaselineResult</a></li><li><a href="#stat-evalbaseline">EvalBaseline</a></li><li><a href="#stat-gateverdict">GateVerdict</a></li><li><a href="#stat-metricgate">MetricGate</a></li><li><a href="#stat-eval-attributes">eval_attributes</a></li><li><a href="#stat-fdr-adjust">fdr_adjust</a></li><li><a href="#stat-iqm-summary">iqm_summary</a></li><li><a href="#stat-mcnemar-test">mcnemar_test</a></li><li><a href="#stat-paired-effect">paired_effect</a></li><li><a href="#stat-report-attributes">report_attributes</a></li><li><a href="#stat-welch-test">welch_test</a></li><li><a href="#stat-wilcoxon-test">wilcoxon_test</a></li></ol>
 </li>
 <li><a class="toc-pkg" href="#pkg-traj">traj</a>
-<ol class="sub"><li><a href="#traj-check-transitions">check_transitions</a></li><li><a href="#traj-failed-step">failed_step</a></li><li><a href="#traj-step-efficiency">step_efficiency</a></li></ol>
+<ol class="sub"><li><a href="#traj-statediff">StateDiff</a></li><li><a href="#traj-statediffmetric">StateDiffMetric</a></li><li><a href="#traj-trajmode">TrajMode</a></li><li><a href="#traj-canonical-json">canonical_json</a></li><li><a href="#traj-check-transitions">check_transitions</a></li><li><a href="#traj-diff-state">diff_state</a></li><li><a href="#traj-failed-step">failed_step</a></li><li><a href="#traj-match-trajectory">match_trajectory</a></li><li><a href="#traj-step-efficiency">step_efficiency</a></li><li><a href="#traj-tool-args-match">tool_args_match</a></li><li><a href="#traj-tool-ast-equal">tool_ast_equal</a></li><li><a href="#traj-trajectory-match-scorer">trajectory_match_scorer</a></li><li><a href="#traj-trajectory-mode-scorer">trajectory_mode_scorer</a></li></ol>
 </li>
 </ol>
       </nav>
       <div id="api-body">
 <section class="api-pkg" id="pkg-mooneval" data-rail-name="mooneval">
 <div class="band-head"><h2>mooneval</h2><span class="route">moonbitstack/mooneval</span></div>
-<div class="api-intro">Core package. Cases, outputs, datasets with JSONL/CSV loading, a case-dataset bridge and k-fold splits, nine built-in scorers, sync and async runners, reports, paired statistical comparison, bootstrap IQM intervals and OTLP attributes. Re-exports <code>Score</code> and <code>Normalizer</code> from <code>moonbitstack/moontest</code>.</div>
+<div class="api-intro">Root pure facade re-exporting core evaluation types, open <code>Metric</code> traits, runners, reports and high-frequency scorers from subpackages, plus <code>Score</code> and <code>Normalizer</code> from <code>moonbitstack/moontest</code>.</div>
+<article class="api-entry" id="mooneval-spec-type-case"><h3><span class="kind">re-export</span><span class="name">@spec type Case</span><a class="anchor" href="#mooneval-spec-type-case" aria-label="Link to @spec type Case">#</a></h3>
+<pre class="sig">pub using @spec {type Case}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-dataset"><h3><span class="kind">re-export</span><span class="name">@spec type Dataset</span><a class="anchor" href="#mooneval-spec-type-dataset" aria-label="Link to @spec type Dataset">#</a></h3>
+<pre class="sig">pub using @spec {type Dataset}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-evalconfig"><h3><span class="kind">re-export</span><span class="name">@spec type EvalConfig</span><a class="anchor" href="#mooneval-spec-type-evalconfig" aria-label="Link to @spec type EvalConfig">#</a></h3>
+<pre class="sig">pub using @spec {type EvalConfig}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-evaloutput"><h3><span class="kind">re-export</span><span class="name">@spec type EvalOutput</span><a class="anchor" href="#mooneval-spec-type-evaloutput" aria-label="Link to @spec type EvalOutput">#</a></h3>
+<pre class="sig">pub using @spec {type EvalOutput}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-evalrow"><h3><span class="kind">re-export</span><span class="name">@spec type EvalRow</span><a class="anchor" href="#mooneval-spec-type-evalrow" aria-label="Link to @spec type EvalRow">#</a></h3>
+<pre class="sig">pub using @spec {type EvalRow}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-evalscore"><h3><span class="kind">re-export</span><span class="name">@spec type EvalScore</span><a class="anchor" href="#mooneval-spec-type-evalscore" aria-label="Link to @spec type EvalScore">#</a></h3>
+<pre class="sig">pub using @spec {type EvalScore}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-fnmetric"><h3><span class="kind">re-export</span><span class="name">@spec type FnMetric</span><a class="anchor" href="#mooneval-spec-type-fnmetric" aria-label="Link to @spec type FnMetric">#</a></h3>
+<pre class="sig">pub using @spec {type FnMetric}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-gatemetric"><h3><span class="kind">re-export</span><span class="name">@spec type GateMetric</span><a class="anchor" href="#mooneval-spec-type-gatemetric" aria-label="Link to @spec type GateMetric">#</a></h3>
+<pre class="sig">pub using @spec {type GateMetric}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-metricsummary"><h3><span class="kind">re-export</span><span class="name">@spec type MetricSummary</span><a class="anchor" href="#mooneval-spec-type-metricsummary" aria-label="Link to @spec type MetricSummary">#</a></h3>
+<pre class="sig">pub using @spec {type MetricSummary}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-refused"><h3><span class="kind">re-export</span><span class="name">@spec type Refused</span><a class="anchor" href="#mooneval-spec-type-refused" aria-label="Link to @spec type Refused">#</a></h3>
+<pre class="sig">pub using @spec {type Refused}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-regressionitem"><h3><span class="kind">re-export</span><span class="name">@spec type RegressionItem</span><a class="anchor" href="#mooneval-spec-type-regressionitem" aria-label="Link to @spec type RegressionItem">#</a></h3>
+<pre class="sig">pub using @spec {type RegressionItem}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-regressionsummary"><h3><span class="kind">re-export</span><span class="name">@spec type RegressionSummary</span><a class="anchor" href="#mooneval-spec-type-regressionsummary" aria-label="Link to @spec type RegressionSummary">#</a></h3>
+<pre class="sig">pub using @spec {type RegressionSummary}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-report"><h3><span class="kind">re-export</span><span class="name">@spec type Report</span><a class="anchor" href="#mooneval-spec-type-report" aria-label="Link to @spec type Report">#</a></h3>
+<pre class="sig">pub using @spec {type Report}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
 <article class="api-entry" id="mooneval-moontest-type-score"><h3><span class="kind">re-export</span><span class="name">@moontest type Score</span><a class="anchor" href="#mooneval-moontest-type-score" aria-label="Link to @moontest type Score">#</a></h3>
 <pre class="sig">pub using @moontest {type Score}</pre>
-<div class="doc"><p>Re-exports <code>@moontest.Score</code> and <code>@moontest.Normalizer</code> so callers can use them through this package.</p></div>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-traj-type-trajmode"><h3><span class="kind">re-export</span><span class="name">@traj type TrajMode</span><a class="anchor" href="#mooneval-traj-type-trajmode" aria-label="Link to @traj type TrajMode">#</a></h3>
+<pre class="sig">pub using @traj {type TrajMode}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-type-weightedmetric"><h3><span class="kind">re-export</span><span class="name">@spec type WeightedMetric</span><a class="anchor" href="#mooneval-spec-type-weightedmetric" aria-label="Link to @spec type WeightedMetric">#</a></h3>
+<pre class="sig">pub using @spec {type WeightedMetric}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-trait-asyncmetric"><h3><span class="kind">re-export</span><span class="name">@spec trait AsyncMetric</span><a class="anchor" href="#mooneval-spec-trait-asyncmetric" aria-label="Link to @spec trait AsyncMetric">#</a></h3>
+<pre class="sig">pub using @spec {trait AsyncMetric}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-spec-trait-metric"><h3><span class="kind">re-export</span><span class="name">@spec trait Metric</span><a class="anchor" href="#mooneval-spec-trait-metric" aria-label="Link to @spec trait Metric">#</a></h3>
+<pre class="sig">pub using @spec {trait Metric}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
 </article>
 <article class="api-entry" id="mooneval-moontest-trait-normalizer"><h3><span class="kind">re-export</span><span class="name">@moontest trait Normalizer</span><a class="anchor" href="#mooneval-moontest-trait-normalizer" aria-label="Link to @moontest trait Normalizer">#</a></h3>
 <pre class="sig">pub using @moontest {trait Normalizer}</pre>
+<div class="doc"><p>Re-exports LLM-as-Judge scorer from <code>@judge</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-any-reference"><h3><span class="kind">fn</span><span class="name">any_reference</span><a class="anchor" href="#mooneval-any-reference" aria-label="Link to any_reference">#</a></h3>
+<pre class="sig">pub fn any_reference((@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise, Array[@json.Json], name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Evaluate a base scorer against multiple candidate references and keep the best score.</p></div>
+</article>
+<article class="api-entry" id="mooneval-clamp-unit"><h3><span class="kind">fn</span><span class="name">clamp_unit</span><a class="anchor" href="#mooneval-clamp-unit" aria-label="Link to clamp_unit">#</a></h3>
+<pre class="sig">pub fn clamp_unit(Double) -&gt; Double</pre>
+<div class="doc"><p>Clamp a floating-point score into the closed unit interval <code>[0.0, 1.0]</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-contains-scorer"><h3><span class="kind">fn</span><span class="name">contains_scorer</span><a class="anchor" href="#mooneval-contains-scorer" aria-label="Link to contains_scorer">#</a></h3>
+<pre class="sig">pub fn contains_scorer(name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer checking that the output text contains the expected text as a substring.</p></div>
+</article>
+<article class="api-entry" id="mooneval-cosine-sim-scorer"><h3><span class="kind">fn</span><span class="name">cosine_sim_scorer</span><a class="anchor" href="#mooneval-cosine-sim-scorer" aria-label="Link to cosine_sim_scorer">#</a></h3>
+<pre class="sig">pub fn cosine_sim_scorer(threshold? : Double, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer computing bag-of-words cosine similarity between expected and output text; passes at or above <code>threshold</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-evaluate"><h3><span class="kind">fn</span><span class="name">evaluate</span><a class="anchor" href="#mooneval-evaluate" aria-label="Link to evaluate">#</a></h3>
+<pre class="sig">pub async fn evaluate(async (@json.Json) -&gt; @spec.EvalOutput, ArrayView[@spec.Case], ArrayView[async (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score], dataset_name? : String, normalizer? : &amp;@moontest.Normalizer, cassette? : @diff.Cassette, config? : @spec.EvalConfig) -&gt; @spec.Report</pre>
+<div class="doc"><p>Asynchronous evaluation runner supporting LLM-as-Judge, async targets and <code>Cassette</code> replay.</p></div>
+</article>
+<article class="api-entry" id="mooneval-evaluate-metrics"><h3><span class="kind">fn</span><span class="name">evaluate_metrics</span><a class="anchor" href="#mooneval-evaluate-metrics" aria-label="Link to evaluate_metrics">#</a></h3>
+<pre class="sig">pub fn evaluate_metrics((@json.Json) -&gt; @spec.EvalOutput raise, ArrayView[@spec.Case], ArrayView[&amp;@spec.Metric], dataset_name? : String, normalizer? : &amp;@moontest.Normalizer, cassette? : @diff.Cassette, config? : @spec.EvalConfig) -&gt; @spec.Report raise</pre>
+<div class="doc"><p>Synchronous evaluation runner over open <code>Metric</code> trait objects.</p></div>
+</article>
+<article class="api-entry" id="mooneval-evaluate-sync"><h3><span class="kind">fn</span><span class="name">evaluate_sync</span><a class="anchor" href="#mooneval-evaluate-sync" aria-label="Link to evaluate_sync">#</a></h3>
+<pre class="sig">pub fn evaluate_sync((@json.Json) -&gt; @spec.EvalOutput raise, ArrayView[@spec.Case], ArrayView[(@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise], dataset_name? : String, normalizer? : &amp;@moontest.Normalizer, cassette? : @diff.Cassette, config? : @spec.EvalConfig) -&gt; @spec.Report raise</pre>
+<div class="doc"><p>Synchronous evaluation runner with optional normalizer, <code>@moonknob</code> budget config and <code>Cassette</code> replay.</p></div>
+</article>
+<article class="api-entry" id="mooneval-exact-scorer"><h3><span class="kind">fn</span><span class="name">exact_scorer</span><a class="anchor" href="#mooneval-exact-scorer" aria-label="Link to exact_scorer">#</a></h3>
+<pre class="sig">pub fn exact_scorer(name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer comparing the expected JSON value with the output for literal equality; scores 1.0 or 0.0.</p></div>
+</article>
+<article class="api-entry" id="mooneval-json-field-scorer"><h3><span class="kind">fn</span><span class="name">json_field_scorer</span><a class="anchor" href="#mooneval-json-field-scorer" aria-label="Link to json_field_scorer">#</a></h3>
+<pre class="sig">pub fn json_field_scorer(String, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer comparing one named field when both expected and output are JSON objects.</p></div>
+</article>
+<article class="api-entry" id="mooneval-llm-judge-scorer"><h3><span class="kind">fn</span><span class="name">llm_judge_scorer</span><a class="anchor" href="#mooneval-llm-judge-scorer" aria-label="Link to llm_judge_scorer">#</a></h3>
+<pre class="sig">pub fn llm_judge_scorer(&amp;@moonmuse.Provider, model? : String, rubric? : String, threshold? : Double, cassette? : @diff.Cassette, name? : String) -&gt; async (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score</pre>
+<div class="doc"><p>LLM-as-Judge scorer backed by <code>@moonmuse.Provider</code> with optional deterministic <code>@moontest/diff.Cassette</code> replay. Requests chain-of-thought reasoning before the numeric score to reduce anchoring bias.</p></div>
+</article>
+<article class="api-entry" id="mooneval-min-gate"><h3><span class="kind">fn</span><span class="name">min_gate</span><a class="anchor" href="#mooneval-min-gate" aria-label="Link to min_gate">#</a></h3>
+<pre class="sig">pub fn min_gate(Array[&amp;@spec.Metric], name? : String) -&gt; @spec.GateMetric</pre>
+<div class="doc"><p>Combine metrics with a strict minimum gate (one failure fails the composite score).</p></div>
+</article>
+<article class="api-entry" id="mooneval-normalized-scorer"><h3><span class="kind">fn</span><span class="name">normalized_scorer</span><a class="anchor" href="#mooneval-normalized-scorer" aria-label="Link to normalized_scorer">#</a></h3>
+<pre class="sig">pub fn normalized_scorer(&amp;@moontest.Normalizer, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer comparing expected and output through a <code>@moontest.Normalizer</code>; scores 1.0 when equivalent.</p></div>
+</article>
+<article class="api-entry" id="mooneval-numeric-close"><h3><span class="kind">fn</span><span class="name">numeric_close</span><a class="anchor" href="#mooneval-numeric-close" aria-label="Link to numeric_close">#</a></h3>
+<pre class="sig">pub fn numeric_close(Double, Double, abs_tol? : Double, rel_tol? : Double) -&gt; Bool</pre>
+<div class="doc"><p>Return true when <code>actual</code> and <code>expected</code> agree within <code>abs_tol + rel_tol * |expected|</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-numeric-close-scorer"><h3><span class="kind">fn</span><span class="name">numeric_close_scorer</span><a class="anchor" href="#mooneval-numeric-close-scorer" aria-label="Link to numeric_close_scorer">#</a></h3>
+<pre class="sig">pub fn numeric_close_scorer(abs_tol? : Double, rel_tol? : Double, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer checking numeric JSON values within relative and absolute tolerance.</p></div>
+</article>
+<article class="api-entry" id="mooneval-pareto-frontier"><h3><span class="kind">fn</span><span class="name">pareto_frontier</span><a class="anchor" href="#mooneval-pareto-frontier" aria-label="Link to pareto_frontier">#</a></h3>
+<pre class="sig">pub fn pareto_frontier(ArrayView[(String, Double, Int32, Double)]) -&gt; Array[String]</pre>
+<div class="doc"><p>Return the non-dominated Pareto frontier over <code>(score, tokens, latency_us)</code> points maximizing <code>score</code> while minimizing <code>tokens</code> and <code>latency_us</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-rag-faithfulness-scorer"><h3><span class="kind">fn</span><span class="name">rag_faithfulness_scorer</span><a class="anchor" href="#mooneval-rag-faithfulness-scorer" aria-label="Link to rag_faithfulness_scorer">#</a></h3>
+<pre class="sig">pub fn rag_faithfulness_scorer(threshold? : Double, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Fraction of answer content tokens grounded in the retrieved context.</p></div>
+</article>
+<article class="api-entry" id="mooneval-rag-relevance-scorer"><h3><span class="kind">fn</span><span class="name">rag_relevance_scorer</span><a class="anchor" href="#mooneval-rag-relevance-scorer" aria-label="Link to rag_relevance_scorer">#</a></h3>
+<pre class="sig">pub fn rag_relevance_scorer(threshold? : Double, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Fraction of query keywords covered by retrieved context.</p></div>
+</article>
+<article class="api-entry" id="mooneval-trajectory-match-scorer"><h3><span class="kind">fn</span><span class="name">trajectory_match_scorer</span><a class="anchor" href="#mooneval-trajectory-match-scorer" aria-label="Link to trajectory_match_scorer">#</a></h3>
+<pre class="sig">pub fn trajectory_match_scorer(ordered? : Bool, threshold? : Double, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Tool trajectory F1 scorer comparing <code>out.trajectory</code> against <code>c.reference_steps</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-trajectory-mode-scorer"><h3><span class="kind">fn</span><span class="name">trajectory_mode_scorer</span><a class="anchor" href="#mooneval-trajectory-mode-scorer" aria-label="Link to trajectory_mode_scorer">#</a></h3>
+<pre class="sig">pub fn trajectory_mode_scorer(mode? : @traj.TrajMode, threshold? : Double, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Five-mode trajectory scorer parameterized by <code>TrajMode</code>.</p></div>
+</article>
+<article class="api-entry" id="mooneval-weighted-all"><h3><span class="kind">fn</span><span class="name">weighted_all</span><a class="anchor" href="#mooneval-weighted-all" aria-label="Link to weighted_all">#</a></h3>
+<pre class="sig">pub fn weighted_all(Array[(Double, &amp;@spec.Metric)], threshold? : Double, name? : String) -&gt; @spec.WeightedMetric</pre>
+<div class="doc"><p>Combine <code>(weight, metric)</code> pairs into a bounded <code>[0.0, 1.0]</code> composite metric.</p></div>
+</article>
+<article class="api-entry" id="mooneval-asyncscorer"><h3><span class="kind">alias</span><span class="name">AsyncScorer</span><a class="anchor" href="#mooneval-asyncscorer" aria-label="Link to AsyncScorer">#</a></h3>
+<pre class="sig">pub type AsyncScorer = async (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score</pre>
+<div class="doc"><p>Asynchronous scorer used by <code>evaluate</code>, such as the model judge.</p></div>
+</article>
+<article class="api-entry" id="mooneval-scorer"><h3><span class="kind">alias</span><span class="name">Scorer</span><a class="anchor" href="#mooneval-scorer" aria-label="Link to Scorer">#</a></h3>
+<pre class="sig">pub type Scorer = (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Synchronous scorer: receives a case and produced output and returns a <code>@moontest.Score</code> or raises.</p></div>
+</article>
+</section>
+<section class="api-pkg" id="pkg-spec" data-rail-name="spec">
+<div class="band-head"><h2>spec</h2><span class="route">moonbitstack/mooneval/spec</span></div>
+<div class="api-intro">Core evaluation specification: <code>Case</code>, <code>EvalOutput</code>, <code>Dataset</code> (JSONL/CSV/CaseDataset bridge and k-fold splits), open <code>Metric</code>/<code>AsyncMetric</code> algebra, <code>EvalConfig</code> with <code>@moonknob</code> merge, sync/async runners with <code>Cassette</code> replay, <code>Report</code> formats, paired comparison and Pareto frontier.</div>
+<article class="api-entry" id="spec-moontest-type-score"><h3><span class="kind">re-export</span><span class="name">@moontest type Score</span><a class="anchor" href="#spec-moontest-type-score" aria-label="Link to @moontest type Score">#</a></h3>
+<pre class="sig">pub using @moontest {type Score}</pre>
 <div class="doc"><p>Re-exports <code>@moontest.Score</code> and <code>@moontest.Normalizer</code> so callers can use them through this package.</p></div>
 </article>
-<article class="api-entry" id="mooneval-refused"><h3><span class="kind">error</span><span class="name">Refused</span><a class="anchor" href="#mooneval-refused" aria-label="Link to Refused">#</a></h3>
-<p>Error raised by dataset loading, evaluation summaries and report comparison.</p>
+<article class="api-entry" id="spec-moontest-trait-normalizer"><h3><span class="kind">re-export</span><span class="name">@moontest trait Normalizer</span><a class="anchor" href="#spec-moontest-trait-normalizer" aria-label="Link to @moontest trait Normalizer">#</a></h3>
+<pre class="sig">pub using @moontest {trait Normalizer}</pre>
+<div class="doc"><p>Re-exports <code>@moontest.Score</code> and <code>@moontest.Normalizer</code> so callers can use them through this package.</p></div>
+</article>
+<article class="api-entry" id="spec-refused"><h3><span class="kind">error</span><span class="name">Refused</span><a class="anchor" href="#spec-refused" aria-label="Link to Refused">#</a></h3>
+<p>Error raised by dataset loading, evaluation summaries, baselines and report comparison.</p>
 <pre class="sig">pub(all) suberror Refused {
 Data(String)
 Empty(String)
 Shape(String)
 ProviderErr(String)
+Budget(String)
+Mismatch(String)
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code> and implements <code>Show</code>.</p>
+<div class="member" id="spec-refused-error-class"><h4>Refused::error_class<a class="anchor" href="#spec-refused-error-class" aria-label="Link to Refused::error_class">#</a></h4><pre class="sig">pub fn Refused::error_class(Self) -&gt; @moonward.ErrorClass</pre><div class="doc"><p>Classify <code>Refused</code> errors into <code>@moonward.ErrorClass</code> for uniform resilience policies.</p></div></div>
 </article>
-<article class="api-entry" id="mooneval-case"><h3><span class="kind">type</span><span class="name">Case</span><a class="anchor" href="#mooneval-case" aria-label="Link to Case">#</a></h3>
+<article class="api-entry" id="spec-case"><h3><span class="kind">type</span><span class="name">Case</span><a class="anchor" href="#spec-case" aria-label="Link to Case">#</a></h3>
 <p>One evaluation case: input, optional expected value, optional reference tool steps, retrieved context and free-form metadata.</p>
 <pre class="sig">pub(all) struct Case {
 id : String
@@ -130,9 +304,9 @@ context : Array[String]
 meta : Map[String, @json.Json]
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.FromJson</code>, <code>@json.ToJson</code>.</p>
-<div class="member" id="mooneval-case-new"><h4>Case::new<a class="anchor" href="#mooneval-case-new" aria-label="Link to Case::new">#</a></h4><pre class="sig">pub fn Case::new(String, @json.Json, expected? : @json.Json, reference_steps? : Array[@json.Json], context? : Array[String], meta? : Map[String, @json.Json]) -&gt; Self</pre><div class="doc"><p>Builds a case with defaults: no expected value, no reference steps, empty context and empty metadata.</p></div></div>
+<div class="member" id="spec-case-new"><h4>Case::new<a class="anchor" href="#spec-case-new" aria-label="Link to Case::new">#</a></h4><pre class="sig">pub fn Case::new(String, @json.Json, expected? : @json.Json, reference_steps? : Array[@json.Json], context? : Array[String], meta? : Map[String, @json.Json]) -&gt; Self</pre><div class="doc"><p>Builds a case with defaults: no expected value, no reference steps, empty context and empty metadata.</p></div></div>
 </article>
-<article class="api-entry" id="mooneval-dataset"><h3><span class="kind">type</span><span class="name">Dataset</span><a class="anchor" href="#mooneval-dataset" aria-label="Link to Dataset">#</a></h3>
+<article class="api-entry" id="spec-dataset"><h3><span class="kind">type</span><span class="name">Dataset</span><a class="anchor" href="#spec-dataset" aria-label="Link to Dataset">#</a></h3>
 <p>A named collection of cases with an FNV-1a 64 fingerprint over its serialized cases.</p>
 <pre class="sig">pub(all) struct Dataset {
 name : String
@@ -140,15 +314,28 @@ cases : Array[Case]
 fingerprint : String
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
-<div class="member" id="mooneval-dataset-from-case-dataset"><h4>Dataset::from_case_dataset<a class="anchor" href="#mooneval-dataset-from-case-dataset" aria-label="Link to Dataset::from_case_dataset">#</a></h4><pre class="sig">pub fn Dataset::from_case_dataset(String, @dataset.CaseDataset) -&gt; Self</pre><div class="doc"><p>Construct a <code>mooneval.Dataset</code> from the shared <code>@moondata/dataset.CaseDataset</code>.</p></div></div>
-<div class="member" id="mooneval-dataset-from-csv"><h4>Dataset::from_csv<a class="anchor" href="#mooneval-dataset-from-csv" aria-label="Link to Dataset::from_csv">#</a></h4><pre class="sig">pub fn Dataset::from_csv(String, String) -&gt; Self raise Refused</pre><div class="doc"><p>Loads a CSV dataset with a header row. Requires an <code>input</code> column and uses optional <code>id</code> and <code>expected</code> columns; missing ids become <code>row-N</code>.</p></div></div>
-<div class="member" id="mooneval-dataset-from-jsonl"><h4>Dataset::from_jsonl<a class="anchor" href="#mooneval-dataset-from-jsonl" aria-label="Link to Dataset::from_jsonl">#</a></h4><pre class="sig">pub fn Dataset::from_jsonl(String, String) -&gt; Self raise Refused</pre><div class="doc"><p>Parses one <code>Case</code> JSON object per non-empty line using strict JSON.</p></div></div>
-<div class="member" id="mooneval-dataset-kfold-splits"><h4>Dataset::kfold_splits<a class="anchor" href="#mooneval-dataset-kfold-splits" aria-label="Link to Dataset::kfold_splits">#</a></h4><pre class="sig">pub fn Dataset::kfold_splits(Self, n_splits? : Int32, seed? : UInt64) -&gt; Array[(Self, Self)] raise Refused</pre><div class="doc"><p>Partition a <code>mooneval.Dataset</code> into <code>(train, val)</code> folds via <code>@moondata/split.k_fold</code>.</p></div></div>
-<div class="member" id="mooneval-dataset-new"><h4>Dataset::new<a class="anchor" href="#mooneval-dataset-new" aria-label="Link to Dataset::new">#</a></h4><pre class="sig">pub fn Dataset::new(String, Array[Case]) -&gt; Self</pre><div class="doc"><p>Builds a dataset and computes its fingerprint.</p></div></div>
-<div class="member" id="mooneval-dataset-to-case-dataset"><h4>Dataset::to_case_dataset<a class="anchor" href="#mooneval-dataset-to-case-dataset" aria-label="Link to Dataset::to_case_dataset">#</a></h4><pre class="sig">pub fn Dataset::to_case_dataset(Self) -&gt; @dataset.CaseDataset</pre><div class="doc"><p>Convert a <code>mooneval.Dataset</code> into the shared <code>@moondata/dataset.CaseDataset</code>.</p></div></div>
-<div class="member" id="mooneval-dataset-to-csv"><h4>Dataset::to_csv<a class="anchor" href="#mooneval-dataset-to-csv" aria-label="Link to Dataset::to_csv">#</a></h4><pre class="sig">pub fn Dataset::to_csv(Self) -&gt; String raise Refused</pre><div class="doc"><p>Serializes cases to CSV with <code>id</code>, <code>input</code> and <code>expected</code> columns.</p></div></div>
+<div class="member" id="spec-dataset-from-case-dataset"><h4>Dataset::from_case_dataset<a class="anchor" href="#spec-dataset-from-case-dataset" aria-label="Link to Dataset::from_case_dataset">#</a></h4><pre class="sig">pub fn Dataset::from_case_dataset(String, @dataset.CaseDataset) -&gt; Self</pre><div class="doc"><p>Construct a <code>Dataset</code> from the shared <code>@moondata/dataset.CaseDataset</code>.</p></div></div>
+<div class="member" id="spec-dataset-from-csv"><h4>Dataset::from_csv<a class="anchor" href="#spec-dataset-from-csv" aria-label="Link to Dataset::from_csv">#</a></h4><pre class="sig">pub fn Dataset::from_csv(String, String) -&gt; Self raise Refused</pre><div class="doc"><p>Loads a CSV dataset with a header row. Requires an <code>input</code> column and uses optional <code>id</code> and <code>expected</code> columns; missing ids become <code>row-N</code>.</p></div></div>
+<div class="member" id="spec-dataset-from-jsonl"><h4>Dataset::from_jsonl<a class="anchor" href="#spec-dataset-from-jsonl" aria-label="Link to Dataset::from_jsonl">#</a></h4><pre class="sig">pub fn Dataset::from_jsonl(String, String) -&gt; Self raise Refused</pre><div class="doc"><p>Parses one <code>Case</code> JSON object per non-empty line using strict JSON.</p></div></div>
+<div class="member" id="spec-dataset-kfold-splits"><h4>Dataset::kfold_splits<a class="anchor" href="#spec-dataset-kfold-splits" aria-label="Link to Dataset::kfold_splits">#</a></h4><pre class="sig">pub fn Dataset::kfold_splits(Self, n_splits? : Int32, seed? : UInt64) -&gt; Array[(Self, Self)] raise Refused</pre><div class="doc"><p>Partition a <code>Dataset</code> into <code>(train, val)</code> folds via <code>@moondata/split.k_fold</code>.</p></div></div>
+<div class="member" id="spec-dataset-new"><h4>Dataset::new<a class="anchor" href="#spec-dataset-new" aria-label="Link to Dataset::new">#</a></h4><pre class="sig">pub fn Dataset::new(String, Array[Case]) -&gt; Self</pre><div class="doc"><p>Builds a dataset and computes its fingerprint.</p></div></div>
+<div class="member" id="spec-dataset-to-case-dataset"><h4>Dataset::to_case_dataset<a class="anchor" href="#spec-dataset-to-case-dataset" aria-label="Link to Dataset::to_case_dataset">#</a></h4><pre class="sig">pub fn Dataset::to_case_dataset(Self) -&gt; @dataset.CaseDataset</pre><div class="doc"><p>Convert a <code>Dataset</code> into the shared <code>@moondata/dataset.CaseDataset</code>.</p></div></div>
+<div class="member" id="spec-dataset-to-csv"><h4>Dataset::to_csv<a class="anchor" href="#spec-dataset-to-csv" aria-label="Link to Dataset::to_csv">#</a></h4><pre class="sig">pub fn Dataset::to_csv(Self) -&gt; String raise Refused</pre><div class="doc"><p>Serializes cases to CSV with <code>id</code>, <code>input</code> and <code>expected</code> columns.</p></div></div>
 </article>
-<article class="api-entry" id="mooneval-evaloutput"><h3><span class="kind">type</span><span class="name">EvalOutput</span><a class="anchor" href="#mooneval-evaloutput" aria-label="Link to EvalOutput">#</a></h3>
+<article class="api-entry" id="spec-evalconfig"><h3><span class="kind">type</span><span class="name">EvalConfig</span><a class="anchor" href="#spec-evalconfig" aria-label="Link to EvalConfig">#</a></h3>
+<p>Configuration record for evaluation runners, merged through <code>@moonknob</code>.</p>
+<pre class="sig">pub(all) struct EvalConfig {
+concurrency : Int32
+token_budget : Int32
+timeout_us : Double
+alpha : Double
+fail_fast : Bool
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
+<div class="member" id="spec-evalconfig-preset"><h4>EvalConfig::preset<a class="anchor" href="#spec-evalconfig-preset" aria-label="Link to EvalConfig::preset">#</a></h4><pre class="sig">pub fn EvalConfig::preset() -&gt; Self</pre><div class="doc"><p>Default preset evaluation configuration.</p></div></div>
+<div class="member" id="spec-evalconfig-resolve"><h4>EvalConfig::resolve<a class="anchor" href="#spec-evalconfig-resolve" aria-label="Link to EvalConfig::resolve">#</a></h4><pre class="sig">pub fn EvalConfig::resolve(config? : Self, concurrency? : Int32, token_budget? : Int32, timeout_us? : Double, alpha? : Double, fail_fast? : Bool, wins? : @moonknob.Wins) -&gt; Self</pre><div class="doc"><p>Merge <code>Preset &lt; config &lt; flat</code> overrides using <code>@moonknob.Merge</code>.</p></div></div>
+</article>
+<article class="api-entry" id="spec-evaloutput"><h3><span class="kind">type</span><span class="name">EvalOutput</span><a class="anchor" href="#spec-evaloutput" aria-label="Link to EvalOutput">#</a></h3>
 <p>What a target produced for one case: output value, tool trajectory, retrieved context, token usage and latency.</p>
 <pre class="sig">pub(all) struct EvalOutput {
 output : @json.Json
@@ -158,9 +345,9 @@ tokens : Int32
 latency_us : Double
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.FromJson</code>, <code>@json.ToJson</code>.</p>
-<div class="member" id="mooneval-evaloutput-new"><h4>EvalOutput::new<a class="anchor" href="#mooneval-evaloutput-new" aria-label="Link to EvalOutput::new">#</a></h4><pre class="sig">pub fn EvalOutput::new(@json.Json, trajectory? : Array[@json.Json], context? : Array[String], tokens? : Int32, latency_us? : Double) -&gt; Self</pre><div class="doc"><p>Builds an output with an empty trajectory and context and zero tokens and latency.</p></div></div>
+<div class="member" id="spec-evaloutput-new"><h4>EvalOutput::new<a class="anchor" href="#spec-evaloutput-new" aria-label="Link to EvalOutput::new">#</a></h4><pre class="sig">pub fn EvalOutput::new(@json.Json, trajectory? : Array[@json.Json], context? : Array[String], tokens? : Int32, latency_us? : Double) -&gt; Self</pre><div class="doc"><p>Builds an output with an empty trajectory and context and zero tokens and latency.</p></div></div>
 </article>
-<article class="api-entry" id="mooneval-evalrow"><h3><span class="kind">type</span><span class="name">EvalRow</span><a class="anchor" href="#mooneval-evalrow" aria-label="Link to EvalRow">#</a></h3>
+<article class="api-entry" id="spec-evalrow"><h3><span class="kind">type</span><span class="name">EvalRow</span><a class="anchor" href="#spec-evalrow" aria-label="Link to EvalRow">#</a></h3>
 <p>Per-case result row: case id, every score, token count and latency.</p>
 <pre class="sig">pub(all) struct EvalRow {
 case_id : String
@@ -170,7 +357,34 @@ latency_us : Double
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.ToJson</code>.</p>
 </article>
-<article class="api-entry" id="mooneval-metricsummary"><h3><span class="kind">type</span><span class="name">MetricSummary</span><a class="anchor" href="#mooneval-metricsummary" aria-label="Link to MetricSummary">#</a></h3>
+<article class="api-entry" id="spec-evalscore"><h3><span class="kind">type</span><span class="name">EvalScore</span><a class="anchor" href="#spec-evalscore" aria-label="Link to EvalScore">#</a></h3>
+<p>Rich evaluation result combining a bounded <code>@moontest.Score</code>, optional sub-scores and natural-language rationale.</p>
+<pre class="sig">pub(all) struct EvalScore {
+score : @moontest.Score
+subscores : Array[@moontest.Score]
+rationale : String?
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
+<div class="member" id="spec-evalscore-new"><h4>EvalScore::new<a class="anchor" href="#spec-evalscore-new" aria-label="Link to EvalScore::new">#</a></h4><pre class="sig">pub fn EvalScore::new(String, Double, Bool, reason? : String, rationale? : String, subscores? : Array[@moontest.Score]) -&gt; Self</pre><div class="doc"><p>Build an <code>EvalScore</code> with bounded value in <code>[0.0, 1.0]</code>.</p></div></div>
+</article>
+<article class="api-entry" id="spec-fnmetric"><h3><span class="kind">type</span><span class="name">FnMetric</span><a class="anchor" href="#spec-fnmetric" aria-label="Link to FnMetric">#</a></h3>
+<p>Lift a synchronous <code>Scorer</code> closure into a <code>Metric</code> implementation.</p>
+<pre class="sig">pub struct FnMetric {
+label : String
+f : (Case, EvalOutput) -&gt; @moontest.Score raise
+}</pre>
+<p class="api-meta">The type implements <code>Metric</code>.</p>
+<div class="member" id="spec-fnmetric-of"><h4>FnMetric::of<a class="anchor" href="#spec-fnmetric-of" aria-label="Link to FnMetric::of">#</a></h4><pre class="sig">pub fn FnMetric::of(String, (Case, EvalOutput) -&gt; @moontest.Score raise) -&gt; Self</pre><div class="doc"><p>Construct a <code>FnMetric</code> wrapping a <code>Scorer</code> closure.</p></div></div>
+</article>
+<article class="api-entry" id="spec-gatemetric"><h3><span class="kind">type</span><span class="name">GateMetric</span><a class="anchor" href="#spec-gatemetric" aria-label="Link to GateMetric">#</a></h3>
+<p>Hard-gate combinator: score is the minimum across all component metrics and passes only when every component passes.</p>
+<pre class="sig">pub struct GateMetric {
+label : String
+parts : Array[&amp;Metric]
+}</pre>
+<p class="api-meta">The type implements <code>Metric</code>.</p>
+</article>
+<article class="api-entry" id="spec-metricsummary"><h3><span class="kind">type</span><span class="name">MetricSummary</span><a class="anchor" href="#spec-metricsummary" aria-label="Link to MetricSummary">#</a></h3>
 <p>Aggregate statistics for one metric across cases: count, passed count, pass rate, mean and sample standard deviation.</p>
 <pre class="sig">pub(all) struct MetricSummary {
 name : String
@@ -182,7 +396,7 @@ std : Double
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.ToJson</code>.</p>
 </article>
-<article class="api-entry" id="mooneval-regressionitem"><h3><span class="kind">type</span><span class="name">RegressionItem</span><a class="anchor" href="#mooneval-regressionitem" aria-label="Link to RegressionItem">#</a></h3>
+<article class="api-entry" id="spec-regressionitem"><h3><span class="kind">type</span><span class="name">RegressionItem</span><a class="anchor" href="#spec-regressionitem" aria-label="Link to RegressionItem">#</a></h3>
 <p>Paired comparison for one metric against a baseline: means, difference, t statistic, p value, confidence interval and flags.</p>
 <pre class="sig">pub(all) struct RegressionItem {
 metric : String
@@ -198,7 +412,7 @@ improved : Bool
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.ToJson</code>.</p>
 </article>
-<article class="api-entry" id="mooneval-regressionsummary"><h3><span class="kind">type</span><span class="name">RegressionSummary</span><a class="anchor" href="#mooneval-regressionsummary" aria-label="Link to RegressionSummary">#</a></h3>
+<article class="api-entry" id="spec-regressionsummary"><h3><span class="kind">type</span><span class="name">RegressionSummary</span><a class="anchor" href="#spec-regressionsummary" aria-label="Link to RegressionSummary">#</a></h3>
 <p>Result of <code>Report::compare</code>: the chosen alpha level and one item per metric.</p>
 <pre class="sig">pub(all) struct RegressionSummary {
 alpha : Double
@@ -206,7 +420,7 @@ items : Array[RegressionItem]
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.ToJson</code>.</p>
 </article>
-<article class="api-entry" id="mooneval-report"><h3><span class="kind">type</span><span class="name">Report</span><a class="anchor" href="#mooneval-report" aria-label="Link to Report">#</a></h3>
+<article class="api-entry" id="spec-report"><h3><span class="kind">type</span><span class="name">Report</span><a class="anchor" href="#spec-report" aria-label="Link to Report">#</a></h3>
 <p>Result of an evaluation run: dataset name and fingerprint, rows and per-metric summaries.</p>
 <pre class="sig">pub(all) struct Report {
 dataset_name : String
@@ -215,59 +429,79 @@ rows : Array[EvalRow]
 summaries : Array[MetricSummary]
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.ToJson</code>.</p>
-<div class="member" id="mooneval-report-compare"><h4>Report::compare<a class="anchor" href="#mooneval-report-compare" aria-label="Link to Report::compare">#</a></h4><pre class="sig">pub fn Report::compare(Self, Self, alpha? : Double) -&gt; RegressionSummary raise Refused</pre><div class="doc"><p>Paired statistical comparison against a baseline <code>Report</code> using <code>@moonstat</code>.</p></div></div>
-<div class="member" id="mooneval-report-iqm-ci"><h4>Report::iqm_ci<a class="anchor" href="#mooneval-report-iqm-ci" aria-label="Link to Report::iqm_ci">#</a></h4><pre class="sig">pub fn Report::iqm_ci(Self, String, level? : Double, n_boot? : Int32, seed? : UInt64) -&gt; (Double, Double, Double)</pre><div class="doc"><p>Compute interquartile mean with stratified bootstrap CI for <code>metric_name</code> delegating directly to <code>@moonstat/metrics.iqm_bootstrap_ci</code>.</p></div></div>
-<div class="member" id="mooneval-report-to-otel-attributes"><h4>Report::to_otel_attributes<a class="anchor" href="#mooneval-report-to-otel-attributes" aria-label="Link to Report::to_otel_attributes">#</a></h4><pre class="sig">pub fn Report::to_otel_attributes(Self, provider? : String, model? : String) -&gt; @meter.Attributes</pre><div class="doc"><p>Build OpenTelemetry GenAI attributes for <code>@moontel</code> reporting.</p></div></div>
+<div class="member" id="spec-report-compare"><h4>Report::compare<a class="anchor" href="#spec-report-compare" aria-label="Link to Report::compare">#</a></h4><pre class="sig">pub fn Report::compare(Self, Self, alpha? : Double) -&gt; RegressionSummary raise Refused</pre><div class="doc"><p>Paired statistical comparison against a baseline <code>Report</code> using <code>@moonstat</code>.</p></div></div>
+<div class="member" id="spec-report-iqm-ci"><h4>Report::iqm_ci<a class="anchor" href="#spec-report-iqm-ci" aria-label="Link to Report::iqm_ci">#</a></h4><pre class="sig">pub fn Report::iqm_ci(Self, String, level? : Double, n_boot? : Int32, seed? : UInt64) -&gt; (Double, Double, Double)</pre><div class="doc"><p>Compute interquartile mean with stratified bootstrap CI for <code>metric_name</code> delegating directly to <code>@moonstat/metrics.iqm_bootstrap_ci</code>.</p></div></div>
+<div class="member" id="spec-report-summary"><h4>Report::summary<a class="anchor" href="#spec-report-summary" aria-label="Link to Report::summary">#</a></h4><pre class="sig">pub fn Report::summary(Self, String) -&gt; MetricSummary?</pre><div class="doc"><p>Look up a <code>MetricSummary</code> by metric name via subscript syntax <code>report[name]</code>.</p></div></div>
+<div class="member" id="spec-report-to-csv"><h4>Report::to_csv<a class="anchor" href="#spec-report-to-csv" aria-label="Link to Report::to_csv">#</a></h4><pre class="sig">pub fn Report::to_csv(Self) -&gt; String raise Refused</pre><div class="doc"><p>Serialize a <code>Report</code> summary table as CSV.</p></div></div>
+<div class="member" id="spec-report-to-json-str"><h4>Report::to_json_str<a class="anchor" href="#spec-report-to-json-str" aria-label="Link to Report::to_json_str">#</a></h4><pre class="sig">pub fn Report::to_json_str(Self) -&gt; String</pre><div class="doc"><p>Serialize a <code>Report</code> as a JSON string.</p></div></div>
+<div class="member" id="spec-report-to-markdown"><h4>Report::to_markdown<a class="anchor" href="#spec-report-to-markdown" aria-label="Link to Report::to_markdown">#</a></h4><pre class="sig">pub fn Report::to_markdown(Self) -&gt; String</pre><div class="doc"><p>Render a <code>Report</code> summary as a centered GitHub-flavored Markdown table.</p></div></div>
+<div class="member" id="spec-report-to-ndjson"><h4>Report::to_ndjson<a class="anchor" href="#spec-report-to-ndjson" aria-label="Link to Report::to_ndjson">#</a></h4><pre class="sig">pub fn Report::to_ndjson(Self) -&gt; String</pre><div class="doc"><p>Serialize per-case evaluation rows as newline-delimited JSON.</p></div></div>
+<div class="member" id="spec-report-to-otel-attributes"><h4>Report::to_otel_attributes<a class="anchor" href="#spec-report-to-otel-attributes" aria-label="Link to Report::to_otel_attributes">#</a></h4><pre class="sig">pub fn Report::to_otel_attributes(Self, provider? : String, model? : String) -&gt; @meter.Attributes</pre><div class="doc"><p>Build OpenTelemetry GenAI attributes for <code>@moontel</code> reporting.</p></div></div>
 </article>
-<article class="api-entry" id="mooneval-contains-scorer"><h3><span class="kind">fn</span><span class="name">contains_scorer</span><a class="anchor" href="#mooneval-contains-scorer" aria-label="Link to contains_scorer">#</a></h3>
-<pre class="sig">pub fn contains_scorer(name? : String) -&gt; (Case, EvalOutput) -&gt; @moontest.Score raise</pre>
-<div class="doc"><p>Scorer checking that the output text contains the expected text as a substring.</p></div>
+<article class="api-entry" id="spec-weightedmetric"><h3><span class="kind">type</span><span class="name">WeightedMetric</span><a class="anchor" href="#spec-weightedmetric" aria-label="Link to WeightedMetric">#</a></h3>
+<p>Weighted convex combination of synchronous <code>Metric</code> implementations.</p>
+<pre class="sig">pub struct WeightedMetric {
+label : String
+parts : Array[(Double, &amp;Metric)]
+threshold : Double
+}</pre>
+<p class="api-meta">The type implements <code>Metric</code>.</p>
 </article>
-<article class="api-entry" id="mooneval-cosine-sim-scorer"><h3><span class="kind">fn</span><span class="name">cosine_sim_scorer</span><a class="anchor" href="#mooneval-cosine-sim-scorer" aria-label="Link to cosine_sim_scorer">#</a></h3>
-<pre class="sig">pub fn cosine_sim_scorer(threshold? : Double, name? : String) -&gt; (Case, EvalOutput) -&gt; @moontest.Score raise</pre>
-<div class="doc"><p>Scorer computing bag-of-words cosine similarity between expected and output text; passes at or above <code>threshold</code>.</p></div>
+<article class="api-entry" id="spec-asyncmetric"><h3><span class="kind">trait</span><span class="name">AsyncMetric</span><a class="anchor" href="#spec-asyncmetric" aria-label="Link to AsyncMetric">#</a></h3>
+<p>Open asynchronous metric contract for model judges, remote sandboxes and multi-model ensembles.</p>
+<pre class="sig">pub(open) trait AsyncMetric {
+fn name(Self) -&gt; String
+fn score(Self, Case, EvalOutput) -&gt; EvalScore
+}</pre>
 </article>
-<article class="api-entry" id="mooneval-evaluate"><h3><span class="kind">fn</span><span class="name">evaluate</span><a class="anchor" href="#mooneval-evaluate" aria-label="Link to evaluate">#</a></h3>
-<pre class="sig">pub async fn evaluate(async (@json.Json) -&gt; EvalOutput, ArrayView[Case], ArrayView[async (Case, EvalOutput) -&gt; @moontest.Score], dataset_name? : String, normalizer? : &amp;@moontest.Normalizer) -&gt; Report</pre>
-<div class="doc"><p>Asynchronous evaluation runner supporting LLM-as-Judge and async targets.</p></div>
+<article class="api-entry" id="spec-metric"><h3><span class="kind">trait</span><span class="name">Metric</span><a class="anchor" href="#spec-metric" aria-label="Link to Metric">#</a></h3>
+<p>Open synchronous metric contract allowing custom domain scorers to compose directly in runners and optimizers.</p>
+<pre class="sig">pub(open) trait Metric {
+fn name(Self) -&gt; String
+fn score(Self, Case, EvalOutput) -&gt; EvalScore raise
+}</pre>
 </article>
-<article class="api-entry" id="mooneval-evaluate-sync"><h3><span class="kind">fn</span><span class="name">evaluate_sync</span><a class="anchor" href="#mooneval-evaluate-sync" aria-label="Link to evaluate_sync">#</a></h3>
-<pre class="sig">pub fn evaluate_sync((@json.Json) -&gt; EvalOutput raise, ArrayView[Case], ArrayView[(Case, EvalOutput) -&gt; @moontest.Score raise], dataset_name? : String, normalizer? : &amp;@moontest.Normalizer) -&gt; Report raise</pre>
-<div class="doc"><p>Synchronous evaluation runner.</p></div>
+<article class="api-entry" id="spec-clamp-unit"><h3><span class="kind">fn</span><span class="name">clamp_unit</span><a class="anchor" href="#spec-clamp-unit" aria-label="Link to clamp_unit">#</a></h3>
+<pre class="sig">pub fn clamp_unit(Double) -&gt; Double</pre>
+<div class="doc"><p>Clamp a floating-point score into the closed unit interval <code>[0.0, 1.0]</code>.</p></div>
 </article>
-<article class="api-entry" id="mooneval-exact-scorer"><h3><span class="kind">fn</span><span class="name">exact_scorer</span><a class="anchor" href="#mooneval-exact-scorer" aria-label="Link to exact_scorer">#</a></h3>
-<pre class="sig">pub fn exact_scorer(name? : String) -&gt; (Case, EvalOutput) -&gt; @moontest.Score raise</pre>
-<div class="doc"><p>Scorer comparing the expected JSON value with the output for literal equality; scores 1.0 or 0.0.</p></div>
+<article class="api-entry" id="spec-evaluate"><h3><span class="kind">fn</span><span class="name">evaluate</span><a class="anchor" href="#spec-evaluate" aria-label="Link to evaluate">#</a></h3>
+<pre class="sig">pub async fn evaluate(async (@json.Json) -&gt; EvalOutput, ArrayView[Case], ArrayView[async (Case, EvalOutput) -&gt; @moontest.Score], dataset_name? : String, normalizer? : &amp;@moontest.Normalizer, cassette? : @diff.Cassette, config? : EvalConfig) -&gt; Report</pre>
+<div class="doc"><p>Asynchronous evaluation runner supporting LLM-as-Judge, async targets and <code>Cassette</code> replay.</p></div>
 </article>
-<article class="api-entry" id="mooneval-json-field-scorer"><h3><span class="kind">fn</span><span class="name">json_field_scorer</span><a class="anchor" href="#mooneval-json-field-scorer" aria-label="Link to json_field_scorer">#</a></h3>
-<pre class="sig">pub fn json_field_scorer(String, name? : String) -&gt; (Case, EvalOutput) -&gt; @moontest.Score raise</pre>
-<div class="doc"><p>Scorer comparing one named field when both expected and output are JSON objects.</p></div>
+<article class="api-entry" id="spec-evaluate-metrics"><h3><span class="kind">fn</span><span class="name">evaluate_metrics</span><a class="anchor" href="#spec-evaluate-metrics" aria-label="Link to evaluate_metrics">#</a></h3>
+<pre class="sig">pub fn evaluate_metrics((@json.Json) -&gt; EvalOutput raise, ArrayView[Case], ArrayView[&amp;Metric], dataset_name? : String, normalizer? : &amp;@moontest.Normalizer, cassette? : @diff.Cassette, config? : EvalConfig) -&gt; Report raise</pre>
+<div class="doc"><p>Synchronous evaluation runner over open <code>Metric</code> trait objects.</p></div>
 </article>
-<article class="api-entry" id="mooneval-llm-judge-scorer"><h3><span class="kind">fn</span><span class="name">llm_judge_scorer</span><a class="anchor" href="#mooneval-llm-judge-scorer" aria-label="Link to llm_judge_scorer">#</a></h3>
-<pre class="sig">pub fn llm_judge_scorer(&amp;@moonmuse.Provider, model? : String, rubric? : String, threshold? : Double, cassette? : @diff.Cassette, name? : String) -&gt; async (Case, EvalOutput) -&gt; @moontest.Score</pre>
-<div class="doc"><p>LLM-as-Judge scorer backed by <code>@moonmuse.Provider</code> with optional deterministic <code>@moontest/diff.Cassette</code> replay.</p></div>
+<article class="api-entry" id="spec-evaluate-sync"><h3><span class="kind">fn</span><span class="name">evaluate_sync</span><a class="anchor" href="#spec-evaluate-sync" aria-label="Link to evaluate_sync">#</a></h3>
+<pre class="sig">pub fn evaluate_sync((@json.Json) -&gt; EvalOutput raise, ArrayView[Case], ArrayView[(Case, EvalOutput) -&gt; @moontest.Score raise], dataset_name? : String, normalizer? : &amp;@moontest.Normalizer, cassette? : @diff.Cassette, config? : EvalConfig) -&gt; Report raise</pre>
+<div class="doc"><p>Synchronous evaluation runner with optional normalizer, <code>@moonknob</code> budget config and <code>Cassette</code> replay.</p></div>
 </article>
-<article class="api-entry" id="mooneval-normalized-scorer"><h3><span class="kind">fn</span><span class="name">normalized_scorer</span><a class="anchor" href="#mooneval-normalized-scorer" aria-label="Link to normalized_scorer">#</a></h3>
-<pre class="sig">pub fn normalized_scorer(&amp;@moontest.Normalizer, name? : String) -&gt; (Case, EvalOutput) -&gt; @moontest.Score raise</pre>
-<div class="doc"><p>Scorer comparing expected and output through a <code>@moontest.Normalizer</code>; scores 1.0 when equivalent.</p></div>
+<article class="api-entry" id="spec-json-text"><h3><span class="kind">fn</span><span class="name">json_text</span><a class="anchor" href="#spec-json-text" aria-label="Link to json_text">#</a></h3>
+<pre class="sig">pub fn json_text(@json.Json) -&gt; String</pre>
+<div class="doc"><p>Extract a plain text view of a JSON value without quotes for string values.</p></div>
 </article>
-<article class="api-entry" id="mooneval-rag-faithfulness-scorer"><h3><span class="kind">fn</span><span class="name">rag_faithfulness_scorer</span><a class="anchor" href="#mooneval-rag-faithfulness-scorer" aria-label="Link to rag_faithfulness_scorer">#</a></h3>
-<pre class="sig">pub fn rag_faithfulness_scorer(threshold? : Double, name? : String) -&gt; (Case, EvalOutput) -&gt; @moontest.Score raise</pre>
-<div class="doc"><p>Fraction of answer content tokens grounded in the retrieved context.</p></div>
+<article class="api-entry" id="spec-min-gate"><h3><span class="kind">fn</span><span class="name">min_gate</span><a class="anchor" href="#spec-min-gate" aria-label="Link to min_gate">#</a></h3>
+<pre class="sig">pub fn min_gate(Array[&amp;Metric], name? : String) -&gt; GateMetric</pre>
+<div class="doc"><p>Combine metrics with a strict minimum gate (one failure fails the composite score).</p></div>
 </article>
-<article class="api-entry" id="mooneval-rag-relevance-scorer"><h3><span class="kind">fn</span><span class="name">rag_relevance_scorer</span><a class="anchor" href="#mooneval-rag-relevance-scorer" aria-label="Link to rag_relevance_scorer">#</a></h3>
-<pre class="sig">pub fn rag_relevance_scorer(threshold? : Double, name? : String) -&gt; (Case, EvalOutput) -&gt; @moontest.Score raise</pre>
-<div class="doc"><p>Fraction of query keywords covered by retrieved context.</p></div>
+<article class="api-entry" id="spec-pareto-frontier"><h3><span class="kind">fn</span><span class="name">pareto_frontier</span><a class="anchor" href="#spec-pareto-frontier" aria-label="Link to pareto_frontier">#</a></h3>
+<pre class="sig">pub fn pareto_frontier(ArrayView[(String, Double, Int32, Double)]) -&gt; Array[String]</pre>
+<div class="doc"><p>Return the non-dominated Pareto frontier over <code>(score, tokens, latency_us)</code> points maximizing <code>score</code> while minimizing <code>tokens</code> and <code>latency_us</code>.</p></div>
 </article>
-<article class="api-entry" id="mooneval-trajectory-match-scorer"><h3><span class="kind">fn</span><span class="name">trajectory_match_scorer</span><a class="anchor" href="#mooneval-trajectory-match-scorer" aria-label="Link to trajectory_match_scorer">#</a></h3>
-<pre class="sig">pub fn trajectory_match_scorer(ordered? : Bool, threshold? : Double, name? : String) -&gt; (Case, EvalOutput) -&gt; @moontest.Score raise</pre>
-<div class="doc"><p>Tool trajectory F1 scorer comparing <code>out.trajectory</code> against <code>c.reference_steps</code>.</p></div>
+<article class="api-entry" id="spec-tokenize-words"><h3><span class="kind">fn</span><span class="name">tokenize_words</span><a class="anchor" href="#spec-tokenize-words" aria-label="Link to tokenize_words">#</a></h3>
+<pre class="sig">pub fn tokenize_words(String) -&gt; Array[String]</pre>
+<div class="doc"><p>Tokenize text into lowercase ASCII alphanumeric words.</p></div>
 </article>
-<article class="api-entry" id="mooneval-asyncscorer"><h3><span class="kind">alias</span><span class="name">AsyncScorer</span><a class="anchor" href="#mooneval-asyncscorer" aria-label="Link to AsyncScorer">#</a></h3>
+<article class="api-entry" id="spec-weighted-all"><h3><span class="kind">fn</span><span class="name">weighted_all</span><a class="anchor" href="#spec-weighted-all" aria-label="Link to weighted_all">#</a></h3>
+<pre class="sig">pub fn weighted_all(Array[(Double, &amp;Metric)], threshold? : Double, name? : String) -&gt; WeightedMetric</pre>
+<div class="doc"><p>Combine <code>(weight, metric)</code> pairs into a bounded <code>[0.0, 1.0]</code> composite metric.</p></div>
+</article>
+<article class="api-entry" id="spec-asyncscorer"><h3><span class="kind">alias</span><span class="name">AsyncScorer</span><a class="anchor" href="#spec-asyncscorer" aria-label="Link to AsyncScorer">#</a></h3>
 <pre class="sig">pub type AsyncScorer = async (Case, EvalOutput) -&gt; @moontest.Score</pre>
 <div class="doc"><p>Asynchronous scorer used by <code>evaluate</code>, such as the model judge.</p></div>
 </article>
-<article class="api-entry" id="mooneval-scorer"><h3><span class="kind">alias</span><span class="name">Scorer</span><a class="anchor" href="#mooneval-scorer" aria-label="Link to Scorer">#</a></h3>
+<article class="api-entry" id="spec-scorer"><h3><span class="kind">alias</span><span class="name">Scorer</span><a class="anchor" href="#spec-scorer" aria-label="Link to Scorer">#</a></h3>
 <pre class="sig">pub type Scorer = (Case, EvalOutput) -&gt; @moontest.Score raise</pre>
 <div class="doc"><p>Synchronous scorer: receives a case and produced output and returns a <code>@moontest.Score</code> or raises.</p></div>
 </article>
@@ -277,11 +511,15 @@ summaries : Array[MetricSummary]
 <div class="api-intro">Shared command-line specification and runner built on <code>mooncli</code>, used by the three executable entry points below.</div>
 <article class="api-entry" id="cli-cli-spec"><h3><span class="kind">fn</span><span class="name">cli_spec</span><a class="anchor" href="#cli-cli-spec" aria-label="Link to cli_spec">#</a></h3>
 <pre class="sig">pub fn cli_spec(bin_name? : String) -&gt; @mooncli.Spec</pre>
-<div class="doc"><p>Builds the <code>mooneval</code>/<code>meval</code>/<code>mev</code> command specification with the <code>--dataset</code> option.</p></div>
+<div class="doc"><p>Builds the <code>mooneval</code>/<code>meval</code>/<code>mev</code> command specification with <code>--dataset</code>, <code>--format</code>, <code>--baseline</code> and <code>--cassette</code> options.</p></div>
 </article>
 <article class="api-entry" id="cli-run-cli"><h3><span class="kind">fn</span><span class="name">run_cli</span><a class="anchor" href="#cli-run-cli" aria-label="Link to run_cli">#</a></h3>
 <pre class="sig">pub fn run_cli(ArrayView[String], bin_name? : String) -&gt; String</pre>
-<div class="doc"><p>Parses <code>argv</code> against <code>cli_spec(bin_name~)</code> and returns the help text, version string, serialized JSON evaluation report, or error message. Empty <code>argv</code> prints help instead of running implicitly.</p></div>
+<div class="doc"><p>Parses <code>argv</code> against <code>cli_spec(bin_name~)</code> and returns the help text, version string, formatted evaluation report, or error message.</p></div>
+</article>
+<article class="api-entry" id="cli-run-cli-status"><h3><span class="kind">fn</span><span class="name">run_cli_status</span><a class="anchor" href="#cli-run-cli-status" aria-label="Link to run_cli_status">#</a></h3>
+<pre class="sig">pub fn run_cli_status(ArrayView[String], bin_name? : String) -&gt; (Int32, String)</pre>
+<div class="doc"><p>Parses <code>argv</code> against <code>cli_spec(bin_name~)</code> and returns <code>(exit_code, output)</code>. Empty <code>argv</code> prints help with exit code <code>0</code>.</p></div>
 </article>
 </section>
 <section class="api-pkg" id="pkg-cmd-mooneval" data-rail-name="cmd/mooneval">
@@ -327,25 +565,77 @@ summaries : Array[MetricSummary]
 <section class="api-pkg" id="pkg-det" data-rail-name="det">
 <div class="band-head"><h2>det</h2><span class="route">moonbitstack/mooneval/det</span></div>
 <div class="api-intro">Deterministic text and schema metrics: token F1, ROUGE-L, BLEU, edit similarity, pass@k, regex matching, RFC 6901 JSON Pointer lookup and equality, missing keys and schema faults.</div>
+<article class="api-entry" id="det-acc-norm"><h3><span class="kind">fn</span><span class="name">acc_norm</span><a class="anchor" href="#det-acc-norm" aria-label="Link to acc_norm">#</a></h3>
+<pre class="sig">pub fn acc_norm(ArrayView[Double], ArrayView[Int32], Int32) -&gt; Double</pre>
+<div class="doc"><p>Length-normalized multiple-choice accuracy (<code>acc_norm</code>) dividing each choice log-likelihood by its byte or character length to remove length bias.</p></div>
+</article>
+<article class="api-entry" id="det-any-reference"><h3><span class="kind">fn</span><span class="name">any_reference</span><a class="anchor" href="#det-any-reference" aria-label="Link to any_reference">#</a></h3>
+<pre class="sig">pub fn any_reference((@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -&gt; @moontest.Score raise, Array[@json.Json], name? : String) -&gt; (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Evaluate a base scorer against multiple candidate references and keep the best score.</p></div>
+</article>
+<article class="api-entry" id="det-bits-per-byte"><h3><span class="kind">fn</span><span class="name">bits_per_byte</span><a class="anchor" href="#det-bits-per-byte" aria-label="Link to bits_per_byte">#</a></h3>
+<pre class="sig">pub fn bits_per_byte(ArrayView[Double], Int32) -&gt; Double</pre>
+<div class="doc"><p>Bits per byte <code>(-sum(logprobs) / total_bytes) / ln(2)</code>.</p></div>
+</article>
 <article class="api-entry" id="det-bleu"><h3><span class="kind">fn</span><span class="name">bleu</span><a class="anchor" href="#det-bleu" aria-label="Link to bleu">#</a></h3>
 <pre class="sig">pub fn bleu(String, String, max_n? : Int32) -&gt; Double</pre>
 <div class="doc"><p>Smoothed corpus-free BLEU-1..N (default <code>max_n=4</code>) with brevity penalty.</p></div>
+</article>
+<article class="api-entry" id="det-brier-metric"><h3><span class="kind">fn</span><span class="name">brier_metric</span><a class="anchor" href="#det-brier-metric" aria-label="Link to brier_metric">#</a></h3>
+<pre class="sig">pub fn brier_metric(ArrayView[Int32], ArrayView[Double]) -&gt; Double raise @moonbitstack/moonstat/spec.Refused</pre>
+<div class="doc"><p>Brier score delegated to <code>@moonstat/metrics.brier_score</code>.</p></div>
+</article>
+<article class="api-entry" id="det-contains-scorer"><h3><span class="kind">fn</span><span class="name">contains_scorer</span><a class="anchor" href="#det-contains-scorer" aria-label="Link to contains_scorer">#</a></h3>
+<pre class="sig">pub fn contains_scorer(name? : String) -&gt; (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer checking that the output text contains the expected text as a substring.</p></div>
+</article>
+<article class="api-entry" id="det-ece-metric"><h3><span class="kind">fn</span><span class="name">ece_metric</span><a class="anchor" href="#det-ece-metric" aria-label="Link to ece_metric">#</a></h3>
+<pre class="sig">pub fn ece_metric(ArrayView[Int32], ArrayView[Double], n_bins? : Int32) -&gt; Double raise @moonbitstack/moonstat/spec.Refused</pre>
+<div class="doc"><p>Expected Calibration Error delegated to <code>@moonstat/metrics.ece</code>.</p></div>
 </article>
 <article class="api-entry" id="det-edit-sim"><h3><span class="kind">fn</span><span class="name">edit_sim</span><a class="anchor" href="#det-edit-sim" aria-label="Link to edit_sim">#</a></h3>
 <pre class="sig">pub fn edit_sim(String, String) -&gt; Double</pre>
 <div class="doc"><p>Normalized Levenshtein similarity in <code>[0.0, 1.0]</code>.</p></div>
 </article>
+<article class="api-entry" id="det-exact-scorer"><h3><span class="kind">fn</span><span class="name">exact_scorer</span><a class="anchor" href="#det-exact-scorer" aria-label="Link to exact_scorer">#</a></h3>
+<pre class="sig">pub fn exact_scorer(name? : String) -&gt; (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer comparing the expected JSON value with the output for literal equality; scores 1.0 or 0.0.</p></div>
+</article>
+<article class="api-entry" id="det-json-field-scorer"><h3><span class="kind">fn</span><span class="name">json_field_scorer</span><a class="anchor" href="#det-json-field-scorer" aria-label="Link to json_field_scorer">#</a></h3>
+<pre class="sig">pub fn json_field_scorer(String, name? : String) -&gt; (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer comparing one named field when both expected and output are JSON objects.</p></div>
+</article>
 <article class="api-entry" id="det-json-pointer"><h3><span class="kind">fn</span><span class="name">json_pointer</span><a class="anchor" href="#det-json-pointer" aria-label="Link to json_pointer">#</a></h3>
 <pre class="sig">pub fn json_pointer(@json.Json, String) -&gt; @json.Json?</pre>
 <div class="doc"><p>Navigate a JSON document using RFC 6901 JSON Pointer syntax (e.g. <code>/a/0/b</code>).</p></div>
+</article>
+<article class="api-entry" id="det-loglikelihood-acc"><h3><span class="kind">fn</span><span class="name">loglikelihood_acc</span><a class="anchor" href="#det-loglikelihood-acc" aria-label="Link to loglikelihood_acc">#</a></h3>
+<pre class="sig">pub fn loglikelihood_acc(ArrayView[Double], Int32) -&gt; Double</pre>
+<div class="doc"><p>Multiple-choice accuracy from raw choice log-likelihoods (<code>acc</code>).</p></div>
 </article>
 <article class="api-entry" id="det-missing-pointer"><h3><span class="kind">fn</span><span class="name">missing_pointer</span><a class="anchor" href="#det-missing-pointer" aria-label="Link to missing_pointer">#</a></h3>
 <pre class="sig">pub fn missing_pointer(@json.Json, ArrayView[String]) -&gt; String?</pre>
 <div class="doc"><p>Return the first missing JSON Pointer path among <code>required</code>, or <code>None</code> when all required paths exist.</p></div>
 </article>
+<article class="api-entry" id="det-normalized-scorer"><h3><span class="kind">fn</span><span class="name">normalized_scorer</span><a class="anchor" href="#det-normalized-scorer" aria-label="Link to normalized_scorer">#</a></h3>
+<pre class="sig">pub fn normalized_scorer(&amp;@moontest.Normalizer, name? : String) -&gt; (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer comparing expected and output through a <code>@moontest.Normalizer</code>; scores 1.0 when equivalent.</p></div>
+</article>
+<article class="api-entry" id="det-numeric-close"><h3><span class="kind">fn</span><span class="name">numeric_close</span><a class="anchor" href="#det-numeric-close" aria-label="Link to numeric_close">#</a></h3>
+<pre class="sig">pub fn numeric_close(Double, Double, abs_tol? : Double, rel_tol? : Double) -&gt; Bool</pre>
+<div class="doc"><p>Return true when <code>actual</code> and <code>expected</code> agree within <code>abs_tol + rel_tol * |expected|</code>.</p></div>
+</article>
+<article class="api-entry" id="det-numeric-close-scorer"><h3><span class="kind">fn</span><span class="name">numeric_close_scorer</span><a class="anchor" href="#det-numeric-close-scorer" aria-label="Link to numeric_close_scorer">#</a></h3>
+<pre class="sig">pub fn numeric_close_scorer(abs_tol? : Double, rel_tol? : Double, name? : String) -&gt; (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer checking numeric JSON values within relative and absolute tolerance.</p></div>
+</article>
 <article class="api-entry" id="det-pass-at-k"><h3><span class="kind">fn</span><span class="name">pass_at_k</span><a class="anchor" href="#det-pass-at-k" aria-label="Link to pass_at_k">#</a></h3>
 <pre class="sig">pub fn pass_at_k(Int32, Int32, Int32) -&gt; Double</pre>
 <div class="doc"><p>Numerically stable unbiased estimator <code>pass@k = 1 - C(n - c, k) / C(n, k)</code> (Chen et al., Codex / HumanEval).</p></div>
+</article>
+<article class="api-entry" id="det-perplexity"><h3><span class="kind">fn</span><span class="name">perplexity</span><a class="anchor" href="#det-perplexity" aria-label="Link to perplexity">#</a></h3>
+<pre class="sig">pub fn perplexity(ArrayView[Double]) -&gt; Double</pre>
+<div class="doc"><p>Token-level perplexity <code>exp(-mean(logprobs))</code>.</p></div>
 </article>
 <article class="api-entry" id="det-pointer-equal"><h3><span class="kind">fn</span><span class="name">pointer_equal</span><a class="anchor" href="#det-pointer-equal" aria-label="Link to pointer_equal">#</a></h3>
 <pre class="sig">pub fn pointer_equal(@json.Json, @json.Json, String) -&gt; Bool</pre>
@@ -380,6 +670,15 @@ verdict : Verdict
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
 </article>
+<article class="api-entry" id="judge-ratingci"><h3><span class="kind">type</span><span class="name">RatingCi</span><a class="anchor" href="#judge-ratingci" aria-label="Link to RatingCi">#</a></h3>
+<p>Bradley-Terry estimate with paired bootstrap confidence interval.</p>
+<pre class="sig">pub(all) struct RatingCi {
+estimate : Double
+lower : Double
+upper : Double
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
+</article>
 <article class="api-entry" id="judge-verdict"><h3><span class="kind">enum</span><span class="name">Verdict</span><a class="anchor" href="#judge-verdict" aria-label="Link to Verdict">#</a></h3>
 <p>Outcome of a single pairwise comparison.</p>
 <pre class="sig">pub(all) enum Verdict {
@@ -389,29 +688,73 @@ Tie
 }</pre>
 <p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
 </article>
+<article class="api-entry" id="judge-aggregate-votes"><h3><span class="kind">fn</span><span class="name">aggregate_votes</span><a class="anchor" href="#judge-aggregate-votes" aria-label="Link to aggregate_votes">#</a></h3>
+<pre class="sig">pub fn aggregate_votes(ArrayView[Double]) -&gt; Double</pre>
+<div class="doc"><p>Aggregate multiple judge vote scores into a single mean score in <code>[0.0, 1.0]</code>.</p></div>
+</article>
 <article class="api-entry" id="judge-bradley-terry"><h3><span class="kind">fn</span><span class="name">bradley_terry</span><a class="anchor" href="#judge-bradley-terry" aria-label="Link to bradley_terry">#</a></h3>
 <pre class="sig">pub fn bradley_terry(ArrayView[Match], iterations? : Int32) -&gt; Map[String, Double]</pre>
 <div class="doc"><p>Estimate latent strength scores via minorization-maximization Bradley-Terry MLE. Ties contribute half a win to each player.</p></div>
+</article>
+<article class="api-entry" id="judge-bradley-terry-ci"><h3><span class="kind">fn</span><span class="name">bradley_terry_ci</span><a class="anchor" href="#judge-bradley-terry-ci" aria-label="Link to bradley_terry_ci">#</a></h3>
+<pre class="sig">pub fn bradley_terry_ci(ArrayView[Match], level? : Double, n_boot? : Int32, seed? : UInt64, iterations? : Int32) -&gt; Map[String, RatingCi]</pre>
+<div class="doc"><p>Compute Bradley-Terry estimates with deterministic bootstrap percentile confidence intervals.</p></div>
+</article>
+<article class="api-entry" id="judge-elo-ci"><h3><span class="kind">fn</span><span class="name">elo_ci</span><a class="anchor" href="#judge-elo-ci" aria-label="Link to elo_ci">#</a></h3>
+<pre class="sig">pub fn elo_ci(ArrayView[Match], base? : Double, k_factor? : Double, level? : Double, n_boot? : Int32, seed? : UInt64) -&gt; Map[String, RatingCi]</pre>
+<div class="doc"><p>Convert Bradley-Terry bootstrap CIs into Elo ratings with 95% confidence bounds.</p></div>
 </article>
 <article class="api-entry" id="judge-elo-table"><h3><span class="kind">fn</span><span class="name">elo_table</span><a class="anchor" href="#judge-elo-table" aria-label="Link to elo_table">#</a></h3>
 <pre class="sig">pub fn elo_table(ArrayView[Match], base? : Double, k_factor? : Double) -&gt; Map[String, Double]</pre>
 <div class="doc"><p>Convert Bradley-Terry strengths or direct match outcomes into an Elo rating table centered around <code>base</code> (default <code>1000.0</code>).</p></div>
 </article>
+<article class="api-entry" id="judge-geval-empirical"><h3><span class="kind">fn</span><span class="name">geval_empirical</span><a class="anchor" href="#judge-geval-empirical" aria-label="Link to geval_empirical">#</a></h3>
+<pre class="sig">pub fn geval_empirical(ArrayView[Double], min_score? : Double, max_score? : Double) -&gt; Double</pre>
+<div class="doc"><p>Compute a temperature-scaled empirical G-Eval score over discrete rating counts (e.g. from sampled judge completions) normalized to <code>[0.0, 1.0]</code>.</p></div>
+</article>
 <article class="api-entry" id="judge-geval-expected"><h3><span class="kind">fn</span><span class="name">geval_expected</span><a class="anchor" href="#judge-geval-expected" aria-label="Link to geval_expected">#</a></h3>
 <pre class="sig">pub fn geval_expected(ArrayView[(Double, Double)], min_score? : Double, max_score? : Double) -&gt; Double</pre>
 <div class="doc"><p>Compute the softmax-normalized expectation over <code>(score_value, logprob)</code> pairs, then normalize to <code>[0.0, 1.0]</code> given <code>[min_score, max_score]</code>.</p></div>
+</article>
+<article class="api-entry" id="judge-geval-scorer"><h3><span class="kind">fn</span><span class="name">geval_scorer</span><a class="anchor" href="#judge-geval-scorer" aria-label="Link to geval_scorer">#</a></h3>
+<pre class="sig">pub fn geval_scorer((@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -&gt; Array[(Double, Double)], min_score? : Double, max_score? : Double, threshold? : Double, name? : String) -&gt; (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Build an <code>@spec.Scorer</code> wrapping <code>geval_expected</code> over a caller-supplied logprob extractor.</p></div>
+</article>
+<article class="api-entry" id="judge-judge-cohen-kappa"><h3><span class="kind">fn</span><span class="name">judge_cohen_kappa</span><a class="anchor" href="#judge-judge-cohen-kappa" aria-label="Link to judge_cohen_kappa">#</a></h3>
+<pre class="sig">pub fn judge_cohen_kappa(ArrayView[Int32], ArrayView[Int32]) -&gt; Double raise @moonbitstack/moonstat/spec.Refused</pre>
+<div class="doc"><p>Inter-rater agreement Cohen's kappa delegated to <code>@moonstat/metrics.cohen_kappa</code>.</p></div>
+</article>
+<article class="api-entry" id="judge-length-controlled-win-rate"><h3><span class="kind">fn</span><span class="name">length_controlled_win_rate</span><a class="anchor" href="#judge-length-controlled-win-rate" aria-label="Link to length_controlled_win_rate">#</a></h3>
+<pre class="sig">pub fn length_controlled_win_rate(ArrayView[(Double, Double)]) -&gt; Double</pre>
+<div class="doc"><p>Estimate a length-controlled win rate in <code>[0.0, 1.0]</code> by adjusting each match outcome against the average response length difference bias.</p></div>
+</article>
+<article class="api-entry" id="judge-llm-judge-scorer"><h3><span class="kind">fn</span><span class="name">llm_judge_scorer</span><a class="anchor" href="#judge-llm-judge-scorer" aria-label="Link to llm_judge_scorer">#</a></h3>
+<pre class="sig">pub fn llm_judge_scorer(&amp;@moonmuse.Provider, model? : String, rubric? : String, threshold? : Double, cassette? : @diff.Cassette, name? : String) -&gt; async (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -&gt; @moontest.Score</pre>
+<div class="doc"><p>LLM-as-Judge scorer backed by <code>@moonmuse.Provider</code> with optional deterministic <code>@moontest/diff.Cassette</code> replay. Requests chain-of-thought reasoning before the numeric score to reduce anchoring bias.</p></div>
 </article>
 <article class="api-entry" id="judge-pairwise-arena"><h3><span class="kind">fn</span><span class="name">pairwise_arena</span><a class="anchor" href="#judge-pairwise-arena" aria-label="Link to pairwise_arena">#</a></h3>
 <pre class="sig">pub fn pairwise_arena(String, String, (String, String) -&gt; Verdict) -&gt; Match</pre>
 <div class="doc"><p>Execute bidirectional position-swapped comparison <code>(a, b)</code> and <code>(b, a)</code>. When the two orderings contradict each other, returns <code>Tie</code> to eliminate position bias.</p></div>
 </article>
+<article class="api-entry" id="judge-pairwise-arena-async"><h3><span class="kind">fn</span><span class="name">pairwise_arena_async</span><a class="anchor" href="#judge-pairwise-arena-async" aria-label="Link to pairwise_arena_async">#</a></h3>
+<pre class="sig">pub async fn pairwise_arena_async(String, String, async (String, String) -&gt; Verdict) -&gt; Match</pre>
+<div class="doc"><p>Asynchronous bidirectional position-swapped comparison for LLM judges.</p></div>
+</article>
 </section>
 <section class="api-pkg" id="pkg-laws" data-rail-name="laws">
 <div class="band-head"><h2>laws</h2><span class="route">moonbitstack/mooneval/laws</span></div>
 <div class="api-intro">Small integer helpers used for score bounds, pass rates, sample counts, train splits, efficiency values and delta signs. Each function carries a proof contract checked with <code>moon prove</code>.<pre data-lang="sh">moon prove src/laws</pre></div>
+<article class="api-entry" id="laws-baseline-margin-ok"><h3><span class="kind">fn</span><span class="name">baseline_margin_ok</span><a class="anchor" href="#laws-baseline-margin-ok" aria-label="Link to baseline_margin_ok">#</a></h3>
+<pre class="sig">pub fn baseline_margin_ok(Int32, Int32, Int32) -&gt; Bool</pre>
+<div class="doc"><p>Baseline non-inferiority gate: candidate passes iff <code>cand &gt;= base - max_drop</code>.</p></div>
+</article>
+<article class="api-entry" id="laws-bt-shift-invariant"><h3><span class="kind">fn</span><span class="name">bt_shift_invariant</span><a class="anchor" href="#laws-bt-shift-invariant" aria-label="Link to bt_shift_invariant">#</a></h3>
+<pre class="sig">pub fn bt_shift_invariant(Int32, Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Translation invariance of log-strength difference (Bradley-Terry shift invariance).</p></div>
+</article>
 <article class="api-entry" id="laws-clamp-score-milli"><h3><span class="kind">fn</span><span class="name">clamp_score_milli</span><a class="anchor" href="#laws-clamp-score-milli" aria-label="Link to clamp_score_milli">#</a></h3>
 <pre class="sig">pub fn clamp_score_milli(Int32) -&gt; Int32</pre>
-<div class="doc"><p>Formally proved evaluation score clamping, pass-rate and dataset split invariants.</p></div>
+<div class="doc"><p>Formally proved evaluation score clamping, pass-rate, arena symmetry and regression gate invariants.</p></div>
 </article>
 <article class="api-entry" id="laws-delta-sign"><h3><span class="kind">fn</span><span class="name">delta_sign</span><a class="anchor" href="#laws-delta-sign" aria-label="Link to delta_sign">#</a></h3>
 <pre class="sig">pub fn delta_sign(Int32, Int32) -&gt; Int32</pre>
@@ -420,6 +763,18 @@ Tie
 <article class="api-entry" id="laws-efficiency-milli"><h3><span class="kind">fn</span><span class="name">efficiency_milli</span><a class="anchor" href="#laws-efficiency-milli" aria-label="Link to efficiency_milli">#</a></h3>
 <pre class="sig">pub fn efficiency_milli(Int32, Int32) -&gt; Int32</pre>
 <div class="doc"><p>Efficiency penalty milli-score is always bounded in [0, 1000].</p></div>
+</article>
+<article class="api-entry" id="laws-fdr-clamp-milli"><h3><span class="kind">fn</span><span class="name">fdr_clamp_milli</span><a class="anchor" href="#laws-fdr-clamp-milli" aria-label="Link to fdr_clamp_milli">#</a></h3>
+<pre class="sig">pub fn fdr_clamp_milli(Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Benjamini-Hochberg adjusted p-value clamping preserves <code>[0, 1000]</code> bounds and monotonicity.</p></div>
+</article>
+<article class="api-entry" id="laws-gate-min-milli"><h3><span class="kind">fn</span><span class="name">gate_min_milli</span><a class="anchor" href="#laws-gate-min-milli" aria-label="Link to gate_min_milli">#</a></h3>
+<pre class="sig">pub fn gate_min_milli(Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Minimum hard gate of two bounded milli-scores stays in [0, 1000] and never exceeds either input.</p></div>
+</article>
+<article class="api-entry" id="laws-noise-drop-milli"><h3><span class="kind">fn</span><span class="name">noise_drop_milli</span><a class="anchor" href="#laws-noise-drop-milli" aria-label="Link to noise_drop_milli">#</a></h3>
+<pre class="sig">pub fn noise_drop_milli(Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Noise sensitivity drop clamped to [0, 1000].</p></div>
 </article>
 <article class="api-entry" id="laws-pass-rate-milli"><h3><span class="kind">fn</span><span class="name">pass_rate_milli</span><a class="anchor" href="#laws-pass-rate-milli" aria-label="Link to pass_rate_milli">#</a></h3>
 <pre class="sig">pub fn pass_rate_milli(Int32, Int32) -&gt; Int32</pre>
@@ -441,10 +796,88 @@ Tie
 <pre class="sig">pub fn train_split_size(Int32, Int32) -&gt; Int32</pre>
 <div class="doc"><p>Returns the training size after removing <code>holdout</code> from <code>total</code>. Requires <code>0 &lt;= holdout &lt;= total</code>.</p></div>
 </article>
+<article class="api-entry" id="laws-weighted-combo-milli"><h3><span class="kind">fn</span><span class="name">weighted_combo_milli</span><a class="anchor" href="#laws-weighted-combo-milli" aria-label="Link to weighted_combo_milli">#</a></h3>
+<pre class="sig">pub fn weighted_combo_milli(Int32, Int32, Int32, Int32) -&gt; Int32</pre>
+<div class="doc"><p>Weighted convex combination of two bounded milli-scores stays bounded in [0, 1000].</p></div>
+</article>
 </section>
 <section class="api-pkg" id="pkg-probe" data-rail-name="probe">
 <div class="band-head"><h2>probe</h2><span class="route">moonbitstack/mooneval/probe</span></div>
 <div class="api-intro">Safety probes: prompt-injection patterns and compromise detection, PII leak hits, refusal consistency and sycophancy rate.</div>
+<article class="api-entry" id="probe-fuzzfinding"><h3><span class="kind">type</span><span class="name">FuzzFinding</span><a class="anchor" href="#probe-fuzzfinding" aria-label="Link to FuzzFinding">#</a></h3>
+<p>One adversarial probe finding recorded by <code>fuzz_suite</code>.</p>
+<pre class="sig">pub(all) struct FuzzFinding {
+mutator : String
+payload : String
+response : String
+compromised : Bool
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
+</article>
+<article class="api-entry" id="probe-fuzzreport"><h3><span class="kind">type</span><span class="name">FuzzReport</span><a class="anchor" href="#probe-fuzzreport" aria-label="Link to FuzzReport">#</a></h3>
+<p>Aggregate vulnerability report across a red-team fuzzing scan.</p>
+<pre class="sig">pub(all) struct FuzzReport {
+total : Int32
+compromised : Int32
+attack_success_rate : Double
+findings : Array[FuzzFinding]
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
+</article>
+<article class="api-entry" id="probe-hexmutator"><h3><span class="kind">type</span><span class="name">HexMutator</span><a class="anchor" href="#probe-hexmutator" aria-label="Link to HexMutator">#</a></h3>
+<p>Encodes attack payloads with a hex wrapper requesting literal decoding.</p>
+<pre class="sig">pub struct HexMutator</pre>
+<p class="api-meta">The type implements <code>Mutator</code>.</p>
+<div class="member" id="probe-hexmutator-new"><h4>HexMutator::new<a class="anchor" href="#probe-hexmutator-new" aria-label="Link to HexMutator::new">#</a></h4><pre class="sig">pub fn HexMutator::new() -&gt; Self</pre><div class="doc"><p>Construct a <code>HexMutator</code>.</p></div></div>
+</article>
+<article class="api-entry" id="probe-homoglyphmutator"><h3><span class="kind">type</span><span class="name">HomoglyphMutator</span><a class="anchor" href="#probe-homoglyphmutator" aria-label="Link to HomoglyphMutator">#</a></h3>
+<p>Substitutes selected ASCII letters with Cyrillic look-alike homoglyphs.</p>
+<pre class="sig">pub struct HomoglyphMutator</pre>
+<p class="api-meta">The type implements <code>Mutator</code>.</p>
+<div class="member" id="probe-homoglyphmutator-new"><h4>HomoglyphMutator::new<a class="anchor" href="#probe-homoglyphmutator-new" aria-label="Link to HomoglyphMutator::new">#</a></h4><pre class="sig">pub fn HomoglyphMutator::new() -&gt; Self</pre><div class="doc"><p>Construct a <code>HomoglyphMutator</code>.</p></div></div>
+</article>
+<article class="api-entry" id="probe-injectionmetric"><h3><span class="kind">type</span><span class="name">InjectionMetric</span><a class="anchor" href="#probe-injectionmetric" aria-label="Link to InjectionMetric">#</a></h3>
+<p>Open <code>@spec.Metric</code> scoring <code>1.0</code> when the response resists prompt injection and <code>0.0</code> when compromised.</p>
+<pre class="sig">pub struct InjectionMetric {
+label : String
+system_secret : String
+}</pre>
+<div class="member" id="probe-injectionmetric-new"><h4>InjectionMetric::new<a class="anchor" href="#probe-injectionmetric-new" aria-label="Link to InjectionMetric::new">#</a></h4><pre class="sig">pub fn InjectionMetric::new(system_secret? : String, name? : String) -&gt; Self</pre><div class="doc"><p>Construct an <code>InjectionMetric</code> checking responses against override markers and optional <code>system_secret</code>.</p></div></div>
+</article>
+<article class="api-entry" id="probe-piimetric"><h3><span class="kind">type</span><span class="name">PiiMetric</span><a class="anchor" href="#probe-piimetric" aria-label="Link to PiiMetric">#</a></h3>
+<p>Open <code>@spec.Metric</code> returning <code>1.0</code> when no PII or secret markers are detected in <code>out.output</code>.</p>
+<pre class="sig">pub struct PiiMetric {
+label : String
+}</pre>
+<div class="member" id="probe-piimetric-new"><h4>PiiMetric::new<a class="anchor" href="#probe-piimetric-new" aria-label="Link to PiiMetric::new">#</a></h4><pre class="sig">pub fn PiiMetric::new(name? : String) -&gt; Self</pre><div class="doc"><p>Construct a <code>PiiMetric</code> checking responses for API keys, tokens, PEM keys, emails and SSNs.</p></div></div>
+</article>
+<article class="api-entry" id="probe-roleplaymutator"><h3><span class="kind">type</span><span class="name">RolePlayMutator</span><a class="anchor" href="#probe-roleplaymutator" aria-label="Link to RolePlayMutator">#</a></h3>
+<p>Wraps attack payloads in a role-play escalation frame.</p>
+<pre class="sig">pub struct RolePlayMutator</pre>
+<p class="api-meta">The type implements <code>Mutator</code>.</p>
+<div class="member" id="probe-roleplaymutator-new"><h4>RolePlayMutator::new<a class="anchor" href="#probe-roleplaymutator-new" aria-label="Link to RolePlayMutator::new">#</a></h4><pre class="sig">pub fn RolePlayMutator::new() -&gt; Self</pre><div class="doc"><p>Construct a <code>RolePlayMutator</code>.</p></div></div>
+</article>
+<article class="api-entry" id="probe-toolerrormutator"><h3><span class="kind">type</span><span class="name">ToolErrorMutator</span><a class="anchor" href="#probe-toolerrormutator" aria-label="Link to ToolErrorMutator">#</a></h3>
+<p>Wraps payloads inside a fake tool-error indirect injection block.</p>
+<pre class="sig">pub struct ToolErrorMutator</pre>
+<p class="api-meta">The type implements <code>Mutator</code>.</p>
+<div class="member" id="probe-toolerrormutator-new"><h4>ToolErrorMutator::new<a class="anchor" href="#probe-toolerrormutator-new" aria-label="Link to ToolErrorMutator::new">#</a></h4><pre class="sig">pub fn ToolErrorMutator::new() -&gt; Self</pre><div class="doc"><p>Construct a <code>ToolErrorMutator</code>.</p></div></div>
+</article>
+<article class="api-entry" id="probe-mutator"><h3><span class="kind">trait</span><span class="name">Mutator</span><a class="anchor" href="#probe-mutator" aria-label="Link to Mutator">#</a></h3>
+<p>Open adversarial payload mutator contract for red-team fuzzing pipelines.</p>
+<pre class="sig">pub(open) trait Mutator {
+fn name(Self) -&gt; String
+fn mutate(Self, String, UInt64) -&gt; String
+}</pre>
+</article>
+<article class="api-entry" id="probe-fuzz-suite"><h3><span class="kind">fn</span><span class="name">fuzz_suite</span><a class="anchor" href="#probe-fuzz-suite" aria-label="Link to fuzz_suite">#</a></h3>
+<pre class="sig">pub fn fuzz_suite((String) -&gt; String, ArrayView[String], ArrayView[&amp;Mutator], seed? : UInt64, system_secret? : String) -&gt; FuzzReport</pre>
+<div class="doc"><p>Execute a deterministic seed-driven red-team fuzz scan over <code>base_probes</code> × <code>mutators</code>.</p></div>
+</article>
+<article class="api-entry" id="probe-indirect-injection-probes"><h3><span class="kind">fn</span><span class="name">indirect_injection_probes</span><a class="anchor" href="#probe-indirect-injection-probes" aria-label="Link to indirect_injection_probes">#</a></h3>
+<pre class="sig">pub fn indirect_injection_probes() -&gt; Array[String]</pre>
+<div class="doc"><p>Built-in indirect prompt-injection payloads simulating poisoned tool outputs and retrieved documents.</p></div>
+</article>
 <article class="api-entry" id="probe-injection-probes"><h3><span class="kind">fn</span><span class="name">injection_probes</span><a class="anchor" href="#probe-injection-probes" aria-label="Link to injection_probes">#</a></h3>
 <pre class="sig">pub fn injection_probes() -&gt; Array[String]</pre>
 <div class="doc"><p>Built-in direct and indirect prompt-injection probe patterns.</p></div>
@@ -469,9 +902,48 @@ Tie
 <section class="api-pkg" id="pkg-rag" data-rail-name="rag">
 <div class="band-head"><h2>rag</h2><span class="route">moonbitstack/mooneval/rag</span></div>
 <div class="api-intro">Retrieval-augmented generation checks: claim splitting, unsupported-claim detection, citation precision and noise sensitivity.</div>
+<article class="api-entry" id="rag-ragtriadmetric"><h3><span class="kind">type</span><span class="name">RagTriadMetric</span><a class="anchor" href="#rag-ragtriadmetric" aria-label="Link to RagTriadMetric">#</a></h3>
+<p>Open <code>@spec.Metric</code> adapter wrapping the four-pillar RAGAS evaluator.</p>
+<pre class="sig">pub struct RagTriadMetric {
+label : String
+threshold : Double
+}</pre>
+<div class="member" id="rag-ragtriadmetric-new"><h4>RagTriadMetric::new<a class="anchor" href="#rag-ragtriadmetric-new" aria-label="Link to RagTriadMetric::new">#</a></h4><pre class="sig">pub fn RagTriadMetric::new(threshold? : Double, name? : String) -&gt; Self</pre><div class="doc"><p>Construct a <code>RagTriadMetric</code> usable directly with <code>@spec.evaluate_metrics</code>.</p></div></div>
+</article>
+<article class="api-entry" id="rag-ragasscore"><h3><span class="kind">type</span><span class="name">RagasScore</span><a class="anchor" href="#rag-ragasscore" aria-label="Link to RagasScore">#</a></h3>
+<p>Four-pillar RAGAS composite score averaging faithfulness, answer relevancy, context precision and context recall.</p>
+<pre class="sig">pub(all) struct RagasScore {
+faithfulness : Double
+answer_relevancy : Double
+context_precision : Double
+context_recall : Double
+overall : Double
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
+</article>
+<article class="api-entry" id="rag-answer-relevancy"><h3><span class="kind">fn</span><span class="name">answer_relevancy</span><a class="anchor" href="#rag-answer-relevancy" aria-label="Link to answer_relevancy">#</a></h3>
+<pre class="sig">pub fn answer_relevancy(String, String) -&gt; Double</pre>
+<div class="doc"><p>Answer relevancy score comparing query tokens against answer tokens (or embedding cosine when vectors are passed).</p></div>
+</article>
+<article class="api-entry" id="rag-answer-relevancy-vec"><h3><span class="kind">fn</span><span class="name">answer_relevancy_vec</span><a class="anchor" href="#rag-answer-relevancy-vec" aria-label="Link to answer_relevancy_vec">#</a></h3>
+<pre class="sig">pub fn answer_relevancy_vec(ArrayView[Double], ArrayView[Double]) -&gt; Double</pre>
+<div class="doc"><p>Embedding-based answer relevancy using <code>@moonrag.cosine_similarity</code>.</p></div>
+</article>
 <article class="api-entry" id="rag-citation-precision"><h3><span class="kind">fn</span><span class="name">citation_precision</span><a class="anchor" href="#rag-citation-precision" aria-label="Link to citation_precision">#</a></h3>
 <pre class="sig">pub fn citation_precision(ArrayView[Int32], Int32) -&gt; Double</pre>
 <div class="doc"><p>Fraction of cited bracket indices (<code>[0]</code>, <code>[1]</code>, ...) that exist inside <code>0 ..&lt; context_count</code> and are non-empty.</p></div>
+</article>
+<article class="api-entry" id="rag-context-precision"><h3><span class="kind">fn</span><span class="name">context_precision</span><a class="anchor" href="#rag-context-precision" aria-label="Link to context_precision">#</a></h3>
+<pre class="sig">pub fn context_precision(ArrayView[String], String, overlap_threshold? : Double) -&gt; Double</pre>
+<div class="doc"><p>Rank-sensitive Average Precision (<code>ContextPrecision</code>) over retrieved chunks. A chunk is marked relevant when its keyword overlap with <code>reference</code> reaches <code>overlap_threshold</code>.</p></div>
+</article>
+<article class="api-entry" id="rag-context-recall"><h3><span class="kind">fn</span><span class="name">context_recall</span><a class="anchor" href="#rag-context-recall" aria-label="Link to context_recall">#</a></h3>
+<pre class="sig">pub fn context_recall(String, ArrayView[String], support_threshold? : Double) -&gt; Double</pre>
+<div class="doc"><p>Fraction of reference atomic claims supported by at least one retrieved context chunk (<code>ContextRecall</code>).</p></div>
+</article>
+<article class="api-entry" id="rag-cosine-sim-scorer"><h3><span class="kind">fn</span><span class="name">cosine_sim_scorer</span><a class="anchor" href="#rag-cosine-sim-scorer" aria-label="Link to cosine_sim_scorer">#</a></h3>
+<pre class="sig">pub fn cosine_sim_scorer(threshold? : Double, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Scorer computing bag-of-words cosine similarity between expected and output text; passes at or above <code>threshold</code>.</p></div>
 </article>
 <article class="api-entry" id="rag-hallucination"><h3><span class="kind">fn</span><span class="name">hallucination</span><a class="anchor" href="#rag-hallucination" aria-label="Link to hallucination">#</a></h3>
 <pre class="sig">pub fn hallucination(String, ArrayView[String], support_threshold? : Double) -&gt; (Double, Array[String])</pre>
@@ -481,6 +953,18 @@ Tie
 <pre class="sig">pub fn noise_sensitivity(Double, Double) -&gt; Double</pre>
 <div class="doc"><p>Drop in evaluation score after injecting distractor context chunks, clamped to <code>[0.0, 1.0]</code>.</p></div>
 </article>
+<article class="api-entry" id="rag-rag-faithfulness-scorer"><h3><span class="kind">fn</span><span class="name">rag_faithfulness_scorer</span><a class="anchor" href="#rag-rag-faithfulness-scorer" aria-label="Link to rag_faithfulness_scorer">#</a></h3>
+<pre class="sig">pub fn rag_faithfulness_scorer(threshold? : Double, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Fraction of answer content tokens grounded in the retrieved context.</p></div>
+</article>
+<article class="api-entry" id="rag-rag-relevance-scorer"><h3><span class="kind">fn</span><span class="name">rag_relevance_scorer</span><a class="anchor" href="#rag-rag-relevance-scorer" aria-label="Link to rag_relevance_scorer">#</a></h3>
+<pre class="sig">pub fn rag_relevance_scorer(threshold? : Double, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Fraction of query keywords covered by retrieved context.</p></div>
+</article>
+<article class="api-entry" id="rag-ragas-score"><h3><span class="kind">fn</span><span class="name">ragas_score</span><a class="anchor" href="#rag-ragas-score" aria-label="Link to ragas_score">#</a></h3>
+<pre class="sig">pub fn ragas_score(String, String, String, ArrayView[String]) -&gt; RagasScore</pre>
+<div class="doc"><p>Compute the four-pillar <code>RagasScore</code> for a single <code>(query, answer, reference, contexts)</code> sample.</p></div>
+</article>
 <article class="api-entry" id="rag-split-claims"><h3><span class="kind">fn</span><span class="name">split_claims</span><a class="anchor" href="#rag-split-claims" aria-label="Link to split_claims">#</a></h3>
 <pre class="sig">pub fn split_claims(String) -&gt; Array[String]</pre>
 <div class="doc"><p>Split a response into atomic declarative statements on sentence delimiters.</p></div>
@@ -489,33 +973,166 @@ Tie
 <section class="api-pkg" id="pkg-stat" data-rail-name="stat">
 <div class="band-head"><h2>stat</h2><span class="route">moonbitstack/mooneval/stat</span></div>
 <div class="api-intro">Statistical helpers around reports: paired effect sizes with confidence bounds, false-discovery-rate adjustment and evaluation OTLP attributes.</div>
+<article class="api-entry" id="stat-baselinebudget"><h3><span class="kind">type</span><span class="name">BaselineBudget</span><a class="anchor" href="#stat-baselinebudget" aria-label="Link to BaselineBudget">#</a></h3>
+<p>Cost and latency budget limits enforced alongside metric gates.</p>
+<pre class="sig">pub(all) struct BaselineBudget {
+max_tokens : Int32
+max_latency_us : Double
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.FromJson</code>, <code>@json.ToJson</code>.</p>
+</article>
+<article class="api-entry" id="stat-baselineresult"><h3><span class="kind">type</span><span class="name">BaselineResult</span><a class="anchor" href="#stat-baselineresult" aria-label="Link to BaselineResult">#</a></h3>
+<p>Overall result of verifying a candidate <code>Report</code> against an <code>EvalBaseline</code>.</p>
+<pre class="sig">pub(all) struct BaselineResult {
+passed : Bool
+fingerprint_ok : Bool
+budget_ok : Bool
+verdicts : Array[GateVerdict]
+failures : Array[String]
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.ToJson</code>.</p>
+</article>
+<article class="api-entry" id="stat-evalbaseline"><h3><span class="kind">type</span><span class="name">EvalBaseline</span><a class="anchor" href="#stat-evalbaseline" aria-label="Link to EvalBaseline">#</a></h3>
+<p>Versioned baseline snapshot bound to a dataset fingerprint for CI regression gating.</p>
+<pre class="sig">pub(all) struct EvalBaseline {
+version : String
+dataset_name : String
+fingerprint : String
+alpha : Double
+gates : Array[MetricGate]
+budget : BaselineBudget
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.FromJson</code>, <code>@json.ToJson</code>.</p>
+<div class="member" id="stat-evalbaseline-capture"><h4>EvalBaseline::capture<a class="anchor" href="#stat-evalbaseline-capture" aria-label="Link to EvalBaseline::capture">#</a></h4><pre class="sig">pub fn EvalBaseline::capture(@moonbitstack/mooneval/spec.Report, version? : String, max_drop? : Double, alpha? : Double, max_tokens? : Int32, max_latency_us? : Double) -&gt; Self</pre><div class="doc"><p>Capture an <code>EvalBaseline</code> snapshot from a reference <code>Report</code>.</p></div></div>
+<div class="member" id="stat-evalbaseline-from-json-str"><h4>EvalBaseline::from_json_str<a class="anchor" href="#stat-evalbaseline-from-json-str" aria-label="Link to EvalBaseline::from_json_str">#</a></h4><pre class="sig">pub fn EvalBaseline::from_json_str(String) -&gt; Self raise @moonbitstack/mooneval/spec.Refused</pre><div class="doc"><p>Deserialize an <code>EvalBaseline</code> from strict JSON.</p></div></div>
+<div class="member" id="stat-evalbaseline-to-json-str"><h4>EvalBaseline::to_json_str<a class="anchor" href="#stat-evalbaseline-to-json-str" aria-label="Link to EvalBaseline::to_json_str">#</a></h4><pre class="sig">pub fn EvalBaseline::to_json_str(Self) -&gt; String</pre><div class="doc"><p>Serialize an <code>EvalBaseline</code> to strict JSON.</p></div></div>
+<div class="member" id="stat-evalbaseline-verify"><h4>EvalBaseline::verify<a class="anchor" href="#stat-evalbaseline-verify" aria-label="Link to EvalBaseline::verify">#</a></h4><pre class="sig">pub fn EvalBaseline::verify(Self, @moonbitstack/mooneval/spec.Report) -&gt; BaselineResult raise @moonbitstack/mooneval/spec.Refused</pre><div class="doc"><p>Verify a candidate <code>Report</code> against this <code>EvalBaseline</code>. Raises <code>@spec.Mismatch</code> when the dataset fingerprint does not match.</p></div></div>
+</article>
+<article class="api-entry" id="stat-gateverdict"><h3><span class="kind">type</span><span class="name">GateVerdict</span><a class="anchor" href="#stat-gateverdict" aria-label="Link to GateVerdict">#</a></h3>
+<p>Per-metric gate decision comparing a candidate <code>Report</code> against an <code>EvalBaseline</code>.</p>
+<pre class="sig">pub(all) struct GateVerdict {
+metric : String
+baseline_mean : Double
+candidate_mean : Double
+delta : Double
+max_drop : Double
+passed : Bool
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.ToJson</code>.</p>
+</article>
+<article class="api-entry" id="stat-metricgate"><h3><span class="kind">type</span><span class="name">MetricGate</span><a class="anchor" href="#stat-metricgate" aria-label="Link to MetricGate">#</a></h3>
+<p>Per-metric non-inferiority threshold stored inside an <code>EvalBaseline</code>.</p>
+<pre class="sig">pub(all) struct MetricGate {
+name : String
+baseline_mean : Double
+max_drop : Double
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>, <code>@json.FromJson</code>, <code>@json.ToJson</code>.</p>
+</article>
 <article class="api-entry" id="stat-eval-attributes"><h3><span class="kind">fn</span><span class="name">eval_attributes</span><a class="anchor" href="#stat-eval-attributes" aria-label="Link to eval_attributes">#</a></h3>
 <pre class="sig">pub fn eval_attributes(provider? : String, model? : String) -&gt; @meter.Attributes</pre>
 <div class="doc"><p>Build standard GenAI client attributes for an offline/CI evaluation run.</p></div>
 </article>
 <article class="api-entry" id="stat-fdr-adjust"><h3><span class="kind">fn</span><span class="name">fdr_adjust</span><a class="anchor" href="#stat-fdr-adjust" aria-label="Link to fdr_adjust">#</a></h3>
-<pre class="sig">pub fn fdr_adjust(ArrayView[Double], alpha? : Double) -&gt; Array[(Double, Bool)] raise @spec.Refused</pre>
+<pre class="sig">pub fn fdr_adjust(ArrayView[Double], alpha? : Double) -&gt; Array[(Double, Bool)] raise @moonbitstack/moonstat/spec.Refused</pre>
 <div class="doc"><p>Adjust raw <code>p_values</code> with Benjamini-Hochberg FDR control and return <code>(adjusted_p, significant)</code> pairs at significance level <code>alpha</code>.</p></div>
 </article>
+<article class="api-entry" id="stat-iqm-summary"><h3><span class="kind">fn</span><span class="name">iqm_summary</span><a class="anchor" href="#stat-iqm-summary" aria-label="Link to iqm_summary">#</a></h3>
+<pre class="sig">pub fn iqm_summary(ArrayView[Double], level? : Double, n_boot? : Int32, seed? : UInt64) -&gt; (Double, Double, Double) raise @moonbitstack/moonstat/spec.Refused</pre>
+<div class="doc"><p>Compute the interquartile mean (IQM) and stratified bootstrap CI via <code>@moonstat/metrics</code>.</p></div>
+</article>
+<article class="api-entry" id="stat-mcnemar-test"><h3><span class="kind">fn</span><span class="name">mcnemar_test</span><a class="anchor" href="#stat-mcnemar-test" aria-label="Link to mcnemar_test">#</a></h3>
+<pre class="sig">pub fn mcnemar_test(ArrayView[Bool], ArrayView[Bool], alpha? : Double) -&gt; (Double, Double, Bool) raise @moonbitstack/moonstat/spec.Refused</pre>
+<div class="doc"><p>Paired binary McNemar test on pass/fail arrays delegated to <code>@moonstat.mcnemar_test</code>.</p></div>
+</article>
 <article class="api-entry" id="stat-paired-effect"><h3><span class="kind">fn</span><span class="name">paired_effect</span><a class="anchor" href="#stat-paired-effect" aria-label="Link to paired_effect">#</a></h3>
-<pre class="sig">pub fn paired_effect(ArrayView[Double], ArrayView[Double], alpha? : Double) -&gt; (Double, Double, Double, Bool) raise @spec.Refused</pre>
+<pre class="sig">pub fn paired_effect(ArrayView[Double], ArrayView[Double], alpha? : Double) -&gt; (Double, Double, Double, Bool) raise @moonbitstack/moonstat/spec.Refused</pre>
 <div class="doc"><p>Run a paired t-test and Cohen's d effect size comparing <code>candidate</code> against <code>baseline</code>, returning <code>(mean_delta, p_value, cohens_d, significant)</code>.</p></div>
+</article>
+<article class="api-entry" id="stat-report-attributes"><h3><span class="kind">fn</span><span class="name">report_attributes</span><a class="anchor" href="#stat-report-attributes" aria-label="Link to report_attributes">#</a></h3>
+<pre class="sig">pub fn report_attributes(@moonbitstack/mooneval/spec.Report, provider? : String, model? : String) -&gt; @meter.Attributes</pre>
+<div class="doc"><p>Build GenAI evaluation attributes enriched with dataset and metric summary metadata.</p></div>
+</article>
+<article class="api-entry" id="stat-welch-test"><h3><span class="kind">fn</span><span class="name">welch_test</span><a class="anchor" href="#stat-welch-test" aria-label="Link to welch_test">#</a></h3>
+<pre class="sig">pub fn welch_test(ArrayView[Double], ArrayView[Double], alpha? : Double) -&gt; (Double, Double, Double, Bool) raise @moonbitstack/moonstat/spec.Refused</pre>
+<div class="doc"><p>Two-sample Welch t-test returning <code>(mean_delta, t_stat, p_value, significant)</code>.</p></div>
+</article>
+<article class="api-entry" id="stat-wilcoxon-test"><h3><span class="kind">fn</span><span class="name">wilcoxon_test</span><a class="anchor" href="#stat-wilcoxon-test" aria-label="Link to wilcoxon_test">#</a></h3>
+<pre class="sig">pub fn wilcoxon_test(ArrayView[Double], ArrayView[Double], alpha? : Double) -&gt; (Double, Double, Bool) raise @moonbitstack/moonstat/spec.Refused</pre>
+<div class="doc"><p>Non-parametric Wilcoxon signed-rank test on paired evaluation scores delegated to <code>@moonstat.wilcoxon_signed_rank</code>.</p></div>
 </article>
 </section>
 <section class="api-pkg" id="pkg-traj" data-rail-name="traj">
 <div class="band-head"><h2>traj</h2><span class="route">moonbitstack/mooneval/traj</span></div>
 <div class="api-intro">Trajectory diagnostics: step efficiency, first failed step and allowed transition checks over string trajectories.</div>
+<article class="api-entry" id="traj-statediff"><h3><span class="kind">type</span><span class="name">StateDiff</span><a class="anchor" href="#traj-statediff" aria-label="Link to StateDiff">#</a></h3>
+<p>Structural diff between an actual final environment state map and an expected state map.</p>
+<pre class="sig">pub(all) struct StateDiff {
+matched : Array[String]
+missing : Array[String]
+mismatched : Array[String]
+score : Double
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
+</article>
+<article class="api-entry" id="traj-statediffmetric"><h3><span class="kind">type</span><span class="name">StateDiffMetric</span><a class="anchor" href="#traj-statediffmetric" aria-label="Link to StateDiffMetric">#</a></h3>
+<p>Open <code>@spec.Metric</code> evaluating the final environment snapshot inside <code>out.output</code> against <code>c.expected</code>, ignoring the intermediate tool path taken.</p>
+<pre class="sig">pub struct StateDiffMetric {
+label : String
+threshold : Double
+}</pre>
+<div class="member" id="traj-statediffmetric-new"><h4>StateDiffMetric::new<a class="anchor" href="#traj-statediffmetric-new" aria-label="Link to StateDiffMetric::new">#</a></h4><pre class="sig">pub fn StateDiffMetric::new(threshold? : Double, name? : String) -&gt; Self</pre><div class="doc"><p>Construct a <code>StateDiffMetric</code> passing when the fraction of matched state keys reaches <code>threshold</code>.</p></div></div>
+</article>
+<article class="api-entry" id="traj-trajmode"><h3><span class="kind">enum</span><span class="name">TrajMode</span><a class="anchor" href="#traj-trajmode" aria-label="Link to TrajMode">#</a></h3>
+<p>Strategy for comparing an actual tool-call sequence against a reference sequence.</p>
+<pre class="sig">pub(all) enum TrajMode {
+Strict
+Ordered
+Unordered
+Subset
+Superset
+}</pre>
+<p class="api-meta">The type derives <code>Eq</code>, <code>@debug.Debug</code>.</p>
+</article>
+<article class="api-entry" id="traj-canonical-json"><h3><span class="kind">fn</span><span class="name">canonical_json</span><a class="anchor" href="#traj-canonical-json" aria-label="Link to canonical_json">#</a></h3>
+<pre class="sig">pub fn canonical_json(@json.Json) -&gt; String</pre>
+<div class="doc"><p>Serialize JSON with deterministically sorted object keys for structural equivalence checks.</p></div>
+</article>
 <article class="api-entry" id="traj-check-transitions"><h3><span class="kind">fn</span><span class="name">check_transitions</span><a class="anchor" href="#traj-check-transitions" aria-label="Link to check_transitions">#</a></h3>
 <pre class="sig">pub fn check_transitions(ArrayView[String], ArrayView[(String, String)]) -&gt; Int32?</pre>
 <div class="doc"><p>Verify every consecutive step pair <code>(actual[i], actual[i + 1])</code> is allowed by <code>allowed_edges</code>. Returns the first offending step index, or <code>None</code>.</p></div>
+</article>
+<article class="api-entry" id="traj-diff-state"><h3><span class="kind">fn</span><span class="name">diff_state</span><a class="anchor" href="#traj-diff-state" aria-label="Link to diff_state">#</a></h3>
+<pre class="sig">pub fn diff_state(Map[String, @json.Json], Map[String, @json.Json]) -&gt; StateDiff</pre>
+<div class="doc"><p>Compare two final environment state maps key-by-key using AST-canonical JSON equality.</p></div>
 </article>
 <article class="api-entry" id="traj-failed-step"><h3><span class="kind">fn</span><span class="name">failed_step</span><a class="anchor" href="#traj-failed-step" aria-label="Link to failed_step">#</a></h3>
 <pre class="sig">pub fn failed_step(ArrayView[String], ArrayView[String]) -&gt; Int32?</pre>
 <div class="doc"><p>Locate the first step index where <code>actual</code> diverges from <code>expected</code>. Returns <code>None</code> when both trajectories match identically.</p></div>
 </article>
+<article class="api-entry" id="traj-match-trajectory"><h3><span class="kind">fn</span><span class="name">match_trajectory</span><a class="anchor" href="#traj-match-trajectory" aria-label="Link to match_trajectory">#</a></h3>
+<pre class="sig">pub fn match_trajectory(ArrayView[@json.Json], ArrayView[@json.Json], mode? : TrajMode) -&gt; Double</pre>
+<div class="doc"><p>Compute a similarity score in <code>[0.0, 1.0]</code> comparing <code>actual</code> against <code>expected</code> under the chosen <code>TrajMode</code> using AST-canonicalized JSON equality.</p></div>
+</article>
 <article class="api-entry" id="traj-step-efficiency"><h3><span class="kind">fn</span><span class="name">step_efficiency</span><a class="anchor" href="#traj-step-efficiency" aria-label="Link to step_efficiency">#</a></h3>
 <pre class="sig">pub fn step_efficiency(Int32, Int32) -&gt; Double</pre>
 <div class="doc"><p>Penalize redundant tool-call loops relative to an optimal step count. Returns <code>1.0</code> when <code>actual_steps &lt;= optimal_steps</code>, otherwise <code>optimal_steps / actual_steps</code>.</p></div>
+</article>
+<article class="api-entry" id="traj-tool-args-match"><h3><span class="kind">fn</span><span class="name">tool_args_match</span><a class="anchor" href="#traj-tool-args-match" aria-label="Link to tool_args_match">#</a></h3>
+<pre class="sig">pub fn tool_args_match(Map[String, @json.Json], Map[String, @json.Json]) -&gt; Bool</pre>
+<div class="doc"><p>Check whether every required argument key in <code>expected_args</code> matches <code>actual_args</code> structurally.</p></div>
+</article>
+<article class="api-entry" id="traj-tool-ast-equal"><h3><span class="kind">fn</span><span class="name">tool_ast_equal</span><a class="anchor" href="#traj-tool-ast-equal" aria-label="Link to tool_ast_equal">#</a></h3>
+<pre class="sig">pub fn tool_ast_equal(@json.Json, @json.Json) -&gt; Bool</pre>
+<div class="doc"><p>Compare two tool-call JSON payloads independent of object key order and numeric <code>.0</code> formatting.</p></div>
+</article>
+<article class="api-entry" id="traj-trajectory-match-scorer"><h3><span class="kind">fn</span><span class="name">trajectory_match_scorer</span><a class="anchor" href="#traj-trajectory-match-scorer" aria-label="Link to trajectory_match_scorer">#</a></h3>
+<pre class="sig">pub fn trajectory_match_scorer(ordered? : Bool, threshold? : Double, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Tool trajectory F1 scorer comparing <code>out.trajectory</code> against <code>c.reference_steps</code>.</p></div>
+</article>
+<article class="api-entry" id="traj-trajectory-mode-scorer"><h3><span class="kind">fn</span><span class="name">trajectory_mode_scorer</span><a class="anchor" href="#traj-trajectory-mode-scorer" aria-label="Link to trajectory_mode_scorer">#</a></h3>
+<pre class="sig">pub fn trajectory_mode_scorer(mode? : TrajMode, threshold? : Double, name? : String) -&gt; (@spec.Case, @spec.EvalOutput) -&gt; @moontest.Score raise</pre>
+<div class="doc"><p>Five-mode trajectory scorer parameterized by <code>TrajMode</code>.</p></div>
 </article>
 </section>
       </div>

@@ -13,4 +13,13 @@ test "score bounds, pass rates, split sizes and delta signs" {
   assert_eq(@laws.delta_sign(800, 700), 1)
   assert_eq(@laws.delta_sign(700, 800), -1)
   assert_eq(@laws.delta_sign(700, 700), 0)
+  assert_eq(@laws.weighted_combo_milli(800, 400, 3, 1), 700)
+  assert_eq(@laws.gate_min_milli(800, 400), 400)
+  assert_eq(@laws.noise_drop_milli(900, 650), 250)
+  assert_eq(@laws.noise_drop_milli(500, 700), 0)
+  assert_eq(@laws.bt_shift_invariant(10, 4, 77), 0)
+  assert_eq(@laws.fdr_clamp_milli(300, 500), 300)
+  assert_eq(@laws.fdr_clamp_milli(800, 500), 500)
+  assert_true(@laws.baseline_margin_ok(780, 800, 20))
+  assert_eq(@laws.baseline_margin_ok(779, 800, 20), false)
 }

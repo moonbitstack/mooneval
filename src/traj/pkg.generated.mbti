@@ -1,16 +1,60 @@
 // Generated file, DON'T EDIT IT
 package "moonbitstack/mooneval/traj"
 
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/mooneval/spec",
+  "moonbitstack/moontest",
+}
+
 // Values
+pub fn canonical_json(@json.Json) -> String
+
 pub fn check_transitions(ArrayView[String], ArrayView[(String, String)]) -> Int32?
+
+pub fn diff_state(Map[String, @json.Json], Map[String, @json.Json]) -> StateDiff
 
 pub fn failed_step(ArrayView[String], ArrayView[String]) -> Int32?
 
+pub fn match_trajectory(ArrayView[@json.Json], ArrayView[@json.Json], mode? : TrajMode) -> Double
+
 pub fn step_efficiency(Int32, Int32) -> Double
+
+pub fn tool_args_match(Map[String, @json.Json], Map[String, @json.Json]) -> Bool
+
+pub fn tool_ast_equal(@json.Json, @json.Json) -> Bool
+
+pub fn trajectory_match_scorer(ordered? : Bool, threshold? : Double, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+
+pub fn trajectory_mode_scorer(mode? : TrajMode, threshold? : Double, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct StateDiff {
+  matched : Array[String]
+  missing : Array[String]
+  mismatched : Array[String]
+  score : Double
+}
+
+pub struct StateDiffMetric {
+  label : String
+  threshold : Double
+}
+pub fn StateDiffMetric::new(threshold? : Double, name? : String) -> Self
+pub impl @spec.Metric for StateDiffMetric
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TrajMode {
+  Strict
+  Ordered
+  Unordered
+  Subset
+  Superset
+}
 
 // Type aliases
 

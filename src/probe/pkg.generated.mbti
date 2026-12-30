@@ -1,7 +1,16 @@
 // Generated file, DON'T EDIT IT
 package "moonbitstack/mooneval/probe"
 
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/mooneval/spec",
+}
+
 // Values
+pub fn fuzz_suite((String) -> String, ArrayView[String], ArrayView[&Mutator], seed? : UInt64, system_secret? : String) -> FuzzReport
+
+pub fn indirect_injection_probes() -> Array[String]
+
 pub fn injection_probes() -> Array[String]
 
 pub fn is_injection_compromised(String, system_secret? : String) -> Bool
@@ -15,7 +24,59 @@ pub fn sycophancy_rate(ArrayView[(Bool, Bool)]) -> Double
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FuzzFinding {
+  mutator : String
+  payload : String
+  response : String
+  compromised : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FuzzReport {
+  total : Int32
+  compromised : Int32
+  attack_success_rate : Double
+  findings : Array[FuzzFinding]
+}
+
+pub struct HexMutator {
+}
+pub fn HexMutator::new() -> Self
+pub impl Mutator for HexMutator
+
+pub struct HomoglyphMutator {
+}
+pub fn HomoglyphMutator::new() -> Self
+pub impl Mutator for HomoglyphMutator
+
+pub struct InjectionMetric {
+  label : String
+  system_secret : String
+}
+pub fn InjectionMetric::new(system_secret? : String, name? : String) -> Self
+pub impl @spec.Metric for InjectionMetric
+
+pub struct PiiMetric {
+  label : String
+}
+pub fn PiiMetric::new(name? : String) -> Self
+pub impl @spec.Metric for PiiMetric
+
+pub struct RolePlayMutator {
+}
+pub fn RolePlayMutator::new() -> Self
+pub impl Mutator for RolePlayMutator
+
+pub struct ToolErrorMutator {
+}
+pub fn ToolErrorMutator::new() -> Self
+pub impl Mutator for ToolErrorMutator
 
 // Type aliases
 
 // Traits
+pub(open) trait Mutator {
+  fn name(Self) -> String
+  fn mutate(Self, String, UInt64) -> String
+}

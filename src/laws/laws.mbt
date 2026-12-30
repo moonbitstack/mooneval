@@ -1,5 +1,5 @@
 ///|
-/// Formally proved evaluation score clamping, pass-rate and dataset split invariants.
+/// Formally proved evaluation score clamping, pass-rate, arena symmetry and regression gate invariants.
 pub fn clamp_score_milli(
   score_milli : Int32,
 ) -> Int32 where {
@@ -129,4 +129,110 @@ pub fn efficiency_milli(
   } else {
     opt_steps * 1000 / actual_steps
   }
+}
+
+///|
+/// Weighted convex combination of two bounded milli-scores stays bounded in [0, 1000].
+pub fn weighted_combo_milli(
+  a : Int32,
+  b : Int32,
+  wa : Int32,
+  wb : Int32,
+) -> Int32 where {
+  proof_require: 0 <= a &&
+  a <= 1000 &&
+  0 <= b &&
+  b <= 1000 &&
+  wa >= 0 &&
+  wb >= 0 &&
+  wa <= 1000 &&
+  wb <= 1000 &&
+  wa + wb > 0,
+  proof_ensure: r => 0 <= r && r <= 1000,
+} {
+  (a * wa + b * wb) / (wa + wb)
+}
+
+///|
+/// Minimum hard gate of two bounded milli-scores stays in [0, 1000] and never exceeds either input.
+pub fn gate_min_milli(
+  a : Int32,
+  b : Int32,
+) -> Int32 where {
+  proof_require: 0 <= a && a <= 1000 && 0 <= b && b <= 1000,
+  proof_ensure: r => 0 <= r && r <= a && r <= b && r <= 1000,
+} {
+  if a <= b {
+    a
+  } else {
+    b
+  }
+}
+
+///|
+/// Noise sensitivity drop clamped to [0, 1000].
+pub fn noise_drop_milli(
+  clean_milli : Int32,
+  noisy_milli : Int32,
+) -> Int32 where {
+  proof_require: 0 <= clean_milli &&
+  clean_milli <= 1000 &&
+  0 <= noisy_milli &&
+  noisy_milli <= 1000,
+  proof_ensure: r => 0 <= r && r <= 1000,
+} {
+  if clean_milli > noisy_milli {
+    clean_milli - noisy_milli
+  } else {
+    0
+  }
+}
+
+///|
+/// Translation invariance of log-strength difference (Bradley-Terry shift invariance).
+pub fn bt_shift_invariant(
+  log_a : Int32,
+  log_b : Int32,
+  shift : Int32,
+) -> Int32 where {
+  proof_ensure: r => r == 0,
+} {
+  log_a + shift - (log_b + shift) - (log_a - log_b)
+}
+
+///|
+/// Benjamini-Hochberg adjusted p-value clamping preserves `[0, 1000]` bounds and monotonicity.
+pub fn fdr_clamp_milli(
+  p_milli : Int32,
+  prev_milli : Int32,
+) -> Int32 where {
+  proof_require: 0 <= p_milli &&
+  p_milli <= 1000 &&
+  0 <= prev_milli &&
+  prev_milli <= 1000,
+  proof_ensure: r => 0 <= r && r <= prev_milli && r <= 1000,
+} {
+  if p_milli < prev_milli {
+    p_milli
+  } else {
+    prev_milli
+  }
+}
+
+///|
+/// Baseline non-inferiority gate: candidate passes iff `cand >= base - max_drop`.
+pub fn baseline_margin_ok(
+  cand_milli : Int32,
+  base_milli : Int32,
+  max_drop_milli : Int32,
+) -> Bool where {
+  proof_require: 0 <= cand_milli &&
+  cand_milli <= 1000 &&
+  0 <= base_milli &&
+  base_milli <= 1000 &&
+  0 <= max_drop_milli &&
+  max_drop_milli <= 1000,
+  proof_ensure: r => r == (cand_milli + max_drop_milli >= base_milli),
+} {
+  cand_milli >= base_milli - max_drop_milli
 }

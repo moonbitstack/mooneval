@@ -1,6 +1,10 @@
 import {
   "moonbitlang/core/math",
+  "moonbitstack/mooneval/spec",
   "moonbitstack/moonregex",
   "moonbitstack/moonregex/parse" @regex_parse,
   "moonbitstack/moonschema",
+  "moonbitstack/moonstat/metrics" @stat_metrics,
+  "moonbitstack/moonstat/spec" @stat_spec,
+  "moonbitstack/moontest",
 }

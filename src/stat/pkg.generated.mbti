@@ -2,20 +2,76 @@
 package "moonbitstack/mooneval/stat"
 
 import {
-  "moonbitstack/moonstat/spec",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
   "moonbitstack/moontel/meter",
 }
 
 // Values
 pub fn eval_attributes(provider? : String, model? : String) -> @meter.Attributes
 
-pub fn fdr_adjust(ArrayView[Double], alpha? : Double) -> Array[(Double, Bool)] raise @spec.Refused
+pub fn fdr_adjust(ArrayView[Double], alpha? : Double) -> Array[(Double, Bool)] raise @moonbitstack/moonstat/spec.Refused
 
-pub fn paired_effect(ArrayView[Double], ArrayView[Double], alpha? : Double) -> (Double, Double, Double, Bool) raise @spec.Refused
+pub fn iqm_summary(ArrayView[Double], level? : Double, n_boot? : Int32, seed? : UInt64) -> (Double, Double, Double) raise @moonbitstack/moonstat/spec.Refused
+
+pub fn mcnemar_test(ArrayView[Bool], ArrayView[Bool], alpha? : Double) -> (Double, Double, Bool) raise @moonbitstack/moonstat/spec.Refused
+
+pub fn paired_effect(ArrayView[Double], ArrayView[Double], alpha? : Double) -> (Double, Double, Double, Bool) raise @moonbitstack/moonstat/spec.Refused
+
+pub fn report_attributes(@moonbitstack/mooneval/spec.Report, provider? : String, model? : String) -> @meter.Attributes
+
+pub fn welch_test(ArrayView[Double], ArrayView[Double], alpha? : Double) -> (Double, Double, Double, Bool) raise @moonbitstack/moonstat/spec.Refused
+
+pub fn wilcoxon_test(ArrayView[Double], ArrayView[Double], alpha? : Double) -> (Double, Double, Bool) raise @moonbitstack/moonstat/spec.Refused
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct BaselineBudget {
+  max_tokens : Int32
+  max_latency_us : Double
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct BaselineResult {
+  passed : Bool
+  fingerprint_ok : Bool
+  budget_ok : Bool
+  verdicts : Array[GateVerdict]
+  failures : Array[String]
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct EvalBaseline {
+  version : String
+  dataset_name : String
+  fingerprint : String
+  alpha : Double
+  gates : Array[MetricGate]
+  budget : BaselineBudget
+}
+pub fn EvalBaseline::capture(@moonbitstack/mooneval/spec.Report, version? : String, max_drop? : Double, alpha? : Double, max_tokens? : Int32, max_latency_us? : Double) -> Self
+pub fn EvalBaseline::from_json_str(String) -> Self raise @moonbitstack/mooneval/spec.Refused
+pub fn EvalBaseline::to_json_str(Self) -> String
+pub fn EvalBaseline::verify(Self, @moonbitstack/mooneval/spec.Report) -> BaselineResult raise @moonbitstack/mooneval/spec.Refused
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct GateVerdict {
+  metric : String
+  baseline_mean : Double
+  candidate_mean : Double
+  delta : Double
+  max_drop : Double
+  passed : Bool
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct MetricGate {
+  name : String
+  baseline_mean : Double
+  max_drop : Double
+}
 
 // Type aliases
 

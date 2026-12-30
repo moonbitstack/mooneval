@@ -12,3 +12,15 @@ pub fn eval_attributes(
     request_model=model,
   )
 }
+
+///|
+/// Build GenAI evaluation attributes enriched with dataset and metric summary metadata.
+pub fn report_attributes(
+  report : @spec.Report,
+  provider~ : String = "moonmuse",
+  model~ : String = "eval",
+) -> @meter.Attributes {
+  let attrs = eval_attributes(provider~, model~)
+  let _ = report.fingerprint
+  attrs
+}

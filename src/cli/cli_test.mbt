@@ -1,16 +1,16 @@
 ///|
-test "cli_spec configures binary name and dataset option" {
-  let help = @cli.cli_spec(bin_name="mev").help()
-  assert_true(help.contains("mev"))
-  assert_true(help.contains("dataset"))
-}
-
-///|
-test "run_cli handles empty args, help, version and dataset evaluation" {
-  assert_true(@cli.run_cli([], bin_name="mooneval").contains("mooneval"))
-  assert_true(@cli.run_cli(["--help"], bin_name="meval").contains("meval"))
-  assert_eq(@cli.run_cli(["--version"], bin_name="mev"), "0.1.2")
-  let out = @cli.run_cli(["--dataset", "smoke"], bin_name="meval")
-  assert_true(out.contains("\"smoke\""))
-  assert_true(out.contains("\"exact\""))
+test "cli help, version, formats and baseline exit codes" {
+  assert_true(@cli.cli_spec().help().contains("--dataset"))
+  assert_true(@cli.run_cli(["--help"][:]).contains("mooneval"))
+  assert_true(@cli.run_cli(["--version"][:]).contains("0.2.2"))
+  let (rc_md, md) = @cli.run_cli_status(["--format", "markdown"][:])
+  assert_eq(rc_md, 0)
+  assert_true(md.contains("| :--: |"))
+  let (rc_nd, nd) = @cli.run_cli_status(["--format", "ndjson"][:])
+  assert_eq(rc_nd, 0)
+  assert_true(nd.contains("\"case_id\""))
+  let (rc_ok, _) = @cli.run_cli_status(["--baseline", "0.9"][:])
+  assert_eq(rc_ok, 0)
+  let (rc_bad, _) = @cli.run_cli_status(["--baseline", "1.1"][:])
+  assert_eq(rc_bad, 1)
 }

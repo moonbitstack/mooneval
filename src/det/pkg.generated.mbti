@@ -5,18 +5,45 @@ import {
   "moonbitlang/core/json",
   "moonbitstack/moonregex/parse",
   "moonbitstack/moonschema",
+  "moonbitstack/moontest",
 }
 
 // Values
+pub fn acc_norm(ArrayView[Double], ArrayView[Int32], Int32) -> Double
+
+pub fn any_reference((@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise, Array[@json.Json], name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
+
+pub fn bits_per_byte(ArrayView[Double], Int32) -> Double
+
 pub fn bleu(String, String, max_n? : Int32) -> Double
+
+pub fn brier_metric(ArrayView[Int32], ArrayView[Double]) -> Double raise @moonbitstack/moonstat/spec.Refused
+
+pub fn contains_scorer(name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
+
+pub fn ece_metric(ArrayView[Int32], ArrayView[Double], n_bins? : Int32) -> Double raise @moonbitstack/moonstat/spec.Refused
 
 pub fn edit_sim(String, String) -> Double
 
+pub fn exact_scorer(name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
+
+pub fn json_field_scorer(String, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
+
 pub fn json_pointer(@json.Json, String) -> @json.Json?
+
+pub fn loglikelihood_acc(ArrayView[Double], Int32) -> Double
 
 pub fn missing_pointer(@json.Json, ArrayView[String]) -> String?
 
+pub fn normalized_scorer(&@moontest.Normalizer, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
+
+pub fn numeric_close(Double, Double, abs_tol? : Double, rel_tol? : Double) -> Bool
+
+pub fn numeric_close_scorer(abs_tol? : Double, rel_tol? : Double, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
+
 pub fn pass_at_k(Int32, Int32, Int32) -> Double
+
+pub fn perplexity(ArrayView[Double]) -> Double
 
 pub fn pointer_equal(@json.Json, @json.Json, String) -> Bool
 

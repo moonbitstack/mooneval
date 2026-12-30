@@ -1,18 +1,55 @@
 // Generated file, DON'T EDIT IT
 package "moonbitstack/mooneval/rag"
 
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/mooneval/spec",
+  "moonbitstack/moontest",
+}
+
 // Values
+pub fn answer_relevancy(String, String) -> Double
+
+pub fn answer_relevancy_vec(ArrayView[Double], ArrayView[Double]) -> Double
+
 pub fn citation_precision(ArrayView[Int32], Int32) -> Double
+
+pub fn context_precision(ArrayView[String], String, overlap_threshold? : Double) -> Double
+
+pub fn context_recall(String, ArrayView[String], support_threshold? : Double) -> Double
+
+pub fn cosine_sim_scorer(threshold? : Double, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
 
 pub fn hallucination(String, ArrayView[String], support_threshold? : Double) -> (Double, Array[String])
 
 pub fn noise_sensitivity(Double, Double) -> Double
+
+pub fn rag_faithfulness_scorer(threshold? : Double, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+
+pub fn rag_relevance_scorer(threshold? : Double, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+
+pub fn ragas_score(String, String, String, ArrayView[String]) -> RagasScore
 
 pub fn split_claims(String) -> Array[String]
 
 // Errors
 
 // Types and methods
+pub struct RagTriadMetric {
+  label : String
+  threshold : Double
+}
+pub fn RagTriadMetric::new(threshold? : Double, name? : String) -> Self
+pub impl @spec.Metric for RagTriadMetric
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RagasScore {
+  faithfulness : Double
+  answer_relevancy : Double
+  context_precision : Double
+  context_recall : Double
+  overall : Double
+}
 
 // Type aliases
 

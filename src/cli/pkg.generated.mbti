@@ -10,6 +10,8 @@ pub fn cli_spec(bin_name? : String) -> @mooncli.Spec
 
 pub fn run_cli(ArrayView[String], bin_name? : String) -> String
 
+pub fn run_cli_status(ArrayView[String], bin_name? : String) -> (Int32, String)
+
 // Errors
 
 // Types and methods
