@@ -246,24 +246,36 @@ pub fn Dataset::from_case_dataset(
 ) -> Dataset {
   let cases : Array[Case] = []
   for ec in ds.to_array() {
-    let inp = @json.parse(ec.input) catch { _ => Json::string(ec.input) }
+    let inp = @moonjson.loads(ec.input, flavor=@moonjson.strict) catch {
+      _ => Json::string(ec.input)
+    }
     let exp : @json.Json? = if ec.expected == "" {
       None
     } else {
-      Some(@json.parse(ec.expected) catch { _ => Json::string(ec.expected) })
+      Some(
+        @moonjson.loads(ec.expected, flavor=@moonjson.strict) catch {
+          _ => Json::string(ec.expected)
+        },
+      )
     }
     let steps : Array[@json.Json]? = if ec.reference_steps.length() == 0 {
       None
     } else {
       let arr : Array[@json.Json] = []
       for s in ec.reference_steps {
-        arr.push(@json.parse(s) catch { _ => Json::string(s) })
+        arr.push(
+          @moonjson.loads(s, flavor=@moonjson.strict) catch {
+            _ => Json::string(s)
+          },
+        )
       }
       Some(arr)
     }
     let meta : Map[String, @json.Json] = Map([])
     for kv in ec.meta {
-      meta[kv.0] = @json.parse(kv.1) catch { _ => Json::string(kv.1) }
+      meta[kv.0] = @moonjson.loads(kv.1, flavor=@moonjson.strict) catch {
+        _ => Json::string(kv.1)
+      }
     }
     cases.push(
       Case::new(ec.id, inp, expected?=exp, reference_steps?=steps, meta~),

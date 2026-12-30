@@ -169,6 +169,16 @@ moon run src/cmd/meval -- --dataset demo
 moon run src/cmd/mev -- --dataset demo
 ```
 
+## Conformance
+
+Every commit runs the CI workflow across `ubuntu-26.04`, `macos-26`, and `windows-2025`:
+
+- `moon check --target all --deny-warn`, `moon build --target all`, and `moon test --target all`
+- Formal proofs in `src/laws` verified with `moon prove src/laws` (Z3)
+- Reference conformance via `scripts/verify_eval_ref.py` comparing paired t-test, confidence interval, and trajectory F1 outputs against `numpy` and `scipy.stats`
+- Executable examples, `scripts/check_snippets.py`, `scripts/check_site.py`, `agentskills validate` on `docs/skills/*`, `moon fmt`, and `moon info --target all`
+- Black-box browser E2E suite in `e2e/` against the compiled JS engine (`src/examples/browser`)
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).

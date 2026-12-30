@@ -72,7 +72,9 @@ pub fn run_cli_status(
         err => return (1, "eval failed: \{err}")
       }
       let code : Int32 = if base_s.length() > 0 {
-        let min_score = @json.parse(base_s) catch { _ => Json::number(1.0) }
+        let min_score = @moonjson.loads(base_s, flavor=@moonjson.strict) catch {
+          _ => Json::number(1.0)
+        }
         let thresh = match min_score {
           Number(n, ..) => n
           _ => 1.0
