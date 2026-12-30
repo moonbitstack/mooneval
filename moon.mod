@@ -46,7 +46,7 @@ import {
   "moonbitstack/moonvec@0.3.0",
   "moonbitstack/moondata@0.4.0",
   "moonbitstack/moontest@0.3.0",
-  "moonbitstack/moonmuse@0.5.0",
+  "moonbitstack/moonmuse@0.7.0",
   "moonbitstack/moonstat@0.3.0",
   "moonbitstack/mooncsv@0.4.0",
   "moonbitstack/moonjson@0.8.0",
@@ -54,7 +54,7 @@ import {
   "moonbitstack/moontel@0.6.0",
   "moonbitstack/moonknob@0.5.0",
   "moonbitstack/moonward@0.5.0",
-  "moonbitstack/moonrag@0.4.0",
+  "moonbitstack/moonrag@0.6.0",
   "moonbitstack/moonsync@0.4.0",
 }
 

@@ -3,98 +3,96 @@ package "moonbitstack/mooneval"
 
 import {
   "moonbitlang/core/json",
-  "moonbitstack/mooneval/spec",
   "moonbitstack/mooneval/traj",
-  "moonbitstack/moonmuse",
   "moonbitstack/moontest",
   "moonbitstack/moontest/diff",
 }
 
 // Values
-pub fn any_reference((@spec.Case, @spec.EvalOutput) -> @moontest.Score raise, Array[@json.Json], name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub fn any_reference((@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise, Array[@json.Json], name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
 pub fn clamp_unit(Double) -> Double
 
-pub fn contains_scorer(name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub fn contains_scorer(name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
-pub fn cosine_sim_scorer(threshold? : Double, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub fn cosine_sim_scorer(threshold? : Double, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
-pub async fn evaluate(async (@json.Json) -> @spec.EvalOutput, ArrayView[@spec.Case], ArrayView[async (@spec.Case, @spec.EvalOutput) -> @moontest.Score], dataset_name? : String, normalizer? : &@moontest.Normalizer, cassette? : @diff.Cassette, config? : @spec.EvalConfig) -> @spec.Report
+pub async fn evaluate(async (@json.Json) -> @moonbitstack/mooneval/spec.EvalOutput, ArrayView[@moonbitstack/mooneval/spec.Case], ArrayView[async (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score], dataset_name? : String, normalizer? : &@moontest.Normalizer, cassette? : @diff.Cassette, config? : @moonbitstack/mooneval/spec.EvalConfig) -> @moonbitstack/mooneval/spec.Report
 
-pub fn evaluate_metrics((@json.Json) -> @spec.EvalOutput raise, ArrayView[@spec.Case], ArrayView[&@spec.Metric], dataset_name? : String, normalizer? : &@moontest.Normalizer, cassette? : @diff.Cassette, config? : @spec.EvalConfig) -> @spec.Report raise
+pub fn evaluate_metrics((@json.Json) -> @moonbitstack/mooneval/spec.EvalOutput raise, ArrayView[@moonbitstack/mooneval/spec.Case], ArrayView[&@moonbitstack/mooneval/spec.Metric], dataset_name? : String, normalizer? : &@moontest.Normalizer, cassette? : @diff.Cassette, config? : @moonbitstack/mooneval/spec.EvalConfig) -> @moonbitstack/mooneval/spec.Report raise
 
-pub fn evaluate_sync((@json.Json) -> @spec.EvalOutput raise, ArrayView[@spec.Case], ArrayView[(@spec.Case, @spec.EvalOutput) -> @moontest.Score raise], dataset_name? : String, normalizer? : &@moontest.Normalizer, cassette? : @diff.Cassette, config? : @spec.EvalConfig) -> @spec.Report raise
+pub fn evaluate_sync((@json.Json) -> @moonbitstack/mooneval/spec.EvalOutput raise, ArrayView[@moonbitstack/mooneval/spec.Case], ArrayView[(@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise], dataset_name? : String, normalizer? : &@moontest.Normalizer, cassette? : @diff.Cassette, config? : @moonbitstack/mooneval/spec.EvalConfig) -> @moonbitstack/mooneval/spec.Report raise
 
-pub fn exact_scorer(name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub fn exact_scorer(name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
-pub fn json_field_scorer(String, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub fn json_field_scorer(String, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
-pub fn llm_judge_scorer(&@moonmuse.Provider, model? : String, rubric? : String, threshold? : Double, cassette? : @diff.Cassette, name? : String) -> async (@spec.Case, @spec.EvalOutput) -> @moontest.Score
+pub fn llm_judge_scorer(&@moonbitstack/moonmuse/spec.Provider, model? : String, rubric? : String, threshold? : Double, cassette? : @diff.Cassette, name? : String) -> async (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score
 
-pub fn min_gate(Array[&@spec.Metric], name? : String) -> @spec.GateMetric
+pub fn min_gate(Array[&@moonbitstack/mooneval/spec.Metric], name? : String) -> @moonbitstack/mooneval/spec.GateMetric
 
-pub fn normalized_scorer(&@moontest.Normalizer, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub fn normalized_scorer(&@moontest.Normalizer, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
 pub fn numeric_close(Double, Double, abs_tol? : Double, rel_tol? : Double) -> Bool
 
-pub fn numeric_close_scorer(abs_tol? : Double, rel_tol? : Double, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub fn numeric_close_scorer(abs_tol? : Double, rel_tol? : Double, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
 pub fn pareto_frontier(ArrayView[(String, Double, Int32, Double)]) -> Array[String]
 
-pub fn rag_faithfulness_scorer(threshold? : Double, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub fn rag_faithfulness_scorer(threshold? : Double, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
-pub fn rag_relevance_scorer(threshold? : Double, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub fn rag_relevance_scorer(threshold? : Double, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
-pub fn trajectory_match_scorer(ordered? : Bool, threshold? : Double, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub fn trajectory_match_scorer(ordered? : Bool, threshold? : Double, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
-pub fn trajectory_mode_scorer(mode? : @traj.TrajMode, threshold? : Double, name? : String) -> (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub fn trajectory_mode_scorer(mode? : @traj.TrajMode, threshold? : Double, name? : String) -> (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
-pub fn weighted_all(Array[(Double, &@spec.Metric)], threshold? : Double, name? : String) -> @spec.WeightedMetric
+pub fn weighted_all(Array[(Double, &@moonbitstack/mooneval/spec.Metric)], threshold? : Double, name? : String) -> @moonbitstack/mooneval/spec.WeightedMetric
 
 // Errors
 
 // Types and methods
 
 // Type aliases
-pub type AsyncScorer = async (@spec.Case, @spec.EvalOutput) -> @moontest.Score
+pub type AsyncScorer = async (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score
 
-pub using @spec {type Case}
+pub using @moonbitstack/mooneval/spec {type Case}
 
-pub using @spec {type Dataset}
+pub using @moonbitstack/mooneval/spec {type Dataset}
 
-pub using @spec {type EvalConfig}
+pub using @moonbitstack/mooneval/spec {type EvalConfig}
 
-pub using @spec {type EvalOutput}
+pub using @moonbitstack/mooneval/spec {type EvalOutput}
 
-pub using @spec {type EvalRow}
+pub using @moonbitstack/mooneval/spec {type EvalRow}
 
-pub using @spec {type EvalScore}
+pub using @moonbitstack/mooneval/spec {type EvalScore}
 
-pub using @spec {type FnMetric}
+pub using @moonbitstack/mooneval/spec {type FnMetric}
 
-pub using @spec {type GateMetric}
+pub using @moonbitstack/mooneval/spec {type GateMetric}
 
-pub using @spec {type MetricSummary}
+pub using @moonbitstack/mooneval/spec {type MetricSummary}
 
-pub using @spec {type Refused}
+pub using @moonbitstack/mooneval/spec {type Refused}
 
-pub using @spec {type RegressionItem}
+pub using @moonbitstack/mooneval/spec {type RegressionItem}
 
-pub using @spec {type RegressionSummary}
+pub using @moonbitstack/mooneval/spec {type RegressionSummary}
 
-pub using @spec {type Report}
+pub using @moonbitstack/mooneval/spec {type Report}
 
 pub using @moontest {type Score}
 
-pub type Scorer = (@spec.Case, @spec.EvalOutput) -> @moontest.Score raise
+pub type Scorer = (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score raise
 
 pub using @traj {type TrajMode}
 
-pub using @spec {type WeightedMetric}
+pub using @moonbitstack/mooneval/spec {type WeightedMetric}
 
-pub using @spec {trait AsyncMetric}
+pub using @moonbitstack/mooneval/spec {trait AsyncMetric}
 
-pub using @spec {trait Metric}
+pub using @moonbitstack/mooneval/spec {trait Metric}
 
 pub using @moontest {trait Normalizer}
 

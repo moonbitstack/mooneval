@@ -211,14 +211,15 @@ pub fn answer_relevancy(query : String, answer : String) -> Double {
 }
 
 ///|
-/// Embedding-based answer relevancy using `@moonrag.cosine_similarity`.
+/// Embedding-based answer relevancy using `@dist.cos`.
 pub fn answer_relevancy_vec(
   query_vec : ArrayView[Double],
   answer_vec : ArrayView[Double],
 ) -> Double {
-  let sim = @moonrag.cosine_similarity(query_vec, answer_vec) catch {
-    _ => return 0.0
+  if query_vec.length() != answer_vec.length() {
+    return 0.0
   }
+  let sim = 1.0 - @dist.cos(query_vec, answer_vec)
   @spec.clamp_unit((sim + 1.0) * 0.5)
 }
 

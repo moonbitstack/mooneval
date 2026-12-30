@@ -3,7 +3,6 @@ package "moonbitstack/mooneval/judge"
 
 import {
   "moonbitlang/core/debug",
-  "moonbitstack/moonmuse",
   "moonbitstack/moontest",
   "moonbitstack/moontest/diff",
 }
@@ -29,7 +28,7 @@ pub fn judge_cohen_kappa(ArrayView[Int32], ArrayView[Int32]) -> Double raise @mo
 
 pub fn length_controlled_win_rate(ArrayView[(Double, Double)]) -> Double
 
-pub fn llm_judge_scorer(&@moonmuse.Provider, model? : String, rubric? : String, threshold? : Double, cassette? : @diff.Cassette, name? : String) -> async (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score
+pub fn llm_judge_scorer(&@moonbitstack/moonmuse/spec.Provider, model? : String, rubric? : String, threshold? : Double, cassette? : @diff.Cassette, name? : String) -> async (@moonbitstack/mooneval/spec.Case, @moonbitstack/mooneval/spec.EvalOutput) -> @moontest.Score
 
 pub fn pairwise_arena(String, String, (String, String) -> Verdict) -> Match
 
